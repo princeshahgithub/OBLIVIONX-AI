@@ -23,6 +23,19 @@ The model component uses fixed calibration learned at training time, so one
 event scored alone does not normalize to zero. Bands: Safe below 0.4,
 Suspicious from 0.4 to below 0.7, High Risk at 0.7 and above.
 
+## Static demo
+
+docs/index.html is a static recreation of the branded dashboard on synthetic
+sample login events. Streamlit cannot run on GitHub Pages, so this page is
+not the Streamlit app: there is no real identity provider, no live login
+ingestion, and no real MFA or IP blocking in it. Filter by risk band or
+click an event to see its score recomputed from the four weighted
+components above. Open the file locally in a browser, or validate it with:
+
+```bash
+node tools/validate-demo.js
+```
+
 ## Install
 
 ```bash

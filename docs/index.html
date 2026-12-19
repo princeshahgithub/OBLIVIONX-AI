@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBLIVIONX-AI - Static Synthetic Demo</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1220; color: #e5e7eb; font-family: Arial, Helvetica, sans-serif; }
+.obx-wrap { max-width: 1180px; margin: 0 auto; padding: 20px 18px 40px; }
+.obx-brand { display: flex; align-items: center; gap: 14px; padding: 10px 0 8px 2px; }
+.obx-logo { width: 52px; height: 52px; border-radius: 10px; border: 1px solid #1f2937; background: #111827; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.obx-title { font-size: 30px; font-weight: 800; letter-spacing: 1px; margin: 0; }
+.obx-title span { color: #22d3ee; }
+.obx-subtitle { color: #9ca3af; margin: 3px 0 0; font-size: 14px; }
+.obx-banner { border: 1px solid #22d3ee; background: #111827; border-radius: 12px; padding: 14px 16px; margin: 14px 0 18px; line-height: 1.55; font-size: 14px; }
+.obx-banner strong { color: #22d3ee; }
+.obx-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+.obx-kpi { background: linear-gradient(180deg, #111827, #0b1220); border: 1px solid #1f2937; border-radius: 12px; padding: 16px; color: #e5e7eb; }
+.obx-kpi-label { color: #9ca3af; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+.obx-kpi-value { font-size: 34px; font-weight: 800; margin-top: 6px; }
+.obx-kpi-note { color: #9ca3af; font-size: 13px; margin-top: 2px; }
+.obx-panel { background: #0b1220; border: 1px solid #1f2937; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.obx-panel h2 { margin: 0 0 6px; font-size: 19px; color: #e5e7eb; }
+.obx-panel p { color: #9ca3af; line-height: 1.55; font-size: 14px; }
+.obx-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.obx-filter { background: #111827; color: #e5e7eb; border: 1px solid #1f2937; border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 14px; }
+.obx-filter:hover { border-color: #22d3ee; }
+.obx-filter.obx-active { background: #22d3ee; color: #0b1220; border-color: #22d3ee; font-weight: 700; }
+.obx-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+.obx-map { width: 100%; height: auto; display: block; background: #111827; border: 1px solid #1f2937; border-radius: 10px; }
+.obx-legend { display: flex; flex-wrap: wrap; gap: 16px; color: #9ca3af; font-size: 13px; margin-top: 10px; }
+.obx-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #1f2937; white-space: nowrap; }
+th { color: #9ca3af; text-transform: uppercase; letter-spacing: 0.6px; font-size: 11px; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #111827; }
+tr.obx-selected { background: #111827; outline: 1px solid #22d3ee; }
+.obx-scroll { overflow-x: auto; }
+.obx-band { font-weight: 700; }
+.obx-safe { color: #2E8B57; }
+.obx-suspicious { color: #FFA500; }
+.obx-high { color: #DC143C; }
+.obx-detail-empty { color: #9ca3af; line-height: 1.55; font-size: 14px; }
+.obx-comp { margin: 12px 0; }
+.obx-comp-head { display: flex; justify-content: space-between; font-size: 13px; color: #9ca3af; margin-bottom: 5px; }
+.obx-bar { height: 10px; background: #1f2937; border-radius: 999px; overflow: hidden; }
+.obx-bar-fill { height: 100%; background: #22d3ee; border-radius: 999px; }
+.obx-formula { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 12px 14px; font-family: Consolas, monospace; font-size: 13px; line-height: 1.7; overflow-x: auto; }
+.obx-score-big { font-size: 36px; font-weight: 800; }
+.obx-thresholds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.obx-threshold { border: 1px solid #1f2937; border-radius: 10px; padding: 12px; background: #111827; font-size: 13px; line-height: 1.5; }
+.obx-footer { color: #9ca3af; font-size: 13px; line-height: 1.6; }
+@media (max-width: 820px) {
+  .obx-kpis { grid-template-columns: repeat(2, 1fr); }
+  .obx-grid { grid-template-columns: 1fr; }
+  .obx-thresholds { grid-template-columns: 1fr; }
+  .obx-title { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+<div class="obx-wrap">
+  <header class="obx-brand">
+    <div class="obx-logo" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="OBLIVIONX-AI logo mark">
+        <path d="M17 3 L29 8 V17 C29 24 24 28.5 17 31 C10 28.5 5 24 5 17 V8 Z" fill="none" stroke="#22d3ee" stroke-width="2"></path>
+        <path d="M12 12 L22 22 M22 12 L12 22" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"></path>
+      </svg>
+    </div>
+    <div>
+      <h1 class="obx-title">OBLIVIONX<span>-AI</span></h1>
+      <p class="obx-subtitle">Anomalous login detection - static synthetic sample-predictions demo</p>
+    </div>
+  </header>
+
+  <div class="obx-banner">
+    <strong>Synthetic sample only.</strong> Every login event, user, location, and score on this page is invented sample data for demonstration. Streamlit cannot run on GitHub Pages, so this page is a static recreation of the branded dashboard look, not the Streamlit app. There is no real identity provider, no live login ingestion, and no real MFA or IP blocking here. MFA, IP blocking, and Slack actions in the project are simulated recommendations only and change nothing.
+  </div>
+
+  <section class="obx-kpis" aria-label="Key indicators">
+    <div class="obx-kpi"><div class="obx-kpi-label">Total Logins</div><div class="obx-kpi-value" id="obx-kpi-total">0</div><div class="obx-kpi-note">synthetic sample events</div></div>
+    <div class="obx-kpi"><div class="obx-kpi-label">Safe</div><div class="obx-kpi-value obx-safe" id="obx-kpi-safe">0</div><div class="obx-kpi-note" id="obx-kpi-safe-note"></div></div>
+    <div class="obx-kpi"><div class="obx-kpi-label">Suspicious</div><div class="obx-kpi-value obx-suspicious" id="obx-kpi-suspicious">0</div><div class="obx-kpi-note" id="obx-kpi-suspicious-note"></div></div>
+    <div class="obx-kpi"><div class="obx-kpi-label">High Risk</div><div class="obx-kpi-value obx-high" id="obx-kpi-high">0</div><div class="obx-kpi-note" id="obx-kpi-high-note"></div></div>
+  </section>
+
+  <section class="obx-panel">
+    <h2>Filter by risk band</h2>
+    <p>Risk bands match the merged code and README: Safe below 0.4, Suspicious from 0.4 to below 0.7, High Risk at 0.7 and above. Click a row or a map point to see its component scores recomputed in your browser.</p>
+    <div class="obx-filters" id="obx-filters">
+      <button type="button" class="obx-filter obx-active" data-obx-band="All">All</button>
+      <button type="button" class="obx-filter" data-obx-band="Safe">Safe</button>
+      <button type="button" class="obx-filter" data-obx-band="Suspicious">Suspicious</button>
+      <button type="button" class="obx-filter" data-obx-band="High Risk">High Risk</button>
+    </div>
+    <p id="obx-filter-status"></p>
+  </section>
+
+  <div class="obx-grid">
+    <section class="obx-panel">
+      <h2>Geographic map (sample points)</h2>
+      <p>Self-contained map-like panel. Points are plotted from the synthetic latitude and longitude in the sample data. No external map tiles are loaded.</p>
+      <svg class="obx-map" id="obx-map" viewBox="0 0 720 360" role="img" aria-label="Map-like panel of synthetic login locations"></svg>
+      <div class="obx-legend">
+        <span><span class="obx-dot" style="background:#2E8B57"></span>Safe</span>
+        <span><span class="obx-dot" style="background:#FFA500"></span>Suspicious</span>
+        <span><span class="obx-dot" style="background:#DC143C"></span>High Risk</span>
+      </div>
+    </section>
+
+    <section class="obx-panel">
+      <h2>Event detail</h2>
+      <div id="obx-detail"><p class="obx-detail-empty">Select a login event from the table or the map to see how its risk score is recomputed from its four components.</p></div>
+    </section>
+  </div>
+
+  <section class="obx-panel">
+    <h2>Login events (synthetic sample)</h2>
+    <div class="obx-scroll">
+      <table>
+        <thead><tr><th>User</th><th>Time</th><th>Country</th><th>Device</th><th>Result</th><th>Risk score</th><th>Band</th></tr></thead>
+        <tbody id="obx-events-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="obx-panel">
+    <h2>High-risk logins</h2>
+    <p>Synthetic events scoring 0.7 and above. In the real project these would only produce simulated recommendations; nothing is blocked and no MFA is triggered by this page.</p>
+    <div class="obx-scroll">
+      <table>
+        <thead><tr><th>User</th><th>Time</th><th>Country</th><th>Device</th><th>Result</th><th>Risk score</th><th>Band</th></tr></thead>
+        <tbody id="obx-high-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="obx-panel">
+    <h2>How the score is computed</h2>
+    <div class="obx-formula">Risk Score = 0.4 x calibrated model anomaly component<br>+ 0.3 x geographic anomaly<br>+ 0.2 x device novelty<br>+ 0.1 x brute-force score</div>
+    <div class="obx-thresholds">
+      <div class="obx-threshold"><span class="obx-band obx-safe">Safe</span><br>Score below 0.4</div>
+      <div class="obx-threshold"><span class="obx-band obx-suspicious">Suspicious</span><br>Score from 0.4 to below 0.7</div>
+      <div class="obx-threshold"><span class="obx-band obx-high">High Risk</span><br>Score at 0.7 and above</div>
+    </div>
+    <p>The component values in this demo are calibrated-looking synthetic sample values chosen to illustrate the formula. They are not model output from real logins, and they do not prove real-world detection performance.</p>
+  </section>
+
+  <p class="obx-footer">OBLIVIONX-AI static demo. The full project runs locally as a Streamlit dashboard; see the repository README for install and command instructions. This static page makes no network requests and stores nothing.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var obxWeights = { model: 0.4, geo: 0.3, device: 0.2, brute: 0.1 };
+  var obxEvents = [
+    { id: 'evt-01', user: 'user_001', time: '2026-01-01 09:14', country: 'India', lat: 19.07, lon: 72.87, deviceType: 'Desktop', result: 'success', model: 0.12, geo: 0.05, device: 0.10, brute: 0.00 },
+    { id: 'evt-02', user: 'user_002', time: '2026-01-01 10:02', country: 'India', lat: 28.61, lon: 77.20, deviceType: 'Mobile', result: 'success', model: 0.20, geo: 0.10, device: 0.20, brute: 0.00 },
+    { id: 'evt-03', user: 'user_003', time: '2026-01-01 11:47', country: 'Germany', lat: 52.52, lon: 13.40, deviceType: 'Desktop', result: 'success', model: 0.30, geo: 0.35, device: 0.10, brute: 0.00 },
+    { id: 'evt-04', user: 'user_004', time: '2026-01-01 13:25', country: 'India', lat: 13.08, lon: 80.27, deviceType: 'Mobile', result: 'success', model: 0.35, geo: 0.20, device: 0.40, brute: 0.10 },
+    { id: 'evt-05', user: 'user_005', time: '2026-01-01 02:18', country: 'Brazil', lat: -23.55, lon: -46.63, deviceType: 'Mobile', result: 'failed', model: 0.55, geo: 0.60, device: 0.50, brute: 0.40 },
+    { id: 'evt-06', user: 'user_006', time: '2026-01-01 15:40', country: 'India', lat: 22.57, lon: 88.36, deviceType: 'Desktop', result: 'success', model: 0.48, geo: 0.30, device: 0.60, brute: 0.20 },
+    { id: 'evt-07', user: 'user_007', time: '2026-01-01 03:51', country: 'France', lat: 48.85, lon: 2.35, deviceType: 'Mobile', result: 'failed', model: 0.62, geo: 0.55, device: 0.45, brute: 0.60 },
+    { id: 'evt-08', user: 'user_008', time: '2026-01-01 18:06', country: 'Japan', lat: 35.68, lon: 139.69, deviceType: 'Desktop', result: 'success', model: 0.50, geo: 0.70, device: 0.30, brute: 0.10 },
+    { id: 'evt-09', user: 'user_009', time: '2026-01-01 03:00', country: 'China', lat: 35.86, lon: 104.19, deviceType: 'Mobile', result: 'failed', model: 0.92, geo: 0.95, device: 0.90, brute: 1.00 },
+    { id: 'evt-10', user: 'user_010', time: '2026-01-01 04:22', country: 'Russia', lat: 55.75, lon: 37.61, deviceType: 'Desktop', result: 'failed', model: 0.88, geo: 0.90, device: 0.85, brute: 0.90 },
+    { id: 'evt-11', user: 'user_011', time: '2026-01-01 01:37', country: 'Nigeria', lat: 9.08, lon: 8.67, deviceType: 'Mobile', result: 'failed', model: 0.80, geo: 0.85, device: 0.75, brute: 0.80 },
+    { id: 'evt-12', user: 'user_012', time: '2026-01-01 16:58', country: 'India', lat: 12.97, lon: 77.59, deviceType: 'Desktop', result: 'success', model: 0.25, geo: 0.08, device: 0.15, brute: 0.00 }
+  ];
+  var obxState = { band: 'All', selectedId: null };
+  function obxScore(obxEvent) {
+    return obxWeights.model * obxEvent.model + obxWeights.geo * obxEvent.geo + obxWeights.device * obxEvent.device + obxWeights.brute * obxEvent.brute;
+  }
+  function obxBand(obxValue) {
+    if (obxValue < 0.4) { return 'Safe'; }
+    if (obxValue < 0.7) { return 'Suspicious'; }
+    return 'High Risk';
+  }
+  function obxBandClass(obxBandName) {
+    if (obxBandName === 'Safe') { return 'obx-safe'; }
+    if (obxBandName === 'Suspicious') { return 'obx-suspicious'; }
+    return 'obx-high';
+  }
+  function obxBandColor(obxBandName) {
+    if (obxBandName === 'Safe') { return '#2E8B57'; }
+    if (obxBandName === 'Suspicious') { return '#FFA500'; }
+    return '#DC143C';
+  }
+  function obxFmt(obxValue) { return obxValue.toFixed(3); }
+  function obxVisible() {
+    return obxEvents.filter(function (obxEvent) {
+      return obxState.band === 'All' || obxBand(obxScore(obxEvent)) === obxState.band;
+    });
+  }
+  function obxRowHtml(obxEvent) {
+    var obxValue = obxScore(obxEvent);
+    var obxBandName = obxBand(obxValue);
+    var obxSelected = obxState.selectedId === obxEvent.id ? ' class="obx-selected"' : '';
+    return '<tr data-obx-id="' + obxEvent.id + '"' + obxSelected + '><td>' + obxEvent.user + '</td><td>' + obxEvent.time + '</td><td>' + obxEvent.country + '</td><td>' + obxEvent.deviceType + '</td><td>' + obxEvent.result + '</td><td>' + obxFmt(obxValue) + '</td><td class="obx-band ' + obxBandClass(obxBandName) + '">' + obxBandName + '</td></tr>';
+  }
+  function obxRenderKpis() {
+    var obxCounts = { Safe: 0, Suspicious: 0, 'High Risk': 0 };
+    obxEvents.forEach(function (obxEvent) { obxCounts[obxBand(obxScore(obxEvent))] += 1; });
+    document.getElementById('obx-kpi-total').textContent = String(obxEvents.length);
+    document.getElementById('obx-kpi-safe').textContent = String(obxCounts.Safe);
+    document.getElementById('obx-kpi-suspicious').textContent = String(obxCounts.Suspicious);
+    document.getElementById('obx-kpi-high').textContent = String(obxCounts['High Risk']);
+    document.getElementById('obx-kpi-safe-note').textContent = (obxCounts.Safe / obxEvents.length * 100).toFixed(1) + '% of sample';
+    document.getElementById('obx-kpi-suspicious-note').textContent = (obxCounts.Suspicious / obxEvents.length * 100).toFixed(1) + '% of sample';
+    document.getElementById('obx-kpi-high-note').textContent = (obxCounts['High Risk'] / obxEvents.length * 100).toFixed(1) + '% of sample';
+  }
+  function obxRenderMap() {
+    var obxParts = [];
+    var obxLon;
+    var obxLat;
+    for (obxLon = -150; obxLon <= 150; obxLon += 30) {
+      var obxX = (obxLon + 180) / 360 * 720;
+      obxParts.push('<line x1="' + obxX + '" y1="0" x2="' + obxX + '" y2="360" stroke="#1f2937" stroke-width="1"></line>');
+    }
+    for (obxLat = -60; obxLat <= 60; obxLat += 30) {
+      var obxY = (90 - obxLat) / 180 * 360;
+      obxParts.push('<line x1="0" y1="' + obxY + '" x2="720" y2="' + obxY + '" stroke="#1f2937" stroke-width="1"></line>');
+    }
+    obxParts.push('<line x1="0" y1="180" x2="720" y2="180" stroke="#374151" stroke-width="1"></line>');
+    obxParts.push('<text x="10" y="20" fill="#9ca3af" font-size="12">Synthetic login locations</text>');
+    obxVisible().forEach(function (obxEvent) {
+      var obxCx = (obxEvent.lon + 180) / 360 * 720;
+      var obxCy = (90 - obxEvent.lat) / 180 * 360;
+      var obxBandName = obxBand(obxScore(obxEvent));
+      var obxRadius = obxState.selectedId === obxEvent.id ? 10 : 7;
+      var obxStroke = obxState.selectedId === obxEvent.id ? '#22d3ee' : '#0b1220';
+      obxParts.push('<circle data-obx-id="' + obxEvent.id + '" cx="' + obxCx.toFixed(1) + '" cy="' + obxCy.toFixed(1) + '" r="' + obxRadius + '" fill="' + obxBandColor(obxBandName) + '" stroke="' + obxStroke + '" stroke-width="2" style="cursor:pointer"><title>' + obxEvent.user + ' - ' + obxEvent.country + ' - ' + obxBandName + ' ' + obxFmt(obxScore(obxEvent)) + '</title></circle>');
+    });
+    document.getElementById('obx-map').innerHTML = obxParts.join('');
+  }
+  function obxRenderTables() {
+    var obxVisibleEvents = obxVisible();
+    document.getElementById('obx-events-body').innerHTML = obxVisibleEvents.map(obxRowHtml).join('');
+    var obxHigh = obxEvents.filter(function (obxEvent) { return obxBand(obxScore(obxEvent)) === 'High Risk'; });
+    document.getElementById('obx-high-body').innerHTML = obxHigh.map(obxRowHtml).join('');
+    document.getElementById('obx-filter-status').textContent = 'Showing ' + obxVisibleEvents.length + ' of ' + obxEvents.length + ' synthetic sample events' + (obxState.band === 'All' ? '.' : ' in the ' + obxState.band + ' band.');
+  }
+  function obxCompHtml(obxLabel, obxWeight, obxValue) {
+    var obxPct = Math.round(obxValue * 100);
+    return '<div class="obx-comp"><div class="obx-comp-head"><span>' + obxLabel + ' (weight ' + obxWeight.toFixed(1) + ')</span><span>' + obxFmt(obxValue) + ' contributes ' + obxFmt(obxWeight * obxValue) + '</span></div><div class="obx-bar"><div class="obx-bar-fill" style="width:' + obxPct + '%"></div></div></div>';
+  }
+  function obxRenderDetail() {
+    var obxDetail = document.getElementById('obx-detail');
+    var obxEvent = null;
+    obxEvents.forEach(function (obxCandidate) {
+      if (obxCandidate.id === obxState.selectedId) { obxEvent = obxCandidate; }
+    });
+    if (!obxEvent) {
+      obxDetail.innerHTML = '<p class="obx-detail-empty">Select a login event from the table or the map to see how its risk score is recomputed from its four components.</p>';
+      return;
+    }
+    var obxValue = obxScore(obxEvent);
+    var obxBandName = obxBand(obxValue);
+    obxDetail.innerHTML =
+      '<p><strong>' + obxEvent.user + '</strong> - ' + obxEvent.country + ' - ' + obxEvent.deviceType + ' - ' + obxEvent.result + '<br>' + obxEvent.time + ' - latitude ' + obxEvent.lat.toFixed(2) + ', longitude ' + obxEvent.lon.toFixed(2) + ' (synthetic)</p>' +
+      '<div class="obx-score-big ' + obxBandClass(obxBandName) + '">' + obxFmt(obxValue) + '</div>' +
+      '<p>Band: <span class="obx-band ' + obxBandClass(obxBandName) + '">' + obxBandName + '</span> (Safe below 0.4, Suspicious 0.4 to below 0.7, High Risk 0.7 and above)</p>' +
+      obxCompHtml('Calibrated model anomaly', obxWeights.model, obxEvent.model) +
+      obxCompHtml('Geographic anomaly', obxWeights.geo, obxEvent.geo) +
+      obxCompHtml('Device novelty', obxWeights.device, obxEvent.device) +
+      obxCompHtml('Brute-force score', obxWeights.brute, obxEvent.brute) +
+      '<div class="obx-formula">0.4 x ' + obxFmt(obxEvent.model) + ' + 0.3 x ' + obxFmt(obxEvent.geo) + ' + 0.2 x ' + obxFmt(obxEvent.device) + ' + 0.1 x ' + obxFmt(obxEvent.brute) + ' = ' + obxFmt(obxValue) + '</div>';
+  }
+  function obxRender() {
+    obxRenderKpis();
+    obxRenderMap();
+    obxRenderTables();
+    obxRenderDetail();
+  }
+  function obxSelect(obxId) {
+    obxState.selectedId = obxId;
+    obxRender();
+  }
+  document.getElementById('obx-filters').addEventListener('click', function (obxClickEvent) {
+    var obxTarget = obxClickEvent.target;
+    if (!obxTarget || !obxTarget.getAttribute) { return; }
+    var obxBandName = obxTarget.getAttribute('data-obx-band');
+    if (!obxBandName) { return; }
+    obxState.band = obxBandName;
+    var obxButtons = document.querySelectorAll('.obx-filter');
+    Array.prototype.forEach.call(obxButtons, function (obxButton) {
+      if (obxButton.getAttribute('data-obx-band') === obxBandName) {
+        obxButton.classList.add('obx-active');
+      } else {
+        obxButton.classList.remove('obx-active');
+      }
+    });
+    obxRender();
+  });
+  function obxHandlePick(obxClickEvent) {
+    var obxNode = obxClickEvent.target;
+    while (obxNode && !(obxNode.getAttribute && obxNode.getAttribute('data-obx-id'))) {
+      obxNode = obxNode.parentNode;
+    }
+    if (obxNode) { obxSelect(obxNode.getAttribute('data-obx-id')); }
+  }
+  document.getElementById('obx-events-body').addEventListener('click', obxHandlePick);
+  document.getElementById('obx-high-body').addEventListener('click', obxHandlePick);
+  document.getElementById('obx-map').addEventListener('click', obxHandlePick);
+  obxRender();
+})();
+</script>
+</body>
+</html>
