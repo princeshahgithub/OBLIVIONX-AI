@@ -32,13 +32,13 @@ original chart, map, table, user analysis, and feature importance sections
 in their original order. The geographic map restores the original Folium
 behavior with Leaflet and Esri World Street Map tiles: precise city coordinates,
 pan and zoom, vibrant green, amber, and red circle markers, popups and
-tooltips, and bounds that update with the Date Range and Risk Levels
+tooltips, and bounds that fill the map column and update with the Date Range and Risk Levels
 filters. Select User pans to that login and opens its popup. If the map
 library or tiles cannot load, a labeled fallback sample map shows the same
 locations. The graphs restore the original Plotly structure from the
 reference dashboard: risk level pie with percent and label inside, risk
 score histogram with readable bins overlaid by risk category, login activity
-timeline step counts with markers and unified hover, device type pie, stacked risk level by
+timeline hourly grouped bars with markers at nonzero hours and clean summary hover, device type pie, stacked risk level by
 device type bars, per-user risk pie and risk score scatter, and feature
 importance correlation bars with angled labels. Hover and legend toggling
 work without trapping page scroll: Plotly scroll zoom is disabled and chart
