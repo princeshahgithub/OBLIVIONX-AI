@@ -1,7 +1,5 @@
-#!/usr/bin/env bash
 set -euo pipefail
 
-# Usage: ./scripts/deploy_gcp_cloud_run.sh <PROJECT_ID> <REGION>
 PROJECT_ID=${1:?"PROJECT_ID required"}
 REGION=${2:-us-central1}
 REPO=app-images
@@ -22,12 +20,10 @@ docker push ${REMOTE}
 
 echo "Deploying to Cloud Run..."
 gcloud run deploy ${IMAGE} \
-  --image ${REMOTE} \
-  --region ${REGION} \
-  --platform managed \
-  --port 8501 \
-  --allow-unauthenticated
+ --image ${REMOTE} \
+ --region ${REGION} \
+ --platform managed \
+ --port 8501 \
+ --no-allow-unauthenticated
 
 echo "Done. Run: gcloud run services describe ${IMAGE} --region ${REGION} --format='value(status.url)'"
-
-
