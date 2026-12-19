@@ -55,7 +55,7 @@ obxCheck('Risk Levels filter original', obxHtml.includes('Risk Levels'));
 obxCheck('branded background #0b1220 present', obxHtml.includes('#0b1220'));
 obxCheck('branded card #111827 present', obxHtml.includes('#111827'));
 obxCheck('branded accent #22d3ee present', obxHtml.includes('#22d3ee'));
-obxCheck('KPI card class original', obxHtml.includes('class="kpi-card"'));
+obxCheck('KPI card class original', obxHtml.includes('class="kpi-card kpi-total"'));
 obxCheck('KPI labels original order', obxOrder(['>Total Logins</div>', '>Safe</div>', '>Suspicious</div>', '>High Risk</div>']));
 obxCheck('metric value size original', obxHtml.includes('.obx-metric-value { font-size: 2rem; font-weight: 700;'));
 obxCheck('section order matches original dashboard', obxOrder([
@@ -74,8 +74,8 @@ obxCheck('high-risk table columns original', obxHtml.includes('<th>user_id</th><
 obxCheck('no high-risk info text original', obxHtml.includes('No high-risk logins found.'));
 obxCheck('user chart titles original', obxHtml.includes('Risk Distribution for ') && obxHtml.includes('Risk Score Timeline for '));
 obxCheck('feature names original', obxHtml.includes('geo_anomaly_score') && obxHtml.includes('device_novelty_score') && obxHtml.includes('brute_force_score') && obxHtml.includes('failed_attempts_30min') && obxHtml.includes('is_odd_hour') && obxHtml.includes('frequency_anomaly_score'));
-obxCheck('risk colors original', obxHtml.includes("Safe: '#2E8B57'") && obxHtml.includes("Suspicious: '#FFA500'") && obxHtml.includes("'High Risk': '#DC143C'"));
-obxCheck('map marker colors original', obxHtml.includes("Safe: 'green'") && obxHtml.includes("Suspicious: 'orange'") && obxHtml.includes("'High Risk': 'red'"));
+obxCheck('risk colors vibrant', obxHtml.includes("Safe: '#00e676'") && obxHtml.includes("Suspicious: '#ffab00'") && obxHtml.includes("'High Risk': '#ff1744'"));
+obxCheck('map marker colors vibrant', obxHtml.includes("var obxMapColors = { Safe: '#00e676', Suspicious: '#ffab00', 'High Risk': '#ff1744' };"));
 obxCheck('synthetic sample label present', obxHtml.includes('Static synthetic demo'));
 obxCheck('Streamlit Pages limitation stated', obxHtml.includes('Streamlit cannot run on GitHub Pages'));
 obxCheck('no credentials checked stated', obxHtml.includes('no credentials are checked or stored'));
@@ -87,7 +87,7 @@ obxCheck('leaflet js pinned with integrity', obxHtml.includes('https://unpkg.com
 obxCheck('openstreetmap tiles original folium source', obxHtml.includes('https://tile.openstreetmap.org/{z}/{x}/{y}.png') && obxHtml.includes('OpenStreetMap</a> contributors'));
 obxCheck('dynamic map height original 500', obxHtml.includes('.obx-map { width: 100%; height: 500px;'));
 obxCheck('map center average zoom 2 original', obxHtml.includes('setView([obxAvgLat, obxAvgLon], 2)'));
-obxCheck('circle markers radius 5 fill opacity original', obxHtml.includes('window.L.circleMarker([obxEvent.lat, obxEvent.lon]') && obxHtml.includes('radius: 5') && obxHtml.includes('fillOpacity: 0.7'));
+obxCheck('circle markers vibrant radius fill opacity', obxHtml.includes('window.L.circleMarker([obxEvent.lat, obxEvent.lon]') && obxHtml.includes('radius: 7') && obxHtml.includes('fillOpacity: 0.7'));
 obxCheck('marker popup original fields plus precise place', obxHtml.includes("'User: ' + obxEvent.user") && obxHtml.includes("<br>Risk: ' + obxEvent.riskCategory") && obxHtml.includes("<br>Score: ' + obxEvent.riskScore.toFixed(3)") && obxHtml.includes("<br>Country: ' + obxEvent.country") && obxHtml.includes("<br>Coordinates: ' + obxEvent.lat.toFixed(4)"));
 obxCheck('marker tooltip dynamic', obxHtml.includes('bindTooltip(obxEvent.user'));
 obxCheck('map fit bounds on filter update', obxHtml.includes('obxLeafletMap.fitBounds(obxBounds, { padding: [24, 24], maxZoom: 6 })'));
@@ -100,6 +100,34 @@ obxCheck('no block comments', !obxHtml.includes('/' + '*'));
 obxCheck('ascii only', /^[\x00-\x7F]*$/.test(obxHtml));
 obxCheck('script wrapped in IIFE', obxHtml.includes('(function () {'));
 obxCheck('strict mode in demo script', obxHtml.includes("'use strict';"));
+
+obxCheck('plotly pinned cdn', obxHtml.includes('https://cdn.plot.ly/plotly-2.35.2.min.js'));
+obxCheck('plotly config responsive scroll zoom no logo', obxHtml.includes('responsive: true') && obxHtml.includes('scrollZoom: true') && obxHtml.includes('displaylogo: false'));
+obxCheck('plotly react dynamic redraw', obxHtml.includes('window.Plotly.react(obxDiv, obxTraces, obxLayout, obxPlotlyConfig)'));
+obxCheck('eight plotly chart containers', ['risk-pie','risk-hist','timeline','device-pie','device-bar','user-pie','user-scatter','feature-bar'].every(function (obxKey) { return obxHtml.includes('id="obx-plot-' + obxKey + '"'); }));
+obxCheck('risk pie percent label inside original', obxHtml.includes("textposition: 'inside'") && obxHtml.includes("textinfo: 'percent+label'") && obxHtml.includes("obxPlotLayout(obxTitleWithClicked('risk-pie', 'Risk Level Distribution')"));
+obxCheck('histogram nbins 30 overlay original', obxHtml.includes('nbinsx: 30') && obxHtml.includes("barmode: 'overlay'") && obxHtml.includes("obxAxis('Risk Score'") && obxHtml.includes("obxAxis('Frequency'"));
+obxCheck('timeline line hover unified vibrant', obxHtml.includes("mode: 'lines+markers'") && obxHtml.includes('width: 4') && obxHtml.includes("hovermode: 'x unified'") && obxHtml.includes("obxAxis('Time'") && obxHtml.includes("obxAxis('Number of Logins'"));
+obxCheck('device pie vibrant colors', obxHtml.includes("Desktop: '#00e5ff'") && obxHtml.includes("Mobile: '#ff4081'") && obxHtml.includes("obxPlotLayout(obxTitleWithClicked('device-pie', 'Device Type Distribution')"));
+obxCheck('device bar stacked relative original', obxHtml.includes("barmode: 'relative'") && obxHtml.includes("obxPlotLayout(obxTitleWithClicked('device-bar', 'Risk Level by Device Type')") && obxHtml.includes("obxAxis('device_type')") && obxHtml.includes("obxAxis('count'"));
+obxCheck('user pie and scatter titles dynamic original', obxHtml.includes("obxPlotLayout(obxTitleWithClicked('user-pie', 'Risk Distribution for ' + obxSelected)") && obxHtml.includes("obxPlotLayout(obxTitleWithClicked('user-scatter', 'Risk Score Timeline for ' + obxSelected)") && obxHtml.includes("document.getElementById('obx-title-user-pie').textContent = obxTitleWithClicked('user-pie', 'Risk Distribution for ' + obxSelected)") && obxHtml.includes("document.title = obxTitle + ' | Login Security Dashboard'") && obxHtml.includes("mode: 'markers'"));
+obxCheck('feature bar labels tickangle original', obxHtml.includes("tickangle: -45, automargin: true") && obxHtml.includes("margin: { l: 60, r: 30, t: 60, b: 180 }") && obxHtml.includes("standoff: 90") && obxHtml.includes('viewBox="0 0 1060 440"') && obxHtml.includes("obxAxis('Importance Score'") && obxHtml.includes("marker: { color: ['#00e5ff', '#7c4dff', '#ff4081', '#ffea00', '#00e676', '#ff6d00']"));
+obxCheck('hover templates on traces', (obxHtml.match(/hovertemplate:/g) || []).length >= 8);
+obxCheck('legend risk category original', obxHtml.includes("legend: { title: { text: 'risk_category' }"));
+obxCheck('chart fallback labeled svg kept', obxHtml.includes('Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.') && obxHtml.includes("typeof window.Plotly === 'undefined'"));
+obxCheck('charts redraw on filters and user', obxHtml.includes('obxPlotRiskPie(obxRows)') && obxHtml.includes('obxPlotTimeline(obxRows)') && obxHtml.includes('obxPlotDevice(obxRows)') && obxHtml.includes('obxPlotFeatures(obxRows)') && (obxHtml.match(/obxPlotUser\(obxRows\)/g) || []).length >= 2);
+obxCheck('plotly resize responsive handler', obxHtml.includes('window.Plotly.Plots.resize(obxDiv)'));
+
+obxCheck('explicit dynamic clicked title bar', obxHtml.includes('id="obx-clicked-title-bar"') && obxHtml.includes('Dynamic Clicked Title') && obxHtml.includes('Selected: user_009 | High Risk | Score 0.933 | Beijing, China | 2026-01-01 03:00') && obxHtml.includes('aria-live="polite"'));
+obxCheck('clicked title updates document title', obxHtml.includes("document.title = obxTitle + ' | Login Security Dashboard'"));
+obxCheck('plotly click bound once all charts', obxHtml.includes("obxDiv.on('plotly_click'") && obxHtml.includes('obxPlotClickBound[obxKey]') && ['risk-pie','risk-hist','timeline','device-pie','device-bar','user-pie','user-scatter','feature-bar'].every(function (obxKey) { return obxHtml.includes("obxKey === '" + obxKey + "'"); }));
+obxCheck('clicked chart titles dynamic', obxHtml.includes('obxClickedTitles') && obxHtml.includes("obxTitleWithClicked('risk-pie'") && obxHtml.includes("obxTitleWithClicked('feature-bar'") && obxHtml.includes("'title.text': obxTitle"));
+obxCheck('map marker click updates title', obxHtml.includes("obxMarker.on('click', function () { obxSelectEvent(obxEvent, 'Geographic Map'); });"));
+obxCheck('table row click updates title', obxHtml.includes("'<tr data-obx-user=") && obxHtml.includes('obxHandleFallbackClick(obxTarget)'));
+obxCheck('fallback svg click targets', obxHtml.includes('data-obx-slice=') && obxHtml.includes('data-obx-band=') && obxHtml.includes('data-obx-feature=') && obxHtml.includes('class="obx-clickable"'));
+obxCheck('select user and filters update clicked title', obxHtml.includes("obxSelectEvent(obxRows.filter") && obxHtml.includes("'Select User'") && obxHtml.includes("'Current filters'"));
+obxCheck('vibrant KPI gradients glow', obxHtml.includes('kpi-safe') && obxHtml.includes('kpi-suspicious') && obxHtml.includes('kpi-high') && obxHtml.includes('box-shadow: 0 0 26px rgba(255,23,68,.38)'));
+obxCheck('vibrant feature palette', obxHtml.includes("['#00e5ff', '#7c4dff', '#ff4081', '#ffea00', '#00e676', '#ff6d00']"));
 
 const obxEventPattern = /model: ([0-9]+\.[0-9]{2}), geo: ([0-9]+\.[0-9]{2}), device: ([0-9]+\.[0-9]{2}), brute: ([0-9]+\.[0-9]{2})/g;
 const obxCounts = { Safe: 0, Suspicious: 0, 'High Risk': 0 };

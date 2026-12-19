@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; background: #0b1220; color: #e5e7eb; font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { margin: 0; background: radial-gradient(circle at 12% 0%, rgba(0,229,255,.20), transparent 34%), radial-gradient(circle at 88% 8%, rgba(124,77,255,.24), transparent 38%), radial-gradient(circle at 50% 100%, rgba(255,23,68,.12), transparent 42%), #0b1220; color: #e5e7eb; font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 h1, h2, h3 { color: #e5e7eb; }
 .obx-login-wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px 40px; }
 .obx-login-wrap h2 { margin-bottom: 0; font-size: 1.75rem; font-weight: 700; }
@@ -17,12 +17,12 @@ h1, h2, h3 { color: #e5e7eb; }
 .obx-field input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid #374151; border-radius: 8px; color: #e5e7eb; padding: 12px 14px; font-size: 16px; font-family: inherit; transition: all .2s ease; }
 .obx-field input:focus { outline: none; border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15); background: rgba(255,255,255,0.08); }
 .obx-login-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.obx-btn { background: linear-gradient(135deg, #0ea5e9 0%, #22d3ee 100%); color: white; border: none; border-radius: 8px; padding: 12px 20px; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer; width: 100%; transition: all .2s ease; }
+.obx-btn { background: linear-gradient(135deg, #2979ff 0%, #00e5ff 52%, #00e676 100%); box-shadow: 0 0 24px rgba(0,229,255,.38); color: white; border: none; border-radius: 8px; padding: 12px 20px; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer; width: 100%; transition: all .2s ease; }
 .obx-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(14,165,233,.35); }
 .obx-login-actions { margin-top: 16px; }
 .obx-demo-note { color: #9ca3af; font-size: 13px; line-height: 1.55; margin-top: 16px; }
 .obx-shell { display: flex; align-items: stretch; padding-top: 0; min-height: 100vh; }
-.obx-sidebar { width: 21rem; flex: 0 0 21rem; background: #0d1526; border-right: 1px solid #1f2937; padding: 24px 20px 40px; }
+.obx-sidebar { width: 21rem; flex: 0 0 21rem; background: linear-gradient(180deg, rgba(41,121,255,.18), rgba(124,77,255,.10) 48%, rgba(255,64,129,.08)), #0d1526; border-right: 1px solid #1f2937; padding: 24px 20px 40px; }
 .obx-sidebar h3 { font-size: 1.25rem; font-weight: 700; margin: 18px 0 12px; }
 .obx-sidebar h2 { font-size: 1.5rem; font-weight: 700; margin: 28px 0 12px; }
 .obx-side-label { display: block; font-size: .9rem; margin: 14px 0 6px; color: #e5e7eb; }
@@ -34,13 +34,27 @@ h1, h2, h3 { color: #e5e7eb; }
 .obx-side-note { color: #9ca3af; font-size: 12.5px; line-height: 1.55; margin-top: 18px; }
 .obx-main { flex: 1 1 auto; min-width: 0; padding: 8px 40px 48px; }
 .obx-kpis { margin-top: 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.kpi-card { background: linear-gradient(180deg, #111827, #0b1220); border: 1px solid #1f2937; border-radius: 12px; padding: 16px; color: #e5e7eb; }
+.kpi-card { background: linear-gradient(145deg, rgba(0,229,255,.22), #111827 48%, rgba(124,77,255,.20)); border: 1px solid rgba(0,229,255,.65); border-radius: 12px; padding: 16px; color: #ffffff; box-shadow: 0 0 22px rgba(0,229,255,.20), inset 0 1px 0 rgba(255,255,255,.18); }
+.kpi-safe { background: linear-gradient(145deg, rgba(0,230,118,.34), #111827 55%, rgba(0,229,255,.16)); border-color: #00e676; box-shadow: 0 0 24px rgba(0,230,118,.30); }
+.kpi-suspicious { background: linear-gradient(145deg, rgba(255,171,0,.38), #111827 55%, rgba(255,109,0,.20)); border-color: #ffab00; box-shadow: 0 0 24px rgba(255,171,0,.32); }
+.kpi-high { background: linear-gradient(145deg, rgba(255,23,68,.42), #111827 55%, rgba(255,64,129,.24)); border-color: #ff1744; box-shadow: 0 0 26px rgba(255,23,68,.38); }
+.obx-clicked-title { --obx-selected-color: #ff1744; margin-top: 22px; padding: 18px 20px; border: 2px solid var(--obx-selected-color); border-left: 10px solid var(--obx-selected-color); border-radius: 14px; background: linear-gradient(90deg, rgba(255,23,68,.24), rgba(124,77,255,.22) 48%, rgba(0,229,255,.20)); box-shadow: 0 0 30px rgba(255,23,68,.28), inset 0 1px 0 rgba(255,255,255,.20); }
+.obx-clicked-kicker { color: #00e5ff; font-size: 12px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+.obx-clicked-main { margin-top: 5px; color: #ffffff; font-size: clamp(1.25rem, 2.4vw, 2rem); line-height: 1.18; font-weight: 900; text-shadow: 0 0 18px rgba(0,229,255,.45); overflow-wrap: anywhere; }
+.obx-clicked-detail { margin-top: 7px; color: #dbeafe; font-size: 15px; font-weight: 700; }
+.obx-clickable { cursor: pointer; }
+.obx-clickable:hover { filter: brightness(1.35) drop-shadow(0 0 7px rgba(0,229,255,.85)); }
+tbody tr[data-obx-user] { cursor: pointer; }
+tbody tr[data-obx-user]:hover { background: rgba(0,229,255,.16); }
+tbody tr.obx-row-selected { background: linear-gradient(90deg, rgba(255,23,68,.38), rgba(124,77,255,.28)); outline: 2px solid #ff1744; }
 .obx-metric-value { font-size: 2rem; font-weight: 700; line-height: 1.25; margin-top: 4px; }
-.obx-metric-delta { color: #21c354; font-size: .95rem; }
+.obx-metric-delta { color: #69f0ae; font-weight: 800; text-shadow: 0 0 12px rgba(0,230,118,.65); font-size: .95rem; }
 hr { border: none; border-top: 1px solid #1f2937; margin: 28px 0; }
 .obx-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-.obx-chart-title { font-size: 17px; font-weight: 600; color: #e5e7eb; margin: 0 0 8px; }
+.obx-chart-title { font-size: 17px; font-weight: 800; color: #ffffff; text-shadow: 0 0 14px rgba(0,229,255,.35); margin: 0 0 8px; }
 .obx-chart { width: 100%; height: auto; display: block; }
+.obx-plot { width: 100%; height: 450px; display: block; filter: drop-shadow(0 0 12px rgba(0,229,255,.14)); }
+.obx-plot-tall { width: 100%; height: 450px; display: block; filter: drop-shadow(0 0 14px rgba(124,77,255,.20)); }
 .obx-map { width: 100%; height: 500px; display: block; border: 1px solid #1f2937; border-radius: 4px; z-index: 0; }
 .obx-map-fallback { width: 100%; height: auto; display: block; border: 1px solid #1f2937; border-radius: 4px; }
 .obx-map-note { color: #9ca3af; font-size: 12.5px; line-height: 1.55; margin: 8px 0 0; }
@@ -105,26 +119,37 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
 
   <main class="obx-main">
     <h1 style="margin:0">Login Security Dashboard</h1><span style="color:#9ca3af">Real-time monitoring of anomalous login attempts</span>
+    <section class="obx-clicked-title" id="obx-clicked-title-bar" aria-live="polite" aria-label="Dynamic clicked title">
+      <div class="obx-clicked-kicker">Dynamic Clicked Title</div>
+      <div class="obx-clicked-main" id="obx-clicked-title">Selected: user_009 | High Risk | Score 0.933 | Beijing, China | 2026-01-01 03:00</div>
+      <div class="obx-clicked-detail" id="obx-clicked-detail">Click any chart point, bar, slice, map marker, or table row. This title updates explicitly with the clicked login.</div>
+    </section>
     <section class="obx-kpis" aria-label="Risk summary">
-      <div class="kpi-card"><div>Total Logins</div><div class="obx-metric-value" id="obx-kpi-total">0</div></div>
-      <div class="kpi-card"><div>Safe</div><div class="obx-metric-value" id="obx-kpi-safe">0</div><div class="obx-metric-delta" id="obx-kpi-safe-delta"></div></div>
-      <div class="kpi-card"><div>Suspicious</div><div class="obx-metric-value" id="obx-kpi-suspicious">0</div><div class="obx-metric-delta" id="obx-kpi-suspicious-delta"></div></div>
-      <div class="kpi-card"><div>High Risk</div><div class="obx-metric-value" id="obx-kpi-high">0</div><div class="obx-metric-delta" id="obx-kpi-high-delta"></div></div>
+      <div class="kpi-card kpi-total"><div>Total Logins</div><div class="obx-metric-value" id="obx-kpi-total">0</div></div>
+      <div class="kpi-card kpi-safe"><div>Safe</div><div class="obx-metric-value" id="obx-kpi-safe">0</div><div class="obx-metric-delta" id="obx-kpi-safe-delta"></div></div>
+      <div class="kpi-card kpi-suspicious"><div>Suspicious</div><div class="obx-metric-value" id="obx-kpi-suspicious">0</div><div class="obx-metric-delta" id="obx-kpi-suspicious-delta"></div></div>
+      <div class="kpi-card kpi-high"><div>High Risk</div><div class="obx-metric-value" id="obx-kpi-high">0</div><div class="obx-metric-delta" id="obx-kpi-high-delta"></div></div>
     </section>
     <hr>
     <div class="obx-cols">
       <section>
-        <h3 class="obx-chart-title">Risk Level Distribution</h3>
+        <h3 class="obx-chart-title" id="obx-title-risk-pie">Risk Level Distribution</h3>
+        <div class="obx-plot" id="obx-plot-risk-pie" role="img" aria-label="Risk Level Distribution"></div>
+        <p class="obx-map-note" id="obx-note-risk-pie" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
         <svg class="obx-chart" id="obx-risk-pie" viewBox="0 0 520 360" role="img" aria-label="Risk Level Distribution"></svg>
       </section>
       <section>
-        <h3 class="obx-chart-title">Risk Score Distribution</h3>
+        <h3 class="obx-chart-title" id="obx-title-risk-hist">Risk Score Distribution</h3>
+        <div class="obx-plot" id="obx-plot-risk-hist" role="img" aria-label="Risk Score Distribution"></div>
+        <p class="obx-map-note" id="obx-note-risk-hist" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
         <svg class="obx-chart" id="obx-risk-hist" viewBox="0 0 520 360" role="img" aria-label="Risk Score Distribution"></svg>
       </section>
     </div>
     <hr>
     <section>
-      <h3 class="obx-chart-title">Login Activity Timeline by Risk Level</h3>
+      <h3 class="obx-chart-title" id="obx-title-timeline">Login Activity Timeline by Risk Level</h3>
+      <div class="obx-plot" id="obx-plot-timeline" role="img" aria-label="Login Activity Timeline by Risk Level"></div>
+      <p class="obx-map-note" id="obx-note-timeline" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
       <svg class="obx-chart" id="obx-timeline" viewBox="0 0 1060 380" role="img" aria-label="Login Activity Timeline by Risk Level"></svg>
     </section>
     <hr>
@@ -135,9 +160,13 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
         <p class="obx-map-note" id="obx-map-fallback-note" hidden>Dynamic map tiles unavailable. Showing the fallback sample map with the same login locations.</p>
       </section>
       <section>
-        <h3 class="obx-chart-title">Device Type Distribution</h3>
+        <h3 class="obx-chart-title" id="obx-title-device-pie">Device Type Distribution</h3>
+        <div class="obx-plot" id="obx-plot-device-pie" role="img" aria-label="Device Type Distribution"></div>
+        <p class="obx-map-note" id="obx-note-device-pie" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
         <svg class="obx-chart" id="obx-device-pie" viewBox="0 0 520 320" role="img" aria-label="Device Type Distribution"></svg>
-        <h3 class="obx-chart-title">Risk Level by Device Type</h3>
+        <h3 class="obx-chart-title" id="obx-title-device-bar">Risk Level by Device Type</h3>
+        <div class="obx-plot" id="obx-plot-device-bar" role="img" aria-label="Risk Level by Device Type"></div>
+        <p class="obx-map-note" id="obx-note-device-bar" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
         <svg class="obx-chart" id="obx-device-bar" viewBox="0 0 520 320" role="img" aria-label="Risk Level by Device Type"></svg>
       </section>
     </div>
@@ -153,30 +182,37 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       <select class="obx-select" id="obx-user-select"></select>
       <div class="obx-cols">
         <section>
-          <h3 class="obx-chart-title" id="obx-user-pie-title">Risk Distribution</h3>
+          <h3 class="obx-chart-title" id="obx-title-user-pie">Risk Distribution</h3>
+          <div class="obx-plot" id="obx-plot-user-pie" role="img" aria-label="Risk distribution for selected user"></div>
+          <p class="obx-map-note" id="obx-note-user-pie" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
           <svg class="obx-chart" id="obx-user-pie" viewBox="0 0 520 340" role="img" aria-label="Risk distribution for selected user"></svg>
         </section>
         <section>
-          <h3 class="obx-chart-title" id="obx-user-scatter-title">Risk Score Timeline</h3>
+          <h3 class="obx-chart-title" id="obx-title-user-scatter">Risk Score Timeline</h3>
+          <div class="obx-plot" id="obx-plot-user-scatter" role="img" aria-label="Risk score timeline for selected user"></div>
+          <p class="obx-map-note" id="obx-note-user-scatter" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
           <svg class="obx-chart" id="obx-user-scatter" viewBox="0 0 520 340" role="img" aria-label="Risk score timeline for selected user"></svg>
         </section>
       </div>
     </section>
     <hr>
     <section>
-      <h3 class="obx-chart-title">Feature Importance (Correlation with Risk Score)</h3>
-      <svg class="obx-chart" id="obx-feature-bar" viewBox="0 0 1060 400" role="img" aria-label="Feature Importance"></svg>
+      <h3 class="obx-chart-title" id="obx-title-feature-bar">Feature Importance (Correlation with Risk Score)</h3>
+      <div class="obx-plot-tall" id="obx-plot-feature-bar" role="img" aria-label="Feature Importance"></div>
+      <p class="obx-map-note" id="obx-note-feature-bar" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
+      <svg class="obx-chart" id="obx-feature-bar" viewBox="0 0 1060 440" role="img" aria-label="Feature Importance"></svg>
     </section>
   </main>
 </div>
 
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (function () {
   'use strict';
   var obxWeights = { model: 0.4, geo: 0.3, device: 0.2, brute: 0.1 };
-  var obxColors = { Safe: '#2E8B57', Suspicious: '#FFA500', 'High Risk': '#DC143C' };
-  var obxMapColors = { Safe: 'green', Suspicious: 'orange', 'High Risk': 'red' };
+  var obxColors = { Safe: '#00e676', Suspicious: '#ffab00', 'High Risk': '#ff1744' };
+  var obxMapColors = { Safe: '#00e676', Suspicious: '#ffab00', 'High Risk': '#ff1744' };
   var obxEvents = [
     { user: 'user_001', time: '2026-01-01 09:14', hour: 9, country: 'India', ip: '49.37.10.11', city: 'Mumbai', lat: 19.0760, lon: 72.8777, deviceType: 'Desktop', result: 'success', model: 0.12, geo: 0.05, device: 0.10, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.10 },
     { user: 'user_002', time: '2026-01-01 10:02', hour: 10, country: 'India', ip: '49.37.10.12', city: 'Delhi', lat: 28.6139, lon: 77.2090, deviceType: 'Mobile', result: 'success', model: 0.20, geo: 0.10, device: 0.20, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.15 },
@@ -198,6 +234,68 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     if (obxValue < 0.4) { return 'Safe'; }
     if (obxValue < 0.7) { return 'Suspicious'; }
     return 'High Risk';
+  }
+  var obxCurrentRows = obxEvents.slice();
+  var obxSelectedEvent = obxEvents[8];
+  var obxClickedTitles = {};
+  var obxPlotClickBound = {};
+  function obxEventTitle(obxEvent) {
+    return 'Selected: ' + obxEvent.user + ' | ' + obxEvent.riskCategory + ' | Score ' + obxEvent.riskScore.toFixed(3) + ' | ' + obxEvent.city + ', ' + obxEvent.country + ' | ' + obxEvent.time;
+  }
+  function obxSetClickedTitle(obxTitle, obxDetail, obxColor) {
+    document.getElementById('obx-clicked-title').textContent = obxTitle;
+    document.getElementById('obx-clicked-detail').textContent = obxDetail;
+    document.getElementById('obx-clicked-title-bar').style.setProperty('--obx-selected-color', obxColor || '#00e5ff');
+    document.title = obxTitle + ' | Login Security Dashboard';
+  }
+  function obxTitleWithClicked(obxKey, obxBase) {
+    return obxClickedTitles[obxKey] ? obxBase + ' | Clicked: ' + obxClickedTitles[obxKey] : obxBase;
+  }
+  function obxSyncChartHeadings() {
+    var obxSelected = document.getElementById('obx-user-select').value || obxSelectedEvent.user;
+    var obxHeadings = {
+      'risk-pie': 'Risk Level Distribution',
+      'risk-hist': 'Risk Score Distribution',
+      timeline: 'Login Activity Timeline by Risk Level',
+      'device-pie': 'Device Type Distribution',
+      'device-bar': 'Risk Level by Device Type',
+      'user-pie': 'Risk Distribution for ' + obxSelected,
+      'user-scatter': 'Risk Score Timeline for ' + obxSelected,
+      'feature-bar': 'Feature Importance (Correlation with Risk Score)'
+    };
+    Object.keys(obxHeadings).forEach(function (obxKey) {
+      var obxHeading = document.getElementById('obx-title-' + obxKey);
+      if (obxHeading) { obxHeading.textContent = obxTitleWithClicked(obxKey, obxHeadings[obxKey]); }
+    });
+  }
+  function obxMarkClickedChart(obxKey, obxBase, obxClicked) {
+    obxClickedTitles[obxKey] = obxClicked;
+    var obxTitle = obxTitleWithClicked(obxKey, obxBase);
+    var obxHeading = document.getElementById('obx-title-' + obxKey);
+    if (obxHeading) { obxHeading.textContent = obxTitle; }
+    var obxDiv = document.getElementById('obx-plot-' + obxKey);
+    if (obxDiv && !obxDiv.hidden && typeof window.Plotly !== 'undefined' && window.Plotly.relayout) {
+      window.Plotly.relayout(obxDiv, { 'title.text': obxTitle });
+    }
+  }
+  function obxSelectEvent(obxEvent, obxSource, obxChartKey, obxChartBase, obxClicked) {
+    if (!obxEvent) { return; }
+    obxSelectedEvent = obxEvent;
+    var obxSelect = document.getElementById('obx-user-select');
+    if (obxSelect && Array.prototype.some.call(obxSelect.options, function (obxOption) { return obxOption.value === obxEvent.user; })) {
+      obxSelect.value = obxEvent.user;
+    }
+    obxSetClickedTitle(obxEventTitle(obxEvent), 'Clicked from ' + obxSource + ' | Device ' + obxEvent.deviceType + ' | Result ' + obxEvent.result + ' | IP ' + obxEvent.ip + ' | Coordinates ' + obxEvent.lat.toFixed(4) + ', ' + obxEvent.lon.toFixed(4), obxColors[obxEvent.riskCategory]);
+    if (obxChartKey && obxChartBase && obxClicked) { obxMarkClickedChart(obxChartKey, obxChartBase, obxClicked); }
+    Array.prototype.forEach.call(document.querySelectorAll('tbody tr[data-obx-user]'), function (obxRow) {
+      obxRow.classList.toggle('obx-row-selected', obxRow.getAttribute('data-obx-user') === obxEvent.user);
+    });
+  }
+  function obxHighest(obxRows) {
+    return obxRows.slice().sort(function (obxA, obxB) { return obxB.riskScore - obxA.riskScore; })[0];
+  }
+  function obxFindEvent(obxPredicate) {
+    return obxHighest(obxCurrentRows.filter(obxPredicate));
   }
   obxEvents.forEach(function (obxEvent) {
     obxEvent.riskScore = obxScore(obxEvent);
@@ -248,9 +346,9 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       var obxX2 = obxCx + obxRadius * Math.cos(obxEnd);
       var obxY2 = obxCy + obxRadius * Math.sin(obxEnd);
       if (obxSlice.value === obxTotal) {
-        obxParts.push('<circle cx="' + obxCx + '" cy="' + obxCy + '" r="' + obxRadius + '" fill="' + obxSlice.color + '"></circle>');
+        obxParts.push('<circle class="obx-clickable" data-obx-slice="' + obxSlice.label + '" cx="' + obxCx + '" cy="' + obxCy + '" r="' + obxRadius + '" fill="' + obxSlice.color + '" stroke="#ffffff" stroke-width="2"><title>Click ' + obxSlice.label + '</title></circle>');
       } else {
-        obxParts.push('<path d="M ' + obxCx + ' ' + obxCy + ' L ' + obxX1.toFixed(1) + ' ' + obxY1.toFixed(1) + ' A ' + obxRadius + ' ' + obxRadius + ' 0 ' + obxLarge + ' 1 ' + obxX2.toFixed(1) + ' ' + obxY2.toFixed(1) + ' Z" fill="' + obxSlice.color + '"></path>');
+        obxParts.push('<path class="obx-clickable" data-obx-slice="' + obxSlice.label + '" d="M ' + obxCx + ' ' + obxCy + ' L ' + obxX1.toFixed(1) + ' ' + obxY1.toFixed(1) + ' A ' + obxRadius + ' ' + obxRadius + ' 0 ' + obxLarge + ' 1 ' + obxX2.toFixed(1) + ' ' + obxY2.toFixed(1) + ' Z" fill="' + obxSlice.color + '" stroke="#0b1220" stroke-width="2"><title>Click ' + obxSlice.label + '</title></path>');
       }
       var obxMid = obxAngle + obxSweep / 2;
       var obxTx = obxCx + obxRadius * 0.62 * Math.cos(obxMid);
@@ -278,6 +376,57 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     }
     return obxParts.join('');
   }
+
+  var obxPlotlyConfig = { responsive: true, scrollZoom: true, displaylogo: false };
+  function obxPlotLayout(obxTitle, obxExtra) {
+    var obxLayout = {
+      title: { text: obxTitle, font: { size: 17, color: '#ffffff' }, x: 0.5, xanchor: 'center' },
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: 'rgba(0,0,0,0)',
+      font: { color: '#e5e7eb', family: '"Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' },
+      margin: { l: 60, r: 30, t: 60, b: 60 },
+      legend: { title: { text: 'risk_category' }, font: { color: '#e5e7eb' } },
+      hovermode: 'closest',
+      xaxis: { gridcolor: 'rgba(0,229,255,.20)', zerolinecolor: '#7c4dff', linecolor: '#00e5ff' },
+      yaxis: { gridcolor: 'rgba(0,229,255,.20)', zerolinecolor: '#7c4dff', linecolor: '#00e5ff' }
+    };
+    Object.keys(obxExtra || {}).forEach(function (obxKey) { obxLayout[obxKey] = obxExtra[obxKey]; });
+    return obxLayout;
+  }
+  function obxAxis(obxTitle, obxExtra) {
+    var obxResult = { title: { text: obxTitle }, gridcolor: 'rgba(0,229,255,.20)', zerolinecolor: '#7c4dff', linecolor: '#00e5ff' };
+    Object.keys(obxExtra || {}).forEach(function (obxKey) { obxResult[obxKey] = obxExtra[obxKey]; });
+    return obxResult;
+  }
+  function obxRenderPlotly(obxKey, obxTraces, obxLayout) {
+    var obxDiv = document.getElementById('obx-plot-' + obxKey);
+    var obxSvg = document.getElementById('obx-' + obxKey);
+    var obxNote = document.getElementById('obx-note-' + obxKey);
+    var obxHeading = document.getElementById('obx-title-' + obxKey);
+    var obxHasData = obxTraces.some(function (obxTrace) {
+      return (obxTrace.values && obxTrace.values.some(function (obxValue) { return obxValue > 0; })) ||
+        (obxTrace.x && obxTrace.x.length > 0) || (obxTrace.y && obxTrace.y.length > 0);
+    });
+    try {
+      if (!obxHasData || typeof window.Plotly === 'undefined') { throw new Error('Plotly unavailable'); }
+      window.Plotly.react(obxDiv, obxTraces, obxLayout, obxPlotlyConfig);
+      if (!obxPlotClickBound[obxKey] && obxDiv.on) {
+        obxDiv.on('plotly_click', function (obxData) { obxHandlePlotClick(obxKey, obxData); });
+        obxPlotClickBound[obxKey] = true;
+      }
+      obxDiv.hidden = false;
+      obxSvg.hidden = true;
+      obxNote.hidden = true;
+      if (obxHeading) { obxHeading.hidden = true; }
+      return true;
+    } catch (obxError) {
+      obxDiv.hidden = true;
+      obxSvg.hidden = false;
+      obxNote.hidden = false;
+      if (obxHeading) { obxHeading.hidden = false; }
+      return false;
+    }
+  }
   function obxRenderKpis(obxRows) {
     var obxTotal = obxRows.length;
     var obxResult = obxCounts(obxRows);
@@ -299,6 +448,21 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       { label: 'Suspicious', value: obxResult.Suspicious, color: obxColors.Suspicious },
       { label: 'High Risk', value: obxResult['High Risk'], color: obxColors['High Risk'] }
     ], 290, 180, 140);
+  }
+  function obxPlotRiskPie(obxRows) {
+    var obxResult = obxCounts(obxRows);
+    var obxLabels = ['Safe', 'Suspicious', 'High Risk'].filter(function (obxBandName) { return obxResult[obxBandName] > 0; });
+    obxRenderPlotly('risk-pie', [{
+      type: 'pie',
+      labels: obxLabels,
+      values: obxLabels.map(function (obxBandName) { return obxResult[obxBandName]; }),
+      customdata: obxLabels,
+      marker: { colors: obxLabels.map(function (obxBandName) { return obxColors[obxBandName]; }), line: { color: '#ffffff', width: 2 } },
+      textposition: 'inside',
+      textinfo: 'percent+label',
+      hovertemplate: 'risk_category=%{label}<br>count=%{value}<br>percent=%{percent}<extra></extra>',
+      sort: false
+    }], obxPlotLayout(obxTitleWithClicked('risk-pie', 'Risk Level Distribution'), { legend: { title: { text: '' }, font: { color: '#e5e7eb' } } }));
   }
   function obxRenderHistogram(obxRows) {
     var obxBins = 10;
@@ -326,7 +490,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       obxData[obxBandName].forEach(function (obxValue, obxIndex) {
         if (obxValue === 0) { return; }
         var obxBarHeight = obxValue / obxMax * obxHeight;
-        obxParts.push('<rect x="' + (obxLeft + obxIndex * obxBinWidth + 1).toFixed(1) + '" y="' + (obxTop + obxHeight - obxBarHeight).toFixed(1) + '" width="' + (obxBinWidth - 2).toFixed(1) + '" height="' + obxBarHeight.toFixed(1) + '" fill="' + obxColors[obxBandName] + '" fill-opacity="0.75"></rect>');
+        obxParts.push('<rect class="obx-clickable" data-obx-band="' + obxBandName + '" data-obx-score="' + ((obxIndex + 0.5) / obxBins).toFixed(3) + '" x="' + (obxLeft + obxIndex * obxBinWidth + 1).toFixed(1) + '" y="' + (obxTop + obxHeight - obxBarHeight).toFixed(1) + '" width="' + (obxBinWidth - 2).toFixed(1) + '" height="' + obxBarHeight.toFixed(1) + '" fill="' + obxColors[obxBandName] + '" fill-opacity="0.92" stroke="#ffffff"><title>Click ' + obxBandName + ' histogram bar</title></rect>');
       });
     });
     var obxTick;
@@ -340,6 +504,28 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       { label: 'High Risk', color: obxColors['High Risk'] }
     ], 8, 8));
     document.getElementById('obx-risk-hist').innerHTML = obxParts.join('');
+  }
+  function obxPlotHistogram(obxRows) {
+    var obxTraces = ['Safe', 'Suspicious', 'High Risk'].filter(function (obxBandName) {
+      return obxRows.some(function (obxEvent) { return obxEvent.riskCategory === obxBandName; });
+    }).map(function (obxBandName) {
+      return {
+        type: 'histogram',
+        name: obxBandName,
+        x: obxRows.filter(function (obxEvent) { return obxEvent.riskCategory === obxBandName; }).map(function (obxEvent) { return obxEvent.riskScore; }),
+        customdata: obxRows.filter(function (obxEvent) { return obxEvent.riskCategory === obxBandName; }).map(function (obxEvent) { return obxEvent.user; }),
+        nbinsx: 30,
+        marker: { color: obxColors[obxBandName], line: { color: '#ffffff', width: 1 } },
+        opacity: 0.92,
+        hovertemplate: 'risk_category=' + obxBandName + '<br>risk_score=%{x:.3f}<br>count=%{y}<extra></extra>'
+      };
+    });
+    obxRenderPlotly('risk-hist', obxTraces, obxPlotLayout(obxTitleWithClicked('risk-hist', 'Risk Score Distribution'), {
+      barmode: 'overlay',
+      bargap: 0.1,
+      xaxis: obxAxis('Risk Score', { range: [0, 1] }),
+      yaxis: obxAxis('Frequency', { rangemode: 'tozero' })
+    }));
   }
   function obxRenderTimeline(obxRows) {
     var obxLeft = 56;
@@ -376,10 +562,10 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
         return obxX(obxIndex).toFixed(1) + ',' + (obxTop + obxHeight - obxValue / obxMax * obxHeight).toFixed(1);
       });
       if (obxPoints.length > 1) {
-        obxParts.push('<polyline points="' + obxPoints.join(' ') + '" fill="none" stroke="' + obxColors[obxBandName] + '" stroke-width="2.5"></polyline>');
+        obxParts.push('<polyline points="' + obxPoints.join(' ') + '" fill="none" stroke="' + obxColors[obxBandName] + '" stroke-width="4"></polyline>');
       }
       obxSeries[obxBandName].forEach(function (obxValue, obxIndex) {
-        obxParts.push('<circle cx="' + obxX(obxIndex).toFixed(1) + '" cy="' + (obxTop + obxHeight - obxValue / obxMax * obxHeight).toFixed(1) + '" r="4" fill="' + obxColors[obxBandName] + '"><title>' + obxBandName + ' ' + obxValue + '</title></circle>');
+        obxParts.push('<circle class="obx-clickable" data-obx-band="' + obxBandName + '" data-obx-hour="' + obxHours[obxIndex] + '" cx="' + obxX(obxIndex).toFixed(1) + '" cy="' + (obxTop + obxHeight - obxValue / obxMax * obxHeight).toFixed(1) + '" r="7" fill="' + obxColors[obxBandName] + '" stroke="#ffffff" stroke-width="1.5"><title>Click ' + obxBandName + ' ' + obxValue + '</title></circle>');
       });
     });
     obxParts.push(obxLegend([
@@ -388,6 +574,35 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       { label: 'High Risk', color: obxColors['High Risk'] }
     ], 8, 8));
     document.getElementById('obx-timeline').innerHTML = obxParts.join('');
+  }
+  function obxPlotTimeline(obxRows) {
+    var obxTraces = ['Safe', 'Suspicious', 'High Risk'].filter(function (obxBandName) {
+      return obxRows.some(function (obxEvent) { return obxEvent.riskCategory === obxBandName; });
+    }).map(function (obxBandName) {
+      var obxByHour = {};
+      obxRows.forEach(function (obxEvent) {
+        if (obxEvent.riskCategory !== obxBandName) { return; }
+        var obxHourKey = obxEvent.time.slice(0, 13) + ':00';
+        obxByHour[obxHourKey] = (obxByHour[obxHourKey] || 0) + 1;
+      });
+      var obxHours = Object.keys(obxByHour).sort();
+      return {
+        type: 'scatter',
+        mode: 'lines+markers',
+        name: obxBandName,
+        x: obxHours,
+        y: obxHours.map(function (obxHour) { return obxByHour[obxHour]; }),
+        customdata: obxHours.map(function (obxHour) { return obxBandName + '|' + obxHour; }),
+        line: { color: obxColors[obxBandName], width: 4, shape: 'spline', smoothing: 0.65 },
+        marker: { color: obxColors[obxBandName], size: 9, line: { color: '#ffffff', width: 1.5 } },
+        hovertemplate: 'risk_category=' + obxBandName + '<br>hour=%{x}<br>count=%{y}<extra></extra>'
+      };
+    });
+    obxRenderPlotly('timeline', obxTraces, obxPlotLayout(obxTitleWithClicked('timeline', 'Login Activity Timeline by Risk Level'), {
+      hovermode: 'x unified',
+      xaxis: obxAxis('Time', { type: 'date' }),
+      yaxis: obxAxis('Number of Logins', { rangemode: 'tozero' })
+    }));
   }
   function obxRenderMapFallback(obxRows) {
     var obxParts = ['<rect x="0" y="0" width="700" height="500" fill="#aad3df"></rect>'];
@@ -413,7 +628,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     obxRows.forEach(function (obxEvent) {
       var obxCx = (obxEvent.lon + 180) / 360 * 700;
       var obxCy = (90 - obxEvent.lat) / 180 * 500;
-      obxParts.push('<circle cx="' + obxCx.toFixed(1) + '" cy="' + obxCy.toFixed(1) + '" r="5" fill="' + obxMapColors[obxEvent.riskCategory] + '" fill-opacity="0.7" stroke="' + obxMapColors[obxEvent.riskCategory] + '" stroke-width="1.5"><title>User: ' + obxEvent.user + ' | Risk: ' + obxEvent.riskCategory + ' | Score: ' + obxEvent.riskScore.toFixed(3) + ' | Country: ' + obxEvent.country + ' | Time: ' + obxEvent.time + '</title></circle>');
+      obxParts.push('<circle class="obx-clickable" data-obx-user="' + obxEvent.user + '" cx="' + obxCx.toFixed(1) + '" cy="' + obxCy.toFixed(1) + '" r="7" fill="' + obxMapColors[obxEvent.riskCategory] + '" fill-opacity="0.7" stroke="' + obxMapColors[obxEvent.riskCategory] + '" stroke-width="1.5"><title>User: ' + obxEvent.user + ' | Risk: ' + obxEvent.riskCategory + ' | Score: ' + obxEvent.riskScore.toFixed(3) + ' | Country: ' + obxEvent.country + ' | Time: ' + obxEvent.time + '</title></circle>');
     });
     obxParts.push('<rect x="8" y="462" width="210" height="30" fill="#ffffff" fill-opacity="0.85"></rect>');
     obxParts.push('<text x="16" y="481" fill="#333333" font-size="12">OpenStreetMap style sample map</text>');
@@ -477,13 +692,15 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       obxRows.forEach(function (obxEvent) {
         var obxColor = obxMapColors[obxEvent.riskCategory];
         var obxMarker = window.L.circleMarker([obxEvent.lat, obxEvent.lon], {
-          radius: 5,
-          color: obxColor,
+          radius: 7,
+          weight: 2,
+          color: '#ffffff',
           fillColor: obxColor,
           fill: true,
           fillOpacity: 0.7
         });
         obxMarker.bindPopup(obxMapPopup(obxEvent));
+        obxMarker.on('click', function () { obxSelectEvent(obxEvent, 'Geographic Map'); });
         obxMarker.bindTooltip(obxEvent.user + ' | ' + obxEvent.city + ', ' + obxEvent.country + ' | ' + obxEvent.riskCategory + ' ' + obxEvent.riskScore.toFixed(3));
         obxMarker.addTo(obxLeafletLayer);
         obxLeafletMarkers[obxEvent.user] = obxMarker;
@@ -514,7 +731,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     if (obxMarker) { obxMarker.openPopup(); }
   }
   function obxRenderDevice(obxRows) {
-    var obxDeviceColors = { Desktop: '#636efa', Mobile: '#EF553B' };
+    var obxDeviceColors = { Desktop: '#00e5ff', Mobile: '#ff4081' };
     var obxDeviceCounts = { Desktop: 0, Mobile: 0 };
     obxRows.forEach(function (obxEvent) { obxDeviceCounts[obxEvent.deviceType] += 1; });
     obxPie('obx-device-pie', [
@@ -538,7 +755,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
         if (obxCount === 0) { return; }
         var obxBarHeight = obxCount / obxMax * obxHeight;
         obxStackY -= obxBarHeight;
-        obxParts.push('<rect x="' + obxBaseX + '" y="' + obxStackY.toFixed(1) + '" width="90" height="' + obxBarHeight.toFixed(1) + '" fill="' + obxColors[obxBandName] + '"></rect>');
+        obxParts.push('<rect class="obx-clickable" data-obx-device="' + obxDevice + '" data-obx-band="' + obxBandName + '" x="' + obxBaseX + '" y="' + obxStackY.toFixed(1) + '" width="90" height="' + obxBarHeight.toFixed(1) + '" fill="' + obxColors[obxBandName] + '" stroke="#ffffff"><title>Click ' + obxDevice + ' ' + obxBandName + '</title></rect>');
       });
       obxParts.push('<text x="' + (obxBaseX + 45) + '" y="' + (obxTop + obxHeight + 20) + '" fill="#9ca3af" font-size="12" text-anchor="middle">' + obxDevice + '</text>');
     });
@@ -549,6 +766,44 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     ], 8, 8));
     document.getElementById('obx-device-bar').innerHTML = obxParts.join('');
   }
+  function obxPlotDevice(obxRows) {
+    var obxDeviceColors = { Desktop: '#00e5ff', Mobile: '#ff4081' };
+    var obxDevices = ['Desktop', 'Mobile'].filter(function (obxDevice) {
+      return obxRows.some(function (obxEvent) { return obxEvent.deviceType === obxDevice; });
+    });
+    obxRenderPlotly('device-pie', [{
+      type: 'pie',
+      labels: obxDevices,
+      values: obxDevices.map(function (obxDevice) {
+        return obxRows.filter(function (obxEvent) { return obxEvent.deviceType === obxDevice; }).length;
+      }),
+      customdata: obxDevices,
+      marker: { colors: obxDevices.map(function (obxDevice) { return obxDeviceColors[obxDevice]; }), line: { color: '#ffffff', width: 2 } },
+      textinfo: 'percent+label',
+      hovertemplate: 'device_type=%{label}<br>count=%{value}<br>percent=%{percent}<extra></extra>',
+      sort: false
+    }], obxPlotLayout(obxTitleWithClicked('device-pie', 'Device Type Distribution'), { legend: { title: { text: '' }, font: { color: '#e5e7eb' } } }));
+    var obxTraces = ['Safe', 'Suspicious', 'High Risk'].filter(function (obxBandName) {
+      return obxRows.some(function (obxEvent) { return obxEvent.riskCategory === obxBandName; });
+    }).map(function (obxBandName) {
+      return {
+        type: 'bar',
+        name: obxBandName,
+        x: obxDevices,
+        y: obxDevices.map(function (obxDevice) {
+          return obxRows.filter(function (obxEvent) { return obxEvent.deviceType === obxDevice && obxEvent.riskCategory === obxBandName; }).length;
+        }),
+        customdata: obxDevices.map(function (obxDevice) { return obxDevice + '|' + obxBandName; }),
+        marker: { color: obxColors[obxBandName], line: { color: '#ffffff', width: 1 } },
+        hovertemplate: 'device_type=%{x}<br>risk_category=' + obxBandName + '<br>count=%{y}<extra></extra>'
+      };
+    });
+    obxRenderPlotly('device-bar', obxTraces, obxPlotLayout(obxTitleWithClicked('device-bar', 'Risk Level by Device Type'), {
+      barmode: 'relative',
+      xaxis: obxAxis('device_type'),
+      yaxis: obxAxis('count', { rangemode: 'tozero' })
+    }));
+  }
   function obxRenderHighRisk(obxRows) {
     var obxHigh = obxRows.filter(function (obxEvent) { return obxEvent.riskCategory === 'High Risk'; });
     obxHigh.sort(function (obxA, obxB) { return obxB.riskScore - obxA.riskScore; });
@@ -558,7 +813,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       return;
     }
     var obxBody = obxHigh.map(function (obxEvent) {
-      return '<tr><td>' + obxEvent.user + '</td><td>' + obxEvent.time + '</td><td>' + obxEvent.country + '</td><td>' + obxEvent.ip + '</td><td>' + obxEvent.deviceType + '</td><td>' + obxEvent.riskScore.toFixed(3) + '</td><td>' + obxEvent.riskCategory + '</td></tr>';
+      return '<tr data-obx-user="' + obxEvent.user + '" class="' + (obxSelectedEvent && obxSelectedEvent.user === obxEvent.user ? 'obx-row-selected' : '') + '"><td>' + obxEvent.user + '</td><td>' + obxEvent.time + '</td><td>' + obxEvent.country + '</td><td>' + obxEvent.ip + '</td><td>' + obxEvent.deviceType + '</td><td>' + obxEvent.riskScore.toFixed(3) + '</td><td>' + obxEvent.riskCategory + '</td></tr>';
     }).join('');
     obxWrap.innerHTML = '<div class="obx-scroll"><table><thead><tr><th>user_id</th><th>timestamp</th><th>country</th><th>ip_address</th><th>device_type</th><th>risk_score</th><th>risk_category</th></tr></thead><tbody>' + obxBody + '</tbody></table></div>';
   }
@@ -574,8 +829,8 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     }).join('');
     if (obxUsers.indexOf(obxCurrent) !== -1) { obxSelect.value = obxCurrent; }
     var obxSelected = obxSelect.value || obxUsers[0] || '';
-    document.getElementById('obx-user-pie-title').textContent = 'Risk Distribution for ' + obxSelected;
-    document.getElementById('obx-user-scatter-title').textContent = 'Risk Score Timeline for ' + obxSelected;
+    document.getElementById('obx-title-user-pie').textContent = obxTitleWithClicked('user-pie', 'Risk Distribution for ' + obxSelected);
+    document.getElementById('obx-title-user-scatter').textContent = obxTitleWithClicked('user-scatter', 'Risk Score Timeline for ' + obxSelected);
     var obxUserRows = obxRows.filter(function (obxEvent) { return obxEvent.user === obxSelected; });
     var obxResult = obxCounts(obxUserRows);
     obxPie('obx-user-pie', [
@@ -591,7 +846,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     obxUserRows.forEach(function (obxEvent) {
       var obxX = obxLeft + obxEvent.hour / 24 * obxWidth;
       var obxY = obxTop + obxHeight - obxEvent.riskScore * obxHeight;
-      obxParts.push('<circle cx="' + obxX.toFixed(1) + '" cy="' + obxY.toFixed(1) + '" r="6" fill="' + obxColors[obxEvent.riskCategory] + '"><title>' + obxEvent.time + ' ' + obxEvent.riskScore.toFixed(3) + '</title></circle>');
+      obxParts.push('<circle class="obx-clickable" data-obx-user="' + obxEvent.user + '" cx="' + obxX.toFixed(1) + '" cy="' + obxY.toFixed(1) + '" r="9" fill="' + obxColors[obxEvent.riskCategory] + '" stroke="#ffffff" stroke-width="2"><title>Click ' + obxEvent.user + ' ' + obxEvent.time + ' ' + obxEvent.riskScore.toFixed(3) + '</title></circle>');
       obxParts.push('<text x="' + obxX.toFixed(1) + '" y="' + (obxTop + obxHeight + 20) + '" fill="#9ca3af" font-size="12" text-anchor="middle">' + obxEvent.time.slice(11) + '</text>');
     });
     obxParts.push(obxLegend([
@@ -600,6 +855,40 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       { label: 'High Risk', color: obxColors['High Risk'] }
     ], 8, 8));
     document.getElementById('obx-user-scatter').innerHTML = obxParts.join('');
+  }
+  function obxPlotUser(obxRows) {
+    var obxSelected = document.getElementById('obx-user-select').value;
+    var obxUserRows = obxRows.filter(function (obxEvent) { return obxEvent.user === obxSelected; }).slice();
+    obxUserRows.sort(function (obxA, obxB) { return obxA.time < obxB.time ? -1 : 1; });
+    var obxResult = obxCounts(obxUserRows);
+    var obxLabels = ['Safe', 'Suspicious', 'High Risk'].filter(function (obxBandName) { return obxResult[obxBandName] > 0; });
+    obxRenderPlotly('user-pie', [{
+      type: 'pie',
+      labels: obxLabels,
+      values: obxLabels.map(function (obxBandName) { return obxResult[obxBandName]; }),
+      customdata: obxLabels,
+      marker: { colors: obxLabels.map(function (obxBandName) { return obxColors[obxBandName]; }), line: { color: '#ffffff', width: 2 } },
+      textinfo: 'percent+label',
+      hovertemplate: 'risk_category=%{label}<br>count=%{value}<br>percent=%{percent}<extra></extra>',
+      sort: false
+    }], obxPlotLayout(obxTitleWithClicked('user-pie', 'Risk Distribution for ' + obxSelected), { legend: { title: { text: '' }, font: { color: '#e5e7eb' } } }));
+    var obxTraces = obxLabels.map(function (obxBandName) {
+      var obxBandRows = obxUserRows.filter(function (obxEvent) { return obxEvent.riskCategory === obxBandName; });
+      return {
+        type: 'scatter',
+        mode: 'markers',
+        name: obxBandName,
+        x: obxBandRows.map(function (obxEvent) { return obxEvent.time; }),
+        y: obxBandRows.map(function (obxEvent) { return obxEvent.riskScore; }),
+        customdata: obxBandRows.map(function (obxEvent) { return obxEvent.user; }),
+        marker: { color: obxColors[obxBandName], size: 14, line: { color: '#ffffff', width: 2 } },
+        hovertemplate: 'timestamp=%{x}<br>risk_score=%{y:.3f}<br>risk_category=' + obxBandName + '<extra></extra>'
+      };
+    });
+    obxRenderPlotly('user-scatter', obxTraces, obxPlotLayout(obxTitleWithClicked('user-scatter', 'Risk Score Timeline for ' + obxSelected), {
+      xaxis: obxAxis('timestamp', { type: 'date' }),
+      yaxis: obxAxis('risk_score', { range: [0, 1] })
+    }));
   }
   function obxCorrelation(obxRows, obxKey) {
     if (obxRows.length < 2) { return 0; }
@@ -634,37 +923,173 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     var obxTop = 30;
     var obxWidth = 960;
     var obxHeight = 250;
-    var obxParts = [obxAxes(obxLeft, obxTop, obxWidth, obxHeight, 1, 'Importance Score', 'Features')];
+    var obxParts = [obxAxes(obxLeft, obxTop, obxWidth, obxHeight, 1, 'Importance Score', '')];
+    obxParts.push('<text x="' + (obxLeft + obxWidth / 2) + '" y="432" fill="#e5e7eb" font-size="13" text-anchor="middle">Features</text>');
     var obxSlot = obxWidth / obxFeatures.length;
     obxFeatures.forEach(function (obxFeature, obxIndex) {
       var obxValue = obxCorrelation(obxRows, obxFeature.key);
       var obxBarHeight = obxValue * obxHeight;
       var obxX = obxLeft + obxIndex * obxSlot + obxSlot * 0.22;
-      obxParts.push('<rect x="' + obxX.toFixed(1) + '" y="' + (obxTop + obxHeight - obxBarHeight).toFixed(1) + '" width="' + (obxSlot * 0.56).toFixed(1) + '" height="' + obxBarHeight.toFixed(1) + '" fill="#636efa"></rect>');
+      var obxFeatureColors = ['#00e5ff', '#7c4dff', '#ff4081', '#ffea00', '#00e676', '#ff6d00'];
+      obxParts.push('<rect class="obx-clickable" data-obx-feature="' + obxFeature.label + '" data-obx-importance="' + obxValue.toFixed(3) + '" x="' + obxX.toFixed(1) + '" y="' + (obxTop + obxHeight - obxBarHeight).toFixed(1) + '" width="' + (obxSlot * 0.56).toFixed(1) + '" height="' + obxBarHeight.toFixed(1) + '" fill="' + obxFeatureColors[obxIndex] + '" stroke="#ffffff" stroke-width="1.5"><title>Click ' + obxFeature.label + ' ' + obxValue.toFixed(3) + '</title></rect>');
       var obxLabelX = obxLeft + obxIndex * obxSlot + obxSlot / 2;
       var obxLabelY = obxTop + obxHeight + 14;
       obxParts.push('<text x="' + obxLabelX.toFixed(1) + '" y="' + obxLabelY + '" fill="#9ca3af" font-size="12" text-anchor="end" transform="rotate(-45 ' + obxLabelX.toFixed(1) + ' ' + obxLabelY + ')">' + obxFeature.label + '</text>');
     });
     document.getElementById('obx-feature-bar').innerHTML = obxParts.join('');
   }
+  function obxPlotFeatures(obxRows) {
+    var obxFeatures = [
+      { label: 'geo_anomaly_score', key: 'geo' },
+      { label: 'device_novelty_score', key: 'device' },
+      { label: 'brute_force_score', key: 'brute' },
+      { label: 'failed_attempts_30min', key: 'failed' },
+      { label: 'is_odd_hour', key: 'oddHour' },
+      { label: 'frequency_anomaly_score', key: 'frequency' }
+    ];
+    obxRenderPlotly('feature-bar', [{
+      type: 'bar',
+      x: obxFeatures.map(function (obxFeature) { return obxFeature.label; }),
+      y: obxFeatures.map(function (obxFeature) { return obxCorrelation(obxRows, obxFeature.key); }),
+      customdata: obxFeatures.map(function (obxFeature) { return obxFeature.label; }),
+      marker: { color: ['#00e5ff', '#7c4dff', '#ff4081', '#ffea00', '#00e676', '#ff6d00'], line: { color: '#ffffff', width: 1.5 } },
+      hovertemplate: 'Features=%{x}<br>Importance Score=%{y:.3f}<extra></extra>'
+    }], obxPlotLayout(obxTitleWithClicked('feature-bar', 'Feature Importance (Correlation with Risk Score)'), {
+      legend: { title: { text: '' }, font: { color: '#e5e7eb' } },
+      showlegend: false,
+      margin: { l: 60, r: 30, t: 60, b: 180 },
+      xaxis: obxAxis('Features', { tickangle: -45, automargin: true, tickfont: { size: 12 }, title: { text: 'Features', standoff: 90 } }),
+      yaxis: obxAxis('Importance Score', { range: [0, 1] })
+    }));
+  }
+
+  function obxHandlePlotClick(obxKey, obxData) {
+    if (!obxData || !obxData.points || obxData.points.length === 0) { return; }
+    var obxPoint = obxData.points[0];
+    var obxTraceName = obxPoint.data && obxPoint.data.name ? obxPoint.data.name : '';
+    var obxEvent = null;
+    var obxClicked = '';
+    if (obxKey === 'risk-pie') {
+      var obxBandName = String(obxPoint.label || obxPoint.customdata || '');
+      obxEvent = obxFindEvent(function (obxRow) { return obxRow.riskCategory === obxBandName; });
+      obxClicked = obxBandName + ' (' + obxPoint.value + ' logins)';
+      obxSelectEvent(obxEvent, 'Risk Level Distribution', obxKey, 'Risk Level Distribution', obxClicked);
+    } else if (obxKey === 'risk-hist') {
+      var obxScore = Number(obxPoint.x);
+      obxEvent = obxCurrentRows.slice().sort(function (obxA, obxB) { return Math.abs(obxA.riskScore - obxScore) - Math.abs(obxB.riskScore - obxScore); })[0];
+      obxClicked = obxTraceName + ' score ' + obxScore.toFixed(3);
+      obxSelectEvent(obxEvent, 'Risk Score Distribution', obxKey, 'Risk Score Distribution', obxClicked);
+    } else if (obxKey === 'timeline') {
+      var obxHour = Number(String(obxPoint.x).slice(11, 13));
+      obxEvent = obxFindEvent(function (obxRow) { return obxRow.hour === obxHour && obxRow.riskCategory === obxTraceName; });
+      obxClicked = obxTraceName + ' at ' + String(obxPoint.x).slice(11, 16);
+      obxSelectEvent(obxEvent, 'Login Activity Timeline', obxKey, 'Login Activity Timeline by Risk Level', obxClicked);
+    } else if (obxKey === 'device-pie') {
+      var obxDevice = String(obxPoint.label || obxPoint.customdata || '');
+      obxEvent = obxFindEvent(function (obxRow) { return obxRow.deviceType === obxDevice; });
+      obxClicked = obxDevice + ' (' + obxPoint.value + ' logins)';
+      obxSelectEvent(obxEvent, 'Device Type Distribution', obxKey, 'Device Type Distribution', obxClicked);
+    } else if (obxKey === 'device-bar') {
+      obxEvent = obxFindEvent(function (obxRow) { return obxRow.deviceType === obxPoint.x && obxRow.riskCategory === obxTraceName; });
+      obxClicked = obxPoint.x + ' | ' + obxTraceName + ' (' + obxPoint.y + ')';
+      obxSelectEvent(obxEvent, 'Risk Level by Device Type', obxKey, 'Risk Level by Device Type', obxClicked);
+    } else if (obxKey === 'user-pie') {
+      var obxUser = document.getElementById('obx-user-select').value;
+      var obxUserBand = String(obxPoint.label || obxPoint.customdata || '');
+      obxEvent = obxFindEvent(function (obxRow) { return obxRow.user === obxUser && obxRow.riskCategory === obxUserBand; });
+      obxClicked = obxUser + ' | ' + obxUserBand;
+      obxSelectEvent(obxEvent, 'User Risk Distribution', obxKey, 'Risk Distribution for ' + obxUser, obxClicked);
+    } else if (obxKey === 'user-scatter') {
+      obxEvent = obxEvents.filter(function (obxRow) { return obxRow.user === obxPoint.customdata; })[0];
+      obxClicked = obxEvent.user + ' score ' + obxEvent.riskScore.toFixed(3);
+      obxSelectEvent(obxEvent, 'User Risk Score Timeline', obxKey, 'Risk Score Timeline for ' + obxEvent.user, obxClicked);
+    } else if (obxKey === 'feature-bar') {
+      var obxFeature = String(obxPoint.x || obxPoint.customdata || '');
+      var obxImportance = Number(obxPoint.y).toFixed(3);
+      obxMarkClickedChart(obxKey, 'Feature Importance (Correlation with Risk Score)', obxFeature + ' ' + obxImportance);
+      obxSetClickedTitle('Selected Feature: ' + obxFeature + ' | Importance ' + obxImportance + ' | Correlation with Risk Score', 'Clicked from Feature Importance | Current login selection remains ' + obxEventTitle(obxSelectedEvent), '#7c4dff');
+    }
+  }
+  function obxHandleFallbackClick(obxTarget) {
+    var obxUser = obxTarget.getAttribute('data-obx-user');
+    if (obxUser) {
+      obxSelectEvent(obxEvents.filter(function (obxRow) { return obxRow.user === obxUser; })[0], 'Clicked login');
+      return true;
+    }
+    var obxFeature = obxTarget.getAttribute('data-obx-feature');
+    if (obxFeature) {
+      var obxImportance = obxTarget.getAttribute('data-obx-importance');
+      obxMarkClickedChart('feature-bar', 'Feature Importance (Correlation with Risk Score)', obxFeature + ' ' + obxImportance);
+      obxSetClickedTitle('Selected Feature: ' + obxFeature + ' | Importance ' + obxImportance + ' | Correlation with Risk Score', 'Clicked from fallback Feature Importance | Current login selection remains ' + obxEventTitle(obxSelectedEvent), '#7c4dff');
+      return true;
+    }
+    var obxSlice = obxTarget.getAttribute('data-obx-slice');
+    if (obxSlice) {
+      var obxSliceEvent = obxFindEvent(function (obxRow) { return obxRow.riskCategory === obxSlice || obxRow.deviceType === obxSlice; });
+      obxSelectEvent(obxSliceEvent, 'Clicked chart slice');
+      return true;
+    }
+    var obxBandName = obxTarget.getAttribute('data-obx-band');
+    var obxDevice = obxTarget.getAttribute('data-obx-device');
+    var obxHour = obxTarget.getAttribute('data-obx-hour');
+    var obxScore = obxTarget.getAttribute('data-obx-score');
+    if (obxBandName) {
+      var obxEvent = obxFindEvent(function (obxRow) {
+        return obxRow.riskCategory === obxBandName && (!obxDevice || obxRow.deviceType === obxDevice) && (!obxHour || obxRow.hour === Number(obxHour));
+      });
+      if (obxScore && !obxDevice && !obxHour) {
+        obxEvent = obxCurrentRows.filter(function (obxRow) { return obxRow.riskCategory === obxBandName; }).sort(function (obxA, obxB) { return Math.abs(obxA.riskScore - Number(obxScore)) - Math.abs(obxB.riskScore - Number(obxScore)); })[0];
+      }
+      obxSelectEvent(obxEvent, 'Clicked fallback chart');
+      return true;
+    }
+    return false;
+  }
   function obxRender() {
     var obxRows = obxFiltered();
+    obxCurrentRows = obxRows;
     obxRenderKpis(obxRows);
     obxRenderRiskPie(obxRows);
+    obxPlotRiskPie(obxRows);
     obxRenderHistogram(obxRows);
+    obxPlotHistogram(obxRows);
     obxRenderTimeline(obxRows);
+    obxPlotTimeline(obxRows);
     obxRenderMap(obxRows);
     obxRenderDevice(obxRows);
+    obxPlotDevice(obxRows);
     obxRenderHighRisk(obxRows);
     obxRenderUser(obxRows);
+    obxPlotUser(obxRows);
     obxRenderFeatures(obxRows);
+    obxPlotFeatures(obxRows);
+    obxSyncChartHeadings();
+    if (obxRows.length === 0) {
+      obxSetClickedTitle('Selected: No login matches the current filters', 'Change Date Range or Risk Levels. The dynamic clicked title will update on the next click.', '#ffab00');
+    } else if (!obxRows.some(function (obxRow) { return obxRow.user === obxSelectedEvent.user; })) {
+      obxSelectEvent(obxHighest(obxRows), 'Current filters');
+    } else {
+      obxSelectEvent(obxSelectedEvent, 'Current filters');
+    }
   }
   document.getElementById('obx-sign-in').addEventListener('click', function () {
+    document.title = 'Login Security Dashboard';
     document.getElementById('obx-login-view').hidden = true;
     document.getElementById('obx-dashboard-view').hidden = false;
     obxRender();
+    document.getElementById('obx-user-select').value = 'user_009';
+    obxRenderUser(obxCurrentRows);
+    obxPlotUser(obxCurrentRows);
+    obxSelectEvent(obxEvents[8], 'Login');
   });
 
+  document.addEventListener('click', function (obxClickEvent) {
+    var obxTarget = obxClickEvent.target;
+    while (obxTarget && obxTarget !== document && !(obxTarget.getAttribute && (obxTarget.getAttribute('data-obx-user') || obxTarget.getAttribute('data-obx-feature') || obxTarget.getAttribute('data-obx-slice') || obxTarget.getAttribute('data-obx-band')))) {
+      obxTarget = obxTarget.parentNode;
+    }
+    if (obxTarget && obxTarget.getAttribute) { obxHandleFallbackClick(obxTarget); }
+  });
   Array.prototype.forEach.call(document.querySelectorAll('.obx-risk-level'), function (obxBox) {
     obxBox.addEventListener('change', obxRender);
   });
@@ -674,7 +1099,16 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     var obxRows = obxFiltered();
     obxUserFocusEnabled = true;
     obxRenderUser(obxRows);
+    obxPlotUser(obxRows);
     obxFocusMapUser(obxRows, document.getElementById('obx-user-select').value);
+    obxSelectEvent(obxRows.filter(function (obxRow) { return obxRow.user === document.getElementById('obx-user-select').value; })[0], 'Select User');
+  });
+  window.addEventListener('resize', function () {
+    if (typeof window.Plotly === 'undefined' || !window.Plotly.Plots) { return; }
+    ['risk-pie', 'risk-hist', 'timeline', 'device-pie', 'device-bar', 'user-pie', 'user-scatter', 'feature-bar'].forEach(function (obxKey) {
+      var obxDiv = document.getElementById('obx-plot-' + obxKey);
+      if (obxDiv && !obxDiv.hidden) { window.Plotly.Plots.resize(obxDiv); }
+    });
   });
   obxRender();
 })();
