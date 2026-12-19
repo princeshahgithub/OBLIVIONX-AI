@@ -3,173 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OBLIVIONX-AI - Static Synthetic Demo</title>
+<title>Login Anomaly Detection</title>
+<link rel="icon" href="data:image/png;base64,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">
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; background: #0b1220; color: #e5e7eb; font-family: Arial, Helvetica, sans-serif; }
-.obx-wrap { max-width: 1180px; margin: 0 auto; padding: 20px 18px 40px; }
-.obx-brand { display: flex; align-items: center; gap: 14px; padding: 10px 0 8px 2px; }
-.obx-logo { width: 52px; height: 52px; border-radius: 10px; border: 1px solid #1f2937; background: #111827; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
-.obx-title { font-size: 30px; font-weight: 800; letter-spacing: 1px; margin: 0; }
-.obx-title span { color: #22d3ee; }
-.obx-subtitle { color: #9ca3af; margin: 3px 0 0; font-size: 14px; }
-.obx-banner { border: 1px solid #22d3ee; background: #111827; border-radius: 12px; padding: 14px 16px; margin: 14px 0 18px; line-height: 1.55; font-size: 14px; }
-.obx-banner strong { color: #22d3ee; }
-.obx-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
-.obx-kpi { background: linear-gradient(180deg, #111827, #0b1220); border: 1px solid #1f2937; border-radius: 12px; padding: 16px; color: #e5e7eb; }
-.obx-kpi-label { color: #9ca3af; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
-.obx-kpi-value { font-size: 34px; font-weight: 800; margin-top: 6px; }
-.obx-kpi-note { color: #9ca3af; font-size: 13px; margin-top: 2px; }
-.obx-panel { background: #0b1220; border: 1px solid #1f2937; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-.obx-panel h2 { margin: 0 0 6px; font-size: 19px; color: #e5e7eb; }
-.obx-panel p { color: #9ca3af; line-height: 1.55; font-size: 14px; }
-.obx-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
-.obx-filter { background: #111827; color: #e5e7eb; border: 1px solid #1f2937; border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 14px; }
-.obx-filter:hover { border-color: #22d3ee; }
-.obx-filter.obx-active { background: #22d3ee; color: #0b1220; border-color: #22d3ee; font-weight: 700; }
-.obx-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
-.obx-map { width: 100%; height: auto; display: block; background: #111827; border: 1px solid #1f2937; border-radius: 10px; }
-.obx-legend { display: flex; flex-wrap: wrap; gap: 16px; color: #9ca3af; font-size: 13px; margin-top: 10px; }
-.obx-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #1f2937; white-space: nowrap; }
-th { color: #9ca3af; text-transform: uppercase; letter-spacing: 0.6px; font-size: 11px; }
-tbody tr { cursor: pointer; }
-tbody tr:hover { background: #111827; }
-tr.obx-selected { background: #111827; outline: 1px solid #22d3ee; }
-.obx-scroll { overflow-x: auto; }
-.obx-band { font-weight: 700; }
-.obx-safe { color: #2E8B57; }
-.obx-suspicious { color: #FFA500; }
-.obx-high { color: #DC143C; }
-.obx-detail-empty { color: #9ca3af; line-height: 1.55; font-size: 14px; }
-.obx-comp { margin: 12px 0; }
-.obx-comp-head { display: flex; justify-content: space-between; font-size: 13px; color: #9ca3af; margin-bottom: 5px; }
-.obx-bar { height: 10px; background: #1f2937; border-radius: 999px; overflow: hidden; }
-.obx-bar-fill { height: 100%; background: #22d3ee; border-radius: 999px; }
-.obx-formula { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 12px 14px; font-family: Consolas, monospace; font-size: 13px; line-height: 1.7; overflow-x: auto; }
-.obx-score-big { font-size: 36px; font-weight: 800; }
-.obx-thresholds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
-.obx-threshold { border: 1px solid #1f2937; border-radius: 10px; padding: 12px; background: #111827; font-size: 13px; line-height: 1.5; }
-.obx-footer { color: #9ca3af; font-size: 13px; line-height: 1.6; }
-@media (max-width: 820px) {
+body { margin: 0; background: #0b1220; color: #e5e7eb; font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+h1, h2, h3 { color: #e5e7eb; }
+.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: #0b1220; padding: 14px 20px; border-bottom: 1px solid #1f2937; display: flex; align-items: center; justify-content: space-between; }
+.navbar-brand { display: flex; align-items: center; gap: 12px; color: #e5e7eb; text-decoration: none; font-size: 1.1rem; font-weight: 800; letter-spacing: .3px; }
+.navbar-logo { width: 36px; height: 36px; border-radius: 8px; border: 1px solid #1f2937; }
+.obx-login-wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px 40px; }
+.obx-login-wrap h2 { margin-bottom: 0; font-size: 1.75rem; font-weight: 700; }
+.obx-login-sub { color: #888; }
+.obx-login-form { margin-top: 18px; }
+.obx-field label { display: block; color: #e5e7eb; font-weight: 600; margin-bottom: 8px; font-size: .9rem; }
+.obx-field input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid #374151; border-radius: 8px; color: #e5e7eb; padding: 12px 14px; font-size: 16px; font-family: inherit; transition: all .2s ease; }
+.obx-field input:focus { outline: none; border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15); background: rgba(255,255,255,0.08); }
+.obx-login-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.obx-btn { background: linear-gradient(135deg, #0ea5e9 0%, #22d3ee 100%); color: white; border: none; border-radius: 8px; padding: 12px 20px; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer; width: 100%; transition: all .2s ease; }
+.obx-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(14,165,233,.35); }
+.obx-login-actions { margin-top: 16px; }
+.obx-demo-note { color: #9ca3af; font-size: 13px; line-height: 1.55; margin-top: 16px; }
+.obx-shell { display: flex; align-items: stretch; padding-top: 65px; min-height: 100vh; }
+.obx-sidebar { width: 21rem; flex: 0 0 21rem; background: #0d1526; border-right: 1px solid #1f2937; padding: 24px 20px 40px; }
+.obx-sidebar-logo { width: 64px; height: 64px; border-radius: 8px; border: 1px solid #1f2937; }
+.obx-sidebar h3 { font-size: 1.25rem; font-weight: 700; margin: 18px 0 12px; }
+.obx-sidebar h2 { font-size: 1.5rem; font-weight: 700; margin: 28px 0 12px; }
+.obx-side-label { display: block; font-size: .9rem; margin: 14px 0 6px; color: #e5e7eb; }
+.obx-upload { border: 1px dashed #374151; border-radius: 8px; padding: 14px; color: #9ca3af; font-size: 14px; background: rgba(255,255,255,0.03); }
+.obx-upload input { width: 100%; color: #9ca3af; font-family: inherit; font-size: 13px; }
+.obx-check { display: flex; align-items: center; gap: 8px; font-size: 15px; margin: 10px 0; cursor: pointer; }
+.obx-check input { width: 16px; height: 16px; accent-color: #22d3ee; }
+.obx-date { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid #374151; border-radius: 8px; color: #e5e7eb; padding: 9px 12px; font-family: inherit; font-size: 15px; margin-bottom: 8px; color-scheme: dark; }
+.obx-side-note { color: #9ca3af; font-size: 12.5px; line-height: 1.55; margin-top: 18px; }
+.obx-main { flex: 1 1 auto; min-width: 0; padding: 8px 40px 48px; }
+.obx-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.kpi-card { background: linear-gradient(180deg, #111827, #0b1220); border: 1px solid #1f2937; border-radius: 12px; padding: 16px; color: #e5e7eb; }
+.obx-metric-value { font-size: 2rem; font-weight: 700; line-height: 1.25; margin-top: 4px; }
+.obx-metric-delta { color: #21c354; font-size: .95rem; }
+hr { border: none; border-top: 1px solid #1f2937; margin: 28px 0; }
+.obx-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.obx-chart-title { font-size: 17px; font-weight: 600; color: #e5e7eb; margin: 0 0 8px; }
+.obx-chart { width: 100%; height: auto; display: block; }
+.obx-map { width: 100%; height: auto; display: block; border: 1px solid #1f2937; border-radius: 4px; }
+.obx-subhead { font-size: 1.5rem; font-weight: 700; margin: 0 0 14px; }
+.obx-scroll { overflow-x: auto; border: 1px solid #1f2937; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #1f2937; white-space: nowrap; }
+th { color: #9ca3af; font-weight: 600; background: #111827; }
+.obx-select { width: 100%; max-width: 520px; background: rgba(255,255,255,0.06); border: 1px solid #374151; border-radius: 8px; color: #e5e7eb; padding: 10px 12px; font-family: inherit; font-size: 15px; margin-bottom: 18px; }
+.obx-select option { background: #111827; }
+.obx-info { background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.4); border-radius: 8px; padding: 12px 16px; font-size: 15px; }
+[hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .obx-shell { flex-direction: column; }
+  .obx-sidebar { width: 100%; flex: none; border-right: none; border-bottom: 1px solid #1f2937; }
+  .obx-main { padding: 16px 20px 40px; }
   .obx-kpis { grid-template-columns: repeat(2, 1fr); }
-  .obx-grid { grid-template-columns: 1fr; }
-  .obx-thresholds { grid-template-columns: 1fr; }
-  .obx-title { font-size: 24px; }
+  .obx-cols { grid-template-columns: 1fr; }
+  .obx-login-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
-<div class="obx-wrap">
-  <header class="obx-brand">
-    <div class="obx-logo" aria-hidden="true">
-      <svg width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="OBLIVIONX-AI logo mark">
-        <path d="M17 3 L29 8 V17 C29 24 24 28.5 17 31 C10 28.5 5 24 5 17 V8 Z" fill="none" stroke="#22d3ee" stroke-width="2"></path>
-        <path d="M12 12 L22 22 M22 12 L12 22" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"></path>
-      </svg>
-    </div>
-    <div>
-      <h1 class="obx-title">OBLIVIONX<span>-AI</span></h1>
-      <p class="obx-subtitle">Anomalous login detection - static synthetic sample-predictions demo</p>
-    </div>
-  </header>
-
-  <div class="obx-banner">
-    <strong>Synthetic sample only.</strong> Every login event, user, location, and score on this page is invented sample data for demonstration. Streamlit cannot run on GitHub Pages, so this page is a static recreation of the branded dashboard look, not the Streamlit app. There is no real identity provider, no live login ingestion, and no real MFA or IP blocking here. MFA, IP blocking, and Slack actions in the project are simulated recommendations only and change nothing.
+<div class="navbar">
+  <div class="navbar-brand">
+    <img src="data:image/png;base64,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" alt="logo" class="navbar-logo">
+    <span>Login Anomaly Detection</span>
   </div>
+  <div></div>
+</div>
 
-  <section class="obx-kpis" aria-label="Key indicators">
-    <div class="obx-kpi"><div class="obx-kpi-label">Total Logins</div><div class="obx-kpi-value" id="obx-kpi-total">0</div><div class="obx-kpi-note">synthetic sample events</div></div>
-    <div class="obx-kpi"><div class="obx-kpi-label">Safe</div><div class="obx-kpi-value obx-safe" id="obx-kpi-safe">0</div><div class="obx-kpi-note" id="obx-kpi-safe-note"></div></div>
-    <div class="obx-kpi"><div class="obx-kpi-label">Suspicious</div><div class="obx-kpi-value obx-suspicious" id="obx-kpi-suspicious">0</div><div class="obx-kpi-note" id="obx-kpi-suspicious-note"></div></div>
-    <div class="obx-kpi"><div class="obx-kpi-label">High Risk</div><div class="obx-kpi-value obx-high" id="obx-kpi-high">0</div><div class="obx-kpi-note" id="obx-kpi-high-note"></div></div>
-  </section>
-
-  <section class="obx-panel">
-    <h2>Filter by risk band</h2>
-    <p>Risk bands match the merged code and README: Safe below 0.4, Suspicious from 0.4 to below 0.7, High Risk at 0.7 and above. Click a row or a map point to see its component scores recomputed in your browser.</p>
-    <div class="obx-filters" id="obx-filters">
-      <button type="button" class="obx-filter obx-active" data-obx-band="All">All</button>
-      <button type="button" class="obx-filter" data-obx-band="Safe">Safe</button>
-      <button type="button" class="obx-filter" data-obx-band="Suspicious">Suspicious</button>
-      <button type="button" class="obx-filter" data-obx-band="High Risk">High Risk</button>
+<div id="obx-login-view" class="obx-login-wrap">
+  <div style="height:72px"></div>
+  <h2>Secure Access</h2>
+  <span class="obx-login-sub">Login to view the dashboard</span>
+  <div class="obx-login-form">
+    <div class="obx-login-grid">
+      <div class="obx-field">
+        <label for="obx-username">Username</label>
+        <input id="obx-username" type="text" placeholder="Enter your username" value="" autocomplete="off">
+      </div>
+      <div class="obx-field">
+        <label for="obx-password">Password</label>
+        <input id="obx-password" type="password" placeholder="Enter your password" autocomplete="off">
+      </div>
     </div>
-    <p id="obx-filter-status"></p>
-  </section>
+    <div class="obx-login-grid obx-login-actions">
+      <button type="button" class="obx-btn" id="obx-sign-in">Sign In</button>
+      <button type="button" class="obx-btn" id="obx-cancel">Cancel</button>
+    </div>
+    <p class="obx-demo-note">Static synthetic demo. Streamlit cannot run on GitHub Pages, so this page recreates the original dashboard on invented sample data. Sign In only opens the sample dashboard; no credentials are checked or stored, and there is no real identity provider, live login ingestion, MFA, or IP blocking.</p>
+  </div>
+</div>
 
-  <div class="obx-grid">
-    <section class="obx-panel">
-      <h2>Geographic map (sample points)</h2>
-      <p>Self-contained map-like panel. Points are plotted from the synthetic latitude and longitude in the sample data. No external map tiles are loaded.</p>
-      <svg class="obx-map" id="obx-map" viewBox="0 0 720 360" role="img" aria-label="Map-like panel of synthetic login locations"></svg>
-      <div class="obx-legend">
-        <span><span class="obx-dot" style="background:#2E8B57"></span>Safe</span>
-        <span><span class="obx-dot" style="background:#FFA500"></span>Suspicious</span>
-        <span><span class="obx-dot" style="background:#DC143C"></span>High Risk</span>
+<div id="obx-dashboard-view" class="obx-shell" hidden>
+  <aside class="obx-sidebar">
+    <img src="data:image/png;base64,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" alt="logo" class="obx-sidebar-logo">
+    <h3>Data Source</h3>
+    <label class="obx-side-label" for="obx-upload">Upload login CSV</label>
+    <div class="obx-upload"><input id="obx-upload" type="file" accept=".csv" disabled></div>
+    <label class="obx-check"><input type="checkbox" id="obx-use-uploaded" disabled> Use uploaded data</label>
+    <h2>Filters</h2>
+    <label class="obx-side-label" for="obx-date-start">Date Range</label>
+    <input class="obx-date" id="obx-date-start" type="date" value="2026-01-01" min="2026-01-01" max="2026-01-01">
+    <input class="obx-date" id="obx-date-end" type="date" value="2026-01-01" min="2026-01-01" max="2026-01-01">
+    <span class="obx-side-label">Risk Levels</span>
+    <label class="obx-check"><input type="checkbox" class="obx-risk-level" value="Safe" checked> Safe</label>
+    <label class="obx-check"><input type="checkbox" class="obx-risk-level" value="Suspicious" checked> Suspicious</label>
+    <label class="obx-check"><input type="checkbox" class="obx-risk-level" value="High Risk" checked> High Risk</label>
+    <p class="obx-side-note">Synthetic sample data. Upload is disabled in this static recreation; the full project runs locally as a Streamlit dashboard.</p>
+  </aside>
+
+  <main class="obx-main">
+    <section class="obx-kpis" aria-label="Risk summary">
+      <div class="kpi-card"><div>Total Logins</div><div class="obx-metric-value" id="obx-kpi-total">0</div></div>
+      <div class="kpi-card"><div>Safe</div><div class="obx-metric-value" id="obx-kpi-safe">0</div><div class="obx-metric-delta" id="obx-kpi-safe-delta"></div></div>
+      <div class="kpi-card"><div>Suspicious</div><div class="obx-metric-value" id="obx-kpi-suspicious">0</div><div class="obx-metric-delta" id="obx-kpi-suspicious-delta"></div></div>
+      <div class="kpi-card"><div>High Risk</div><div class="obx-metric-value" id="obx-kpi-high">0</div><div class="obx-metric-delta" id="obx-kpi-high-delta"></div></div>
+    </section>
+    <hr>
+    <div class="obx-cols">
+      <section>
+        <h3 class="obx-chart-title">Risk Level Distribution</h3>
+        <svg class="obx-chart" id="obx-risk-pie" viewBox="0 0 520 360" role="img" aria-label="Risk Level Distribution"></svg>
+      </section>
+      <section>
+        <h3 class="obx-chart-title">Risk Score Distribution</h3>
+        <svg class="obx-chart" id="obx-risk-hist" viewBox="0 0 520 360" role="img" aria-label="Risk Score Distribution"></svg>
+      </section>
+    </div>
+    <hr>
+    <section>
+      <h3 class="obx-chart-title">Login Activity Timeline by Risk Level</h3>
+      <svg class="obx-chart" id="obx-timeline" viewBox="0 0 1060 380" role="img" aria-label="Login Activity Timeline by Risk Level"></svg>
+    </section>
+    <hr>
+    <div class="obx-cols">
+      <section>
+        <svg class="obx-map" id="obx-map" viewBox="0 0 700 500" role="img" aria-label="Geographic map of login locations"></svg>
+      </section>
+      <section>
+        <h3 class="obx-chart-title">Device Type Distribution</h3>
+        <svg class="obx-chart" id="obx-device-pie" viewBox="0 0 520 320" role="img" aria-label="Device Type Distribution"></svg>
+        <h3 class="obx-chart-title">Risk Level by Device Type</h3>
+        <svg class="obx-chart" id="obx-device-bar" viewBox="0 0 520 320" role="img" aria-label="Risk Level by Device Type"></svg>
+      </section>
+    </div>
+    <hr>
+    <section>
+      <h3 class="obx-subhead">High-Risk Login Attempts</h3>
+      <div id="obx-high-wrap"></div>
+    </section>
+    <hr>
+    <section>
+      <h3 class="obx-subhead">User Analysis</h3>
+      <label class="obx-side-label" for="obx-user-select">Select User</label>
+      <select class="obx-select" id="obx-user-select"></select>
+      <div class="obx-cols">
+        <section>
+          <h3 class="obx-chart-title" id="obx-user-pie-title">Risk Distribution</h3>
+          <svg class="obx-chart" id="obx-user-pie" viewBox="0 0 520 340" role="img" aria-label="Risk distribution for selected user"></svg>
+        </section>
+        <section>
+          <h3 class="obx-chart-title" id="obx-user-scatter-title">Risk Score Timeline</h3>
+          <svg class="obx-chart" id="obx-user-scatter" viewBox="0 0 520 340" role="img" aria-label="Risk score timeline for selected user"></svg>
+        </section>
       </div>
     </section>
-
-    <section class="obx-panel">
-      <h2>Event detail</h2>
-      <div id="obx-detail"><p class="obx-detail-empty">Select a login event from the table or the map to see how its risk score is recomputed from its four components.</p></div>
+    <hr>
+    <section>
+      <h3 class="obx-chart-title">Feature Importance (Correlation with Risk Score)</h3>
+      <svg class="obx-chart" id="obx-feature-bar" viewBox="0 0 1060 400" role="img" aria-label="Feature Importance"></svg>
     </section>
-  </div>
-
-  <section class="obx-panel">
-    <h2>Login events (synthetic sample)</h2>
-    <div class="obx-scroll">
-      <table>
-        <thead><tr><th>User</th><th>Time</th><th>Country</th><th>Device</th><th>Result</th><th>Risk score</th><th>Band</th></tr></thead>
-        <tbody id="obx-events-body"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="obx-panel">
-    <h2>High-risk logins</h2>
-    <p>Synthetic events scoring 0.7 and above. In the real project these would only produce simulated recommendations; nothing is blocked and no MFA is triggered by this page.</p>
-    <div class="obx-scroll">
-      <table>
-        <thead><tr><th>User</th><th>Time</th><th>Country</th><th>Device</th><th>Result</th><th>Risk score</th><th>Band</th></tr></thead>
-        <tbody id="obx-high-body"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="obx-panel">
-    <h2>How the score is computed</h2>
-    <div class="obx-formula">Risk Score = 0.4 x calibrated model anomaly component<br>+ 0.3 x geographic anomaly<br>+ 0.2 x device novelty<br>+ 0.1 x brute-force score</div>
-    <div class="obx-thresholds">
-      <div class="obx-threshold"><span class="obx-band obx-safe">Safe</span><br>Score below 0.4</div>
-      <div class="obx-threshold"><span class="obx-band obx-suspicious">Suspicious</span><br>Score from 0.4 to below 0.7</div>
-      <div class="obx-threshold"><span class="obx-band obx-high">High Risk</span><br>Score at 0.7 and above</div>
-    </div>
-    <p>The component values in this demo are calibrated-looking synthetic sample values chosen to illustrate the formula. They are not model output from real logins, and they do not prove real-world detection performance.</p>
-  </section>
-
-  <p class="obx-footer">OBLIVIONX-AI static demo. The full project runs locally as a Streamlit dashboard; see the repository README for install and command instructions. This static page makes no network requests and stores nothing.</p>
+  </main>
 </div>
 
 <script>
 (function () {
   'use strict';
   var obxWeights = { model: 0.4, geo: 0.3, device: 0.2, brute: 0.1 };
+  var obxColors = { Safe: '#2E8B57', Suspicious: '#FFA500', 'High Risk': '#DC143C' };
+  var obxMapColors = { Safe: 'green', Suspicious: 'orange', 'High Risk': 'red' };
   var obxEvents = [
-    { id: 'evt-01', user: 'user_001', time: '2026-01-01 09:14', country: 'India', lat: 19.07, lon: 72.87, deviceType: 'Desktop', result: 'success', model: 0.12, geo: 0.05, device: 0.10, brute: 0.00 },
-    { id: 'evt-02', user: 'user_002', time: '2026-01-01 10:02', country: 'India', lat: 28.61, lon: 77.20, deviceType: 'Mobile', result: 'success', model: 0.20, geo: 0.10, device: 0.20, brute: 0.00 },
-    { id: 'evt-03', user: 'user_003', time: '2026-01-01 11:47', country: 'Germany', lat: 52.52, lon: 13.40, deviceType: 'Desktop', result: 'success', model: 0.30, geo: 0.35, device: 0.10, brute: 0.00 },
-    { id: 'evt-04', user: 'user_004', time: '2026-01-01 13:25', country: 'India', lat: 13.08, lon: 80.27, deviceType: 'Mobile', result: 'success', model: 0.35, geo: 0.20, device: 0.40, brute: 0.10 },
-    { id: 'evt-05', user: 'user_005', time: '2026-01-01 02:18', country: 'Brazil', lat: -23.55, lon: -46.63, deviceType: 'Mobile', result: 'failed', model: 0.55, geo: 0.60, device: 0.50, brute: 0.40 },
-    { id: 'evt-06', user: 'user_006', time: '2026-01-01 15:40', country: 'India', lat: 22.57, lon: 88.36, deviceType: 'Desktop', result: 'success', model: 0.48, geo: 0.30, device: 0.60, brute: 0.20 },
-    { id: 'evt-07', user: 'user_007', time: '2026-01-01 03:51', country: 'France', lat: 48.85, lon: 2.35, deviceType: 'Mobile', result: 'failed', model: 0.62, geo: 0.55, device: 0.45, brute: 0.60 },
-    { id: 'evt-08', user: 'user_008', time: '2026-01-01 18:06', country: 'Japan', lat: 35.68, lon: 139.69, deviceType: 'Desktop', result: 'success', model: 0.50, geo: 0.70, device: 0.30, brute: 0.10 },
-    { id: 'evt-09', user: 'user_009', time: '2026-01-01 03:00', country: 'China', lat: 35.86, lon: 104.19, deviceType: 'Mobile', result: 'failed', model: 0.92, geo: 0.95, device: 0.90, brute: 1.00 },
-    { id: 'evt-10', user: 'user_010', time: '2026-01-01 04:22', country: 'Russia', lat: 55.75, lon: 37.61, deviceType: 'Desktop', result: 'failed', model: 0.88, geo: 0.90, device: 0.85, brute: 0.90 },
-    { id: 'evt-11', user: 'user_011', time: '2026-01-01 01:37', country: 'Nigeria', lat: 9.08, lon: 8.67, deviceType: 'Mobile', result: 'failed', model: 0.80, geo: 0.85, device: 0.75, brute: 0.80 },
-    { id: 'evt-12', user: 'user_012', time: '2026-01-01 16:58', country: 'India', lat: 12.97, lon: 77.59, deviceType: 'Desktop', result: 'success', model: 0.25, geo: 0.08, device: 0.15, brute: 0.00 }
+    { user: 'user_001', time: '2026-01-01 09:14', hour: 9, country: 'India', ip: '49.37.10.11', lat: 19.07, lon: 72.87, deviceType: 'Desktop', result: 'success', model: 0.12, geo: 0.05, device: 0.10, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.10 },
+    { user: 'user_002', time: '2026-01-01 10:02', hour: 10, country: 'India', ip: '49.37.10.12', lat: 28.61, lon: 77.20, deviceType: 'Mobile', result: 'success', model: 0.20, geo: 0.10, device: 0.20, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.15 },
+    { user: 'user_003', time: '2026-01-01 11:47', hour: 11, country: 'Germany', ip: '84.17.44.20', lat: 52.52, lon: 13.40, deviceType: 'Desktop', result: 'success', model: 0.30, geo: 0.35, device: 0.10, brute: 0.00, failed: 1, oddHour: 0, frequency: 0.20 },
+    { user: 'user_004', time: '2026-01-01 13:25', hour: 13, country: 'India', ip: '49.37.10.14', lat: 13.08, lon: 80.27, deviceType: 'Mobile', result: 'success', model: 0.35, geo: 0.20, device: 0.40, brute: 0.10, failed: 1, oddHour: 0, frequency: 0.30 },
+    { user: 'user_005', time: '2026-01-01 02:18', hour: 2, country: 'Brazil', ip: '177.54.20.15', lat: -23.55, lon: -46.63, deviceType: 'Mobile', result: 'failed', model: 0.55, geo: 0.60, device: 0.50, brute: 0.40, failed: 4, oddHour: 1, frequency: 0.55 },
+    { user: 'user_006', time: '2026-01-01 15:40', hour: 15, country: 'India', ip: '49.37.10.16', lat: 22.57, lon: 88.36, deviceType: 'Desktop', result: 'success', model: 0.48, geo: 0.30, device: 0.60, brute: 0.20, failed: 2, oddHour: 0, frequency: 0.40 },
+    { user: 'user_007', time: '2026-01-01 03:51', hour: 3, country: 'France', ip: '90.44.18.17', lat: 48.85, lon: 2.35, deviceType: 'Mobile', result: 'failed', model: 0.62, geo: 0.55, device: 0.45, brute: 0.60, failed: 6, oddHour: 1, frequency: 0.60 },
+    { user: 'user_008', time: '2026-01-01 18:06', hour: 18, country: 'Japan', ip: '126.90.31.18', lat: 35.68, lon: 139.69, deviceType: 'Desktop', result: 'success', model: 0.50, geo: 0.70, device: 0.30, brute: 0.10, failed: 1, oddHour: 0, frequency: 0.35 },
+    { user: 'user_009', time: '2026-01-01 03:00', hour: 3, country: 'China', ip: '114.88.20.19', lat: 35.86, lon: 104.19, deviceType: 'Mobile', result: 'failed', model: 0.92, geo: 0.95, device: 0.90, brute: 1.00, failed: 12, oddHour: 1, frequency: 0.95 },
+    { user: 'user_010', time: '2026-01-01 04:22', hour: 4, country: 'Russia', ip: '95.161.40.20', lat: 55.75, lon: 37.61, deviceType: 'Desktop', result: 'failed', model: 0.88, geo: 0.90, device: 0.85, brute: 0.90, failed: 10, oddHour: 1, frequency: 0.90 },
+    { user: 'user_011', time: '2026-01-01 01:37', hour: 1, country: 'Nigeria', ip: '105.112.60.21', lat: 9.08, lon: 8.67, deviceType: 'Mobile', result: 'failed', model: 0.80, geo: 0.85, device: 0.75, brute: 0.80, failed: 8, oddHour: 1, frequency: 0.85 },
+    { user: 'user_012', time: '2026-01-01 16:58', hour: 16, country: 'India', ip: '49.37.10.22', lat: 12.97, lon: 77.59, deviceType: 'Desktop', result: 'success', model: 0.25, geo: 0.08, device: 0.15, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.12 }
   ];
-  var obxState = { band: 'All', selectedId: null };
   function obxScore(obxEvent) {
     return obxWeights.model * obxEvent.model + obxWeights.geo * obxEvent.geo + obxWeights.device * obxEvent.device + obxWeights.brute * obxEvent.brute;
   }
@@ -178,132 +207,389 @@ tr.obx-selected { background: #111827; outline: 1px solid #22d3ee; }
     if (obxValue < 0.7) { return 'Suspicious'; }
     return 'High Risk';
   }
-  function obxBandClass(obxBandName) {
-    if (obxBandName === 'Safe') { return 'obx-safe'; }
-    if (obxBandName === 'Suspicious') { return 'obx-suspicious'; }
-    return 'obx-high';
-  }
-  function obxBandColor(obxBandName) {
-    if (obxBandName === 'Safe') { return '#2E8B57'; }
-    if (obxBandName === 'Suspicious') { return '#FFA500'; }
-    return '#DC143C';
-  }
-  function obxFmt(obxValue) { return obxValue.toFixed(3); }
-  function obxVisible() {
+  obxEvents.forEach(function (obxEvent) {
+    obxEvent.riskScore = obxScore(obxEvent);
+    obxEvent.riskCategory = obxBand(obxEvent.riskScore);
+  });
+  function obxFiltered() {
+    var obxStart = document.getElementById('obx-date-start').value;
+    var obxEnd = document.getElementById('obx-date-end').value;
+    var obxLevels = {};
+    Array.prototype.forEach.call(document.querySelectorAll('.obx-risk-level'), function (obxBox) {
+      if (obxBox.checked) { obxLevels[obxBox.value] = true; }
+    });
     return obxEvents.filter(function (obxEvent) {
-      return obxState.band === 'All' || obxBand(obxScore(obxEvent)) === obxState.band;
+      var obxDate = obxEvent.time.slice(0, 10);
+      return obxDate >= obxStart && obxDate <= obxEnd && obxLevels[obxEvent.riskCategory];
     });
   }
-  function obxRowHtml(obxEvent) {
-    var obxValue = obxScore(obxEvent);
-    var obxBandName = obxBand(obxValue);
-    var obxSelected = obxState.selectedId === obxEvent.id ? ' class="obx-selected"' : '';
-    return '<tr data-obx-id="' + obxEvent.id + '"' + obxSelected + '><td>' + obxEvent.user + '</td><td>' + obxEvent.time + '</td><td>' + obxEvent.country + '</td><td>' + obxEvent.deviceType + '</td><td>' + obxEvent.result + '</td><td>' + obxFmt(obxValue) + '</td><td class="obx-band ' + obxBandClass(obxBandName) + '">' + obxBandName + '</td></tr>';
+  function obxCounts(obxRows) {
+    var obxResult = { Safe: 0, Suspicious: 0, 'High Risk': 0 };
+    obxRows.forEach(function (obxEvent) { obxResult[obxEvent.riskCategory] += 1; });
+    return obxResult;
   }
-  function obxRenderKpis() {
-    var obxCounts = { Safe: 0, Suspicious: 0, 'High Risk': 0 };
-    obxEvents.forEach(function (obxEvent) { obxCounts[obxBand(obxScore(obxEvent))] += 1; });
-    document.getElementById('obx-kpi-total').textContent = String(obxEvents.length);
-    document.getElementById('obx-kpi-safe').textContent = String(obxCounts.Safe);
-    document.getElementById('obx-kpi-suspicious').textContent = String(obxCounts.Suspicious);
-    document.getElementById('obx-kpi-high').textContent = String(obxCounts['High Risk']);
-    document.getElementById('obx-kpi-safe-note').textContent = (obxCounts.Safe / obxEvents.length * 100).toFixed(1) + '% of sample';
-    document.getElementById('obx-kpi-suspicious-note').textContent = (obxCounts.Suspicious / obxEvents.length * 100).toFixed(1) + '% of sample';
-    document.getElementById('obx-kpi-high-note').textContent = (obxCounts['High Risk'] / obxEvents.length * 100).toFixed(1) + '% of sample';
-  }
-  function obxRenderMap() {
+  function obxLegend(obxItems, obxX, obxY) {
     var obxParts = [];
+    obxItems.forEach(function (obxItem, obxIndex) {
+      var obxTop = obxY + obxIndex * 22;
+      obxParts.push('<rect x="' + obxX + '" y="' + obxTop + '" width="12" height="12" fill="' + obxItem.color + '"></rect>');
+      obxParts.push('<text x="' + (obxX + 18) + '" y="' + (obxTop + 11) + '" fill="#e5e7eb" font-size="13">' + obxItem.label + '</text>');
+    });
+    return obxParts.join('');
+  }
+  function obxPie(obxSvgId, obxSlices, obxCx, obxCy, obxRadius) {
+    var obxTotal = 0;
+    obxSlices.forEach(function (obxSlice) { obxTotal += obxSlice.value; });
+    var obxParts = [];
+    if (obxTotal === 0) {
+      document.getElementById(obxSvgId).innerHTML = '<text x="20" y="40" fill="#9ca3af" font-size="14">No data for the selected filters.</text>';
+      return;
+    }
+    var obxAngle = -Math.PI / 2;
+    obxSlices.forEach(function (obxSlice) {
+      if (obxSlice.value === 0) { return; }
+      var obxSweep = obxSlice.value / obxTotal * Math.PI * 2;
+      var obxEnd = obxAngle + obxSweep;
+      var obxLarge = obxSweep > Math.PI ? 1 : 0;
+      var obxX1 = obxCx + obxRadius * Math.cos(obxAngle);
+      var obxY1 = obxCy + obxRadius * Math.sin(obxAngle);
+      var obxX2 = obxCx + obxRadius * Math.cos(obxEnd);
+      var obxY2 = obxCy + obxRadius * Math.sin(obxEnd);
+      if (obxSlice.value === obxTotal) {
+        obxParts.push('<circle cx="' + obxCx + '" cy="' + obxCy + '" r="' + obxRadius + '" fill="' + obxSlice.color + '"></circle>');
+      } else {
+        obxParts.push('<path d="M ' + obxCx + ' ' + obxCy + ' L ' + obxX1.toFixed(1) + ' ' + obxY1.toFixed(1) + ' A ' + obxRadius + ' ' + obxRadius + ' 0 ' + obxLarge + ' 1 ' + obxX2.toFixed(1) + ' ' + obxY2.toFixed(1) + ' Z" fill="' + obxSlice.color + '"></path>');
+      }
+      var obxMid = obxAngle + obxSweep / 2;
+      var obxTx = obxCx + obxRadius * 0.62 * Math.cos(obxMid);
+      var obxTy = obxCy + obxRadius * 0.62 * Math.sin(obxMid);
+      var obxPct = (obxSlice.value / obxTotal * 100).toFixed(1) + '%';
+      obxParts.push('<text x="' + obxTx.toFixed(1) + '" y="' + obxTy.toFixed(1) + '" fill="#ffffff" font-size="13" text-anchor="middle">' + obxPct + '</text>');
+      obxParts.push('<text x="' + obxTx.toFixed(1) + '" y="' + (obxTy + 16).toFixed(1) + '" fill="#ffffff" font-size="12" text-anchor="middle">' + obxSlice.label + '</text>');
+      obxAngle = obxEnd;
+    });
+    obxParts.push(obxLegend(obxSlices, 8, 8));
+    document.getElementById(obxSvgId).innerHTML = obxParts.join('');
+  }
+  function obxAxes(obxLeft, obxTop, obxWidth, obxHeight, obxMaxY, obxYLabel, obxXLabel) {
+    var obxParts = [];
+    var obxStep = obxMaxY <= 3 ? 1 : Math.ceil(obxMaxY / 5);
+    var obxTick;
+    for (obxTick = 0; obxTick <= obxMaxY; obxTick += obxStep) {
+      var obxY = obxTop + obxHeight - obxTick / obxMaxY * obxHeight;
+      obxParts.push('<line x1="' + obxLeft + '" y1="' + obxY.toFixed(1) + '" x2="' + (obxLeft + obxWidth) + '" y2="' + obxY.toFixed(1) + '" stroke="#1f2937" stroke-width="1"></line>');
+      obxParts.push('<text x="' + (obxLeft - 8) + '" y="' + (obxY + 4).toFixed(1) + '" fill="#9ca3af" font-size="12" text-anchor="end">' + obxTick + '</text>');
+    }
+    obxParts.push('<text x="16" y="' + (obxTop + obxHeight / 2) + '" fill="#e5e7eb" font-size="13" text-anchor="middle" transform="rotate(-90 16 ' + (obxTop + obxHeight / 2) + ')">' + obxYLabel + '</text>');
+    if (obxXLabel) {
+      obxParts.push('<text x="' + (obxLeft + obxWidth / 2) + '" y="' + (obxTop + obxHeight + 42) + '" fill="#e5e7eb" font-size="13" text-anchor="middle">' + obxXLabel + '</text>');
+    }
+    return obxParts.join('');
+  }
+  function obxRenderKpis(obxRows) {
+    var obxTotal = obxRows.length;
+    var obxResult = obxCounts(obxRows);
+    document.getElementById('obx-kpi-total').textContent = String(obxTotal);
+    document.getElementById('obx-kpi-safe').textContent = String(obxResult.Safe);
+    document.getElementById('obx-kpi-suspicious').textContent = String(obxResult.Suspicious);
+    document.getElementById('obx-kpi-high').textContent = String(obxResult['High Risk']);
+    function obxDelta(obxValue) {
+      return obxTotal === 0 ? '' : '&#9650; ' + (obxValue / obxTotal * 100).toFixed(1) + '%';
+    }
+    document.getElementById('obx-kpi-safe-delta').innerHTML = obxDelta(obxResult.Safe);
+    document.getElementById('obx-kpi-suspicious-delta').innerHTML = obxDelta(obxResult.Suspicious);
+    document.getElementById('obx-kpi-high-delta').innerHTML = obxDelta(obxResult['High Risk']);
+  }
+  function obxRenderRiskPie(obxRows) {
+    var obxResult = obxCounts(obxRows);
+    obxPie('obx-risk-pie', [
+      { label: 'Safe', value: obxResult.Safe, color: obxColors.Safe },
+      { label: 'Suspicious', value: obxResult.Suspicious, color: obxColors.Suspicious },
+      { label: 'High Risk', value: obxResult['High Risk'], color: obxColors['High Risk'] }
+    ], 290, 180, 140);
+  }
+  function obxRenderHistogram(obxRows) {
+    var obxBins = 10;
+    var obxLeft = 56;
+    var obxTop = 30;
+    var obxWidth = 430;
+    var obxHeight = 270;
+    var obxData = {};
+    ['Safe', 'Suspicious', 'High Risk'].forEach(function (obxBandName) {
+      obxData[obxBandName] = [];
+      var obxI;
+      for (obxI = 0; obxI < obxBins; obxI += 1) { obxData[obxBandName].push(0); }
+    });
+    obxRows.forEach(function (obxEvent) {
+      var obxBin = Math.min(obxBins - 1, Math.floor(obxEvent.riskScore * obxBins));
+      obxData[obxEvent.riskCategory][obxBin] += 1;
+    });
+    var obxMax = 1;
+    Object.keys(obxData).forEach(function (obxBandName) {
+      obxData[obxBandName].forEach(function (obxValue) { if (obxValue > obxMax) { obxMax = obxValue; } });
+    });
+    var obxParts = [obxAxes(obxLeft, obxTop, obxWidth, obxHeight, obxMax, 'Frequency', 'Risk Score')];
+    var obxBinWidth = obxWidth / obxBins;
+    ['Safe', 'Suspicious', 'High Risk'].forEach(function (obxBandName) {
+      obxData[obxBandName].forEach(function (obxValue, obxIndex) {
+        if (obxValue === 0) { return; }
+        var obxBarHeight = obxValue / obxMax * obxHeight;
+        obxParts.push('<rect x="' + (obxLeft + obxIndex * obxBinWidth + 1).toFixed(1) + '" y="' + (obxTop + obxHeight - obxBarHeight).toFixed(1) + '" width="' + (obxBinWidth - 2).toFixed(1) + '" height="' + obxBarHeight.toFixed(1) + '" fill="' + obxColors[obxBandName] + '" fill-opacity="0.75"></rect>');
+      });
+    });
+    var obxTick;
+    for (obxTick = 0; obxTick <= 10; obxTick += 2) {
+      var obxX = obxLeft + obxTick / 10 * obxWidth;
+      obxParts.push('<text x="' + obxX.toFixed(1) + '" y="' + (obxTop + obxHeight + 20) + '" fill="#9ca3af" font-size="12" text-anchor="middle">' + (obxTick / 10).toFixed(1) + '</text>');
+    }
+    obxParts.push(obxLegend([
+      { label: 'Safe', color: obxColors.Safe },
+      { label: 'Suspicious', color: obxColors.Suspicious },
+      { label: 'High Risk', color: obxColors['High Risk'] }
+    ], 8, 8));
+    document.getElementById('obx-risk-hist').innerHTML = obxParts.join('');
+  }
+  function obxRenderTimeline(obxRows) {
+    var obxLeft = 56;
+    var obxTop = 30;
+    var obxWidth = 960;
+    var obxHeight = 290;
+    var obxHours = [];
+    obxRows.forEach(function (obxEvent) {
+      if (obxHours.indexOf(obxEvent.hour) === -1) { obxHours.push(obxEvent.hour); }
+    });
+    obxHours.sort(function (obxA, obxB) { return obxA - obxB; });
+    var obxMax = 1;
+    var obxSeries = {};
+    ['Safe', 'Suspicious', 'High Risk'].forEach(function (obxBandName) {
+      obxSeries[obxBandName] = obxHours.map(function (obxHour) {
+        var obxCount = 0;
+        obxRows.forEach(function (obxEvent) {
+          if (obxEvent.hour === obxHour && obxEvent.riskCategory === obxBandName) { obxCount += 1; }
+        });
+        if (obxCount > obxMax) { obxMax = obxCount; }
+        return obxCount;
+      });
+    });
+    var obxParts = [obxAxes(obxLeft, obxTop, obxWidth, obxHeight, obxMax, 'Number of Logins', 'Time')];
+    function obxX(obxIndex) {
+      return obxHours.length <= 1 ? obxLeft + obxWidth / 2 : obxLeft + obxIndex / (obxHours.length - 1) * obxWidth;
+    }
+    obxHours.forEach(function (obxHour, obxIndex) {
+      var obxLabel = (obxHour < 10 ? '0' : '') + obxHour + ':00';
+      obxParts.push('<text x="' + obxX(obxIndex).toFixed(1) + '" y="' + (obxTop + obxHeight + 20) + '" fill="#9ca3af" font-size="12" text-anchor="middle">' + obxLabel + '</text>');
+    });
+    ['Safe', 'Suspicious', 'High Risk'].forEach(function (obxBandName) {
+      var obxPoints = obxSeries[obxBandName].map(function (obxValue, obxIndex) {
+        return obxX(obxIndex).toFixed(1) + ',' + (obxTop + obxHeight - obxValue / obxMax * obxHeight).toFixed(1);
+      });
+      if (obxPoints.length > 1) {
+        obxParts.push('<polyline points="' + obxPoints.join(' ') + '" fill="none" stroke="' + obxColors[obxBandName] + '" stroke-width="2.5"></polyline>');
+      }
+      obxSeries[obxBandName].forEach(function (obxValue, obxIndex) {
+        obxParts.push('<circle cx="' + obxX(obxIndex).toFixed(1) + '" cy="' + (obxTop + obxHeight - obxValue / obxMax * obxHeight).toFixed(1) + '" r="4" fill="' + obxColors[obxBandName] + '"><title>' + obxBandName + ' ' + obxValue + '</title></circle>');
+      });
+    });
+    obxParts.push(obxLegend([
+      { label: 'Safe', color: obxColors.Safe },
+      { label: 'Suspicious', color: obxColors.Suspicious },
+      { label: 'High Risk', color: obxColors['High Risk'] }
+    ], 8, 8));
+    document.getElementById('obx-timeline').innerHTML = obxParts.join('');
+  }
+  function obxRenderMap(obxRows) {
+    var obxParts = ['<rect x="0" y="0" width="700" height="500" fill="#aad3df"></rect>'];
+    var obxContinents = [
+      'M60,120 L150,70 L250,80 L270,140 L220,190 L235,300 L190,390 L150,300 L120,220 L70,190 Z',
+      'M300,90 L430,60 L560,90 L620,160 L560,230 L470,210 L430,300 L390,390 L350,280 L320,190 L290,140 Z',
+      'M300,210 L380,200 L420,280 L380,380 L330,330 L300,260 Z',
+      'M540,320 L640,330 L660,400 L580,430 L540,380 Z'
+    ];
+    obxContinents.forEach(function (obxPath) {
+      obxParts.push('<path d="' + obxPath + '" fill="#cdeac0" stroke="#9db98a" stroke-width="1.5"></path>');
+    });
     var obxLon;
     var obxLat;
     for (obxLon = -150; obxLon <= 150; obxLon += 30) {
-      var obxX = (obxLon + 180) / 360 * 720;
-      obxParts.push('<line x1="' + obxX + '" y1="0" x2="' + obxX + '" y2="360" stroke="#1f2937" stroke-width="1"></line>');
+      var obxX = (obxLon + 180) / 360 * 700;
+      obxParts.push('<line x1="' + obxX.toFixed(1) + '" y1="0" x2="' + obxX.toFixed(1) + '" y2="500" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1"></line>');
     }
     for (obxLat = -60; obxLat <= 60; obxLat += 30) {
-      var obxY = (90 - obxLat) / 180 * 360;
-      obxParts.push('<line x1="0" y1="' + obxY + '" x2="720" y2="' + obxY + '" stroke="#1f2937" stroke-width="1"></line>');
+      var obxY = (90 - obxLat) / 180 * 500;
+      obxParts.push('<line x1="0" y1="' + obxY.toFixed(1) + '" x2="700" y2="' + obxY.toFixed(1) + '" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1"></line>');
     }
-    obxParts.push('<line x1="0" y1="180" x2="720" y2="180" stroke="#374151" stroke-width="1"></line>');
-    obxParts.push('<text x="10" y="20" fill="#9ca3af" font-size="12">Synthetic login locations</text>');
-    obxVisible().forEach(function (obxEvent) {
-      var obxCx = (obxEvent.lon + 180) / 360 * 720;
-      var obxCy = (90 - obxEvent.lat) / 180 * 360;
-      var obxBandName = obxBand(obxScore(obxEvent));
-      var obxRadius = obxState.selectedId === obxEvent.id ? 10 : 7;
-      var obxStroke = obxState.selectedId === obxEvent.id ? '#22d3ee' : '#0b1220';
-      obxParts.push('<circle data-obx-id="' + obxEvent.id + '" cx="' + obxCx.toFixed(1) + '" cy="' + obxCy.toFixed(1) + '" r="' + obxRadius + '" fill="' + obxBandColor(obxBandName) + '" stroke="' + obxStroke + '" stroke-width="2" style="cursor:pointer"><title>' + obxEvent.user + ' - ' + obxEvent.country + ' - ' + obxBandName + ' ' + obxFmt(obxScore(obxEvent)) + '</title></circle>');
+    obxRows.forEach(function (obxEvent) {
+      var obxCx = (obxEvent.lon + 180) / 360 * 700;
+      var obxCy = (90 - obxEvent.lat) / 180 * 500;
+      obxParts.push('<circle cx="' + obxCx.toFixed(1) + '" cy="' + obxCy.toFixed(1) + '" r="5" fill="' + obxMapColors[obxEvent.riskCategory] + '" fill-opacity="0.7" stroke="' + obxMapColors[obxEvent.riskCategory] + '" stroke-width="1.5"><title>User: ' + obxEvent.user + ' | Risk: ' + obxEvent.riskCategory + ' | Score: ' + obxEvent.riskScore.toFixed(3) + ' | Country: ' + obxEvent.country + ' | Time: ' + obxEvent.time + '</title></circle>');
     });
+    obxParts.push('<rect x="8" y="462" width="210" height="30" fill="#ffffff" fill-opacity="0.85"></rect>');
+    obxParts.push('<text x="16" y="481" fill="#333333" font-size="12">OpenStreetMap style sample map</text>');
     document.getElementById('obx-map').innerHTML = obxParts.join('');
   }
-  function obxRenderTables() {
-    var obxVisibleEvents = obxVisible();
-    document.getElementById('obx-events-body').innerHTML = obxVisibleEvents.map(obxRowHtml).join('');
-    var obxHigh = obxEvents.filter(function (obxEvent) { return obxBand(obxScore(obxEvent)) === 'High Risk'; });
-    document.getElementById('obx-high-body').innerHTML = obxHigh.map(obxRowHtml).join('');
-    document.getElementById('obx-filter-status').textContent = 'Showing ' + obxVisibleEvents.length + ' of ' + obxEvents.length + ' synthetic sample events' + (obxState.band === 'All' ? '.' : ' in the ' + obxState.band + ' band.');
-  }
-  function obxCompHtml(obxLabel, obxWeight, obxValue) {
-    var obxPct = Math.round(obxValue * 100);
-    return '<div class="obx-comp"><div class="obx-comp-head"><span>' + obxLabel + ' (weight ' + obxWeight.toFixed(1) + ')</span><span>' + obxFmt(obxValue) + ' contributes ' + obxFmt(obxWeight * obxValue) + '</span></div><div class="obx-bar"><div class="obx-bar-fill" style="width:' + obxPct + '%"></div></div></div>';
-  }
-  function obxRenderDetail() {
-    var obxDetail = document.getElementById('obx-detail');
-    var obxEvent = null;
-    obxEvents.forEach(function (obxCandidate) {
-      if (obxCandidate.id === obxState.selectedId) { obxEvent = obxCandidate; }
+  function obxRenderDevice(obxRows) {
+    var obxDeviceColors = { Desktop: '#636efa', Mobile: '#EF553B' };
+    var obxDeviceCounts = { Desktop: 0, Mobile: 0 };
+    obxRows.forEach(function (obxEvent) { obxDeviceCounts[obxEvent.deviceType] += 1; });
+    obxPie('obx-device-pie', [
+      { label: 'Desktop', value: obxDeviceCounts.Desktop, color: obxDeviceColors.Desktop },
+      { label: 'Mobile', value: obxDeviceCounts.Mobile, color: obxDeviceColors.Mobile }
+    ], 290, 160, 120);
+    var obxLeft = 56;
+    var obxTop = 30;
+    var obxWidth = 400;
+    var obxHeight = 230;
+    var obxMax = Math.max(1, obxDeviceCounts.Desktop, obxDeviceCounts.Mobile);
+    var obxParts = [obxAxes(obxLeft, obxTop, obxWidth, obxHeight, obxMax, 'count', 'device_type')];
+    ['Desktop', 'Mobile'].forEach(function (obxDevice, obxDeviceIndex) {
+      var obxBaseX = obxLeft + 60 + obxDeviceIndex * 200;
+      var obxStackY = obxTop + obxHeight;
+      ['Safe', 'Suspicious', 'High Risk'].forEach(function (obxBandName) {
+        var obxCount = 0;
+        obxRows.forEach(function (obxEvent) {
+          if (obxEvent.deviceType === obxDevice && obxEvent.riskCategory === obxBandName) { obxCount += 1; }
+        });
+        if (obxCount === 0) { return; }
+        var obxBarHeight = obxCount / obxMax * obxHeight;
+        obxStackY -= obxBarHeight;
+        obxParts.push('<rect x="' + obxBaseX + '" y="' + obxStackY.toFixed(1) + '" width="90" height="' + obxBarHeight.toFixed(1) + '" fill="' + obxColors[obxBandName] + '"></rect>');
+      });
+      obxParts.push('<text x="' + (obxBaseX + 45) + '" y="' + (obxTop + obxHeight + 20) + '" fill="#9ca3af" font-size="12" text-anchor="middle">' + obxDevice + '</text>');
     });
-    if (!obxEvent) {
-      obxDetail.innerHTML = '<p class="obx-detail-empty">Select a login event from the table or the map to see how its risk score is recomputed from its four components.</p>';
+    obxParts.push(obxLegend([
+      { label: 'Safe', color: obxColors.Safe },
+      { label: 'Suspicious', color: obxColors.Suspicious },
+      { label: 'High Risk', color: obxColors['High Risk'] }
+    ], 8, 8));
+    document.getElementById('obx-device-bar').innerHTML = obxParts.join('');
+  }
+  function obxRenderHighRisk(obxRows) {
+    var obxHigh = obxRows.filter(function (obxEvent) { return obxEvent.riskCategory === 'High Risk'; });
+    obxHigh.sort(function (obxA, obxB) { return obxB.riskScore - obxA.riskScore; });
+    var obxWrap = document.getElementById('obx-high-wrap');
+    if (obxHigh.length === 0) {
+      obxWrap.innerHTML = '<div class="obx-info">No high-risk logins found.</div>';
       return;
     }
-    var obxValue = obxScore(obxEvent);
-    var obxBandName = obxBand(obxValue);
-    obxDetail.innerHTML =
-      '<p><strong>' + obxEvent.user + '</strong> - ' + obxEvent.country + ' - ' + obxEvent.deviceType + ' - ' + obxEvent.result + '<br>' + obxEvent.time + ' - latitude ' + obxEvent.lat.toFixed(2) + ', longitude ' + obxEvent.lon.toFixed(2) + ' (synthetic)</p>' +
-      '<div class="obx-score-big ' + obxBandClass(obxBandName) + '">' + obxFmt(obxValue) + '</div>' +
-      '<p>Band: <span class="obx-band ' + obxBandClass(obxBandName) + '">' + obxBandName + '</span> (Safe below 0.4, Suspicious 0.4 to below 0.7, High Risk 0.7 and above)</p>' +
-      obxCompHtml('Calibrated model anomaly', obxWeights.model, obxEvent.model) +
-      obxCompHtml('Geographic anomaly', obxWeights.geo, obxEvent.geo) +
-      obxCompHtml('Device novelty', obxWeights.device, obxEvent.device) +
-      obxCompHtml('Brute-force score', obxWeights.brute, obxEvent.brute) +
-      '<div class="obx-formula">0.4 x ' + obxFmt(obxEvent.model) + ' + 0.3 x ' + obxFmt(obxEvent.geo) + ' + 0.2 x ' + obxFmt(obxEvent.device) + ' + 0.1 x ' + obxFmt(obxEvent.brute) + ' = ' + obxFmt(obxValue) + '</div>';
+    var obxBody = obxHigh.map(function (obxEvent) {
+      return '<tr><td>' + obxEvent.user + '</td><td>' + obxEvent.time + '</td><td>' + obxEvent.country + '</td><td>' + obxEvent.ip + '</td><td>' + obxEvent.deviceType + '</td><td>' + obxEvent.riskScore.toFixed(3) + '</td><td>' + obxEvent.riskCategory + '</td></tr>';
+    }).join('');
+    obxWrap.innerHTML = '<div class="obx-scroll"><table><thead><tr><th>user_id</th><th>timestamp</th><th>country</th><th>ip_address</th><th>device_type</th><th>risk_score</th><th>risk_category</th></tr></thead><tbody>' + obxBody + '</tbody></table></div>';
+  }
+  function obxRenderUser(obxRows) {
+    var obxSelect = document.getElementById('obx-user-select');
+    var obxUsers = [];
+    obxRows.forEach(function (obxEvent) {
+      if (obxUsers.indexOf(obxEvent.user) === -1) { obxUsers.push(obxEvent.user); }
+    });
+    var obxCurrent = obxSelect.value;
+    obxSelect.innerHTML = obxUsers.map(function (obxUser) {
+      return '<option value="' + obxUser + '">' + obxUser + '</option>';
+    }).join('');
+    if (obxUsers.indexOf(obxCurrent) !== -1) { obxSelect.value = obxCurrent; }
+    var obxSelected = obxSelect.value || obxUsers[0] || '';
+    document.getElementById('obx-user-pie-title').textContent = 'Risk Distribution for ' + obxSelected;
+    document.getElementById('obx-user-scatter-title').textContent = 'Risk Score Timeline for ' + obxSelected;
+    var obxUserRows = obxRows.filter(function (obxEvent) { return obxEvent.user === obxSelected; });
+    var obxResult = obxCounts(obxUserRows);
+    obxPie('obx-user-pie', [
+      { label: 'Safe', value: obxResult.Safe, color: obxColors.Safe },
+      { label: 'Suspicious', value: obxResult.Suspicious, color: obxColors.Suspicious },
+      { label: 'High Risk', value: obxResult['High Risk'], color: obxColors['High Risk'] }
+    ], 290, 170, 130);
+    var obxLeft = 56;
+    var obxTop = 30;
+    var obxWidth = 400;
+    var obxHeight = 240;
+    var obxParts = [obxAxes(obxLeft, obxTop, obxWidth, obxHeight, 1, 'risk_score', 'timestamp')];
+    obxUserRows.forEach(function (obxEvent) {
+      var obxX = obxLeft + obxEvent.hour / 24 * obxWidth;
+      var obxY = obxTop + obxHeight - obxEvent.riskScore * obxHeight;
+      obxParts.push('<circle cx="' + obxX.toFixed(1) + '" cy="' + obxY.toFixed(1) + '" r="6" fill="' + obxColors[obxEvent.riskCategory] + '"><title>' + obxEvent.time + ' ' + obxEvent.riskScore.toFixed(3) + '</title></circle>');
+      obxParts.push('<text x="' + obxX.toFixed(1) + '" y="' + (obxTop + obxHeight + 20) + '" fill="#9ca3af" font-size="12" text-anchor="middle">' + obxEvent.time.slice(11) + '</text>');
+    });
+    obxParts.push(obxLegend([
+      { label: 'Safe', color: obxColors.Safe },
+      { label: 'Suspicious', color: obxColors.Suspicious },
+      { label: 'High Risk', color: obxColors['High Risk'] }
+    ], 8, 8));
+    document.getElementById('obx-user-scatter').innerHTML = obxParts.join('');
+  }
+  function obxCorrelation(obxRows, obxKey) {
+    if (obxRows.length < 2) { return 0; }
+    var obxMeanX = 0;
+    var obxMeanY = 0;
+    obxRows.forEach(function (obxEvent) { obxMeanX += obxEvent[obxKey]; obxMeanY += obxEvent.riskScore; });
+    obxMeanX /= obxRows.length;
+    obxMeanY /= obxRows.length;
+    var obxNum = 0;
+    var obxDenX = 0;
+    var obxDenY = 0;
+    obxRows.forEach(function (obxEvent) {
+      var obxDx = obxEvent[obxKey] - obxMeanX;
+      var obxDy = obxEvent.riskScore - obxMeanY;
+      obxNum += obxDx * obxDy;
+      obxDenX += obxDx * obxDx;
+      obxDenY += obxDy * obxDy;
+    });
+    if (obxDenX === 0 || obxDenY === 0) { return 0; }
+    return Math.abs(obxNum / Math.sqrt(obxDenX * obxDenY));
+  }
+  function obxRenderFeatures(obxRows) {
+    var obxFeatures = [
+      { label: 'geo_anomaly_score', key: 'geo' },
+      { label: 'device_novelty_score', key: 'device' },
+      { label: 'brute_force_score', key: 'brute' },
+      { label: 'failed_attempts_30min', key: 'failed' },
+      { label: 'is_odd_hour', key: 'oddHour' },
+      { label: 'frequency_anomaly_score', key: 'frequency' }
+    ];
+    var obxLeft = 56;
+    var obxTop = 30;
+    var obxWidth = 960;
+    var obxHeight = 250;
+    var obxParts = [obxAxes(obxLeft, obxTop, obxWidth, obxHeight, 1, 'Importance Score', 'Features')];
+    var obxSlot = obxWidth / obxFeatures.length;
+    obxFeatures.forEach(function (obxFeature, obxIndex) {
+      var obxValue = obxCorrelation(obxRows, obxFeature.key);
+      var obxBarHeight = obxValue * obxHeight;
+      var obxX = obxLeft + obxIndex * obxSlot + obxSlot * 0.22;
+      obxParts.push('<rect x="' + obxX.toFixed(1) + '" y="' + (obxTop + obxHeight - obxBarHeight).toFixed(1) + '" width="' + (obxSlot * 0.56).toFixed(1) + '" height="' + obxBarHeight.toFixed(1) + '" fill="#636efa"></rect>');
+      var obxLabelX = obxLeft + obxIndex * obxSlot + obxSlot / 2;
+      var obxLabelY = obxTop + obxHeight + 14;
+      obxParts.push('<text x="' + obxLabelX.toFixed(1) + '" y="' + obxLabelY + '" fill="#9ca3af" font-size="12" text-anchor="end" transform="rotate(-45 ' + obxLabelX.toFixed(1) + ' ' + obxLabelY + ')">' + obxFeature.label + '</text>');
+    });
+    document.getElementById('obx-feature-bar').innerHTML = obxParts.join('');
   }
   function obxRender() {
-    obxRenderKpis();
-    obxRenderMap();
-    obxRenderTables();
-    obxRenderDetail();
+    var obxRows = obxFiltered();
+    obxRenderKpis(obxRows);
+    obxRenderRiskPie(obxRows);
+    obxRenderHistogram(obxRows);
+    obxRenderTimeline(obxRows);
+    obxRenderMap(obxRows);
+    obxRenderDevice(obxRows);
+    obxRenderHighRisk(obxRows);
+    obxRenderUser(obxRows);
+    obxRenderFeatures(obxRows);
   }
-  function obxSelect(obxId) {
-    obxState.selectedId = obxId;
-    obxRender();
-  }
-  document.getElementById('obx-filters').addEventListener('click', function (obxClickEvent) {
-    var obxTarget = obxClickEvent.target;
-    if (!obxTarget || !obxTarget.getAttribute) { return; }
-    var obxBandName = obxTarget.getAttribute('data-obx-band');
-    if (!obxBandName) { return; }
-    obxState.band = obxBandName;
-    var obxButtons = document.querySelectorAll('.obx-filter');
-    Array.prototype.forEach.call(obxButtons, function (obxButton) {
-      if (obxButton.getAttribute('data-obx-band') === obxBandName) {
-        obxButton.classList.add('obx-active');
-      } else {
-        obxButton.classList.remove('obx-active');
-      }
-    });
+  document.getElementById('obx-sign-in').addEventListener('click', function () {
+    document.getElementById('obx-login-view').hidden = true;
+    document.getElementById('obx-dashboard-view').hidden = false;
     obxRender();
   });
-  function obxHandlePick(obxClickEvent) {
-    var obxNode = obxClickEvent.target;
-    while (obxNode && !(obxNode.getAttribute && obxNode.getAttribute('data-obx-id'))) {
-      obxNode = obxNode.parentNode;
-    }
-    if (obxNode) { obxSelect(obxNode.getAttribute('data-obx-id')); }
-  }
-  document.getElementById('obx-events-body').addEventListener('click', obxHandlePick);
-  document.getElementById('obx-high-body').addEventListener('click', obxHandlePick);
-  document.getElementById('obx-map').addEventListener('click', obxHandlePick);
+  document.getElementById('obx-cancel').addEventListener('click', function () {
+    document.getElementById('obx-username').value = '';
+    document.getElementById('obx-password').value = '';
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.obx-risk-level'), function (obxBox) {
+    obxBox.addEventListener('change', obxRender);
+  });
+  document.getElementById('obx-date-start').addEventListener('change', obxRender);
+  document.getElementById('obx-date-end').addEventListener('change', obxRender);
+  document.getElementById('obx-user-select').addEventListener('change', function () {
+    obxRenderUser(obxFiltered());
+  });
   obxRender();
 })();
 </script>

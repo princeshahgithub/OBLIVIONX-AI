@@ -25,12 +25,16 @@ Suspicious from 0.4 to below 0.7, High Risk at 0.7 and above.
 
 ## Static demo
 
-docs/index.html is a static recreation of the branded dashboard on synthetic
-sample login events. Streamlit cannot run on GitHub Pages, so this page is
-not the Streamlit app: there is no real identity provider, no live login
-ingestion, and no real MFA or IP blocking in it. Filter by risk band or
-click an event to see its score recomputed from the four weighted
-components above. Open the file locally in a browser, or validate it with:
+docs/index.html recreates the original Streamlit dashboard UI on synthetic
+sample login events: the fixed Login Anomaly Detection navbar, Secure
+Access login gate, sidebar Data Source and Filters, KPI cards, and the
+original chart, map, table, user analysis, and feature importance sections
+in their original order. Streamlit cannot run on GitHub Pages, so this
+page is not the Streamlit app: Sign In only opens the sample dashboard, no
+credentials are checked or stored, and there is no real identity provider,
+live login ingestion, or real MFA or IP blocking in it. Use the sidebar
+Date Range and Risk Levels filters and the Select User control as in the
+original. Open the file locally in a browser, or validate it with:
 
 ```bash
 node tools/validate-demo.js
