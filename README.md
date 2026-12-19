@@ -30,7 +30,7 @@ sample login events: Admin Login and Secure Access gates, sidebar Data
 Source and Filters, Login Security Dashboard heading, KPI cards, and the
 original chart, map, table, user analysis, and feature importance sections
 in their original order. The geographic map restores the original Folium
-behavior with Leaflet and OpenStreetMap tiles: precise city coordinates,
+behavior with Leaflet and CARTO Voyager basemap tiles with OpenStreetMap data attribution: precise city coordinates,
 pan and zoom, vibrant green, amber, and red circle markers, popups and
 tooltips, and bounds that update with the Date Range and Risk Levels
 filters. Select User pans to that login and opens its popup. If the map
