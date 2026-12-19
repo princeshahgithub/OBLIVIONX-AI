@@ -24,24 +24,66 @@ function obxBand(obxValue) {
   return 'High Risk';
 }
 
+function obxOrder(obxMarkers) {
+  let obxLast = -1;
+  return obxMarkers.every(function (obxMarker) {
+    const obxIndex = obxHtml.indexOf(obxMarker);
+    if (obxIndex === -1 || obxIndex <= obxLast) { return false; }
+    obxLast = obxIndex;
+    return true;
+  });
+}
+
+obxCheck('page title is original Login Anomaly Detection', obxHtml.includes('<title>Login Anomaly Detection</title>'));
+obxCheck('fixed navbar present', obxHtml.includes('class="navbar"') && obxHtml.includes('position: fixed'));
+obxCheck('navbar brand text original', obxHtml.includes('<span>Login Anomaly Detection</span>'));
+obxCheck('navbar logo 36px original', obxHtml.includes('.navbar-logo { width: 36px; height: 36px;'));
+obxCheck('actual logo embedded as data uri', (obxHtml.match(/data:image\/png;base64,/g) || []).length >= 3);
+obxCheck('Secure Access heading present', obxHtml.includes('<h2>Secure Access</h2>'));
+obxCheck('login subtitle original', obxHtml.includes('Login to view the dashboard'));
+obxCheck('username placeholder original', obxHtml.includes('placeholder="Enter your username"'));
+obxCheck('password placeholder original', obxHtml.includes('placeholder="Enter your password"'));
+obxCheck('Sign In and Cancel buttons original', obxHtml.includes('>Sign In</button>') && obxHtml.includes('>Cancel</button>'));
+obxCheck('sidebar present', obxHtml.includes('class="obx-sidebar"'));
+obxCheck('sidebar logo 64px original', obxHtml.includes('.obx-sidebar-logo { width: 64px; height: 64px;'));
+obxCheck('Data Source section original', obxHtml.includes('<h3>Data Source</h3>'));
+obxCheck('Upload login CSV original', obxHtml.includes('Upload login CSV'));
+obxCheck('Use uploaded data original', obxHtml.includes('Use uploaded data'));
+obxCheck('Filters header original', obxHtml.includes('<h2>Filters</h2>'));
+obxCheck('Date Range filter original', obxHtml.includes('Date Range'));
+obxCheck('Risk Levels filter original', obxHtml.includes('Risk Levels'));
 obxCheck('branded background #0b1220 present', obxHtml.includes('#0b1220'));
 obxCheck('branded card #111827 present', obxHtml.includes('#111827'));
 obxCheck('branded accent #22d3ee present', obxHtml.includes('#22d3ee'));
-obxCheck('OBLIVIONX-AI title present', obxHtml.includes('OBLIVIONX'));
-obxCheck('synthetic sample label present', obxHtml.includes('Synthetic sample only'));
+obxCheck('KPI card class original', obxHtml.includes('class="kpi-card"'));
+obxCheck('KPI labels original order', obxOrder(['>Total Logins</div>', '>Safe</div>', '>Suspicious</div>', '>High Risk</div>']));
+obxCheck('metric value size original', obxHtml.includes('.obx-metric-value { font-size: 2rem; font-weight: 700;'));
+obxCheck('section order matches original dashboard', obxOrder([
+  'Risk Level Distribution',
+  'Risk Score Distribution',
+  'Login Activity Timeline by Risk Level',
+  'id="obx-map"',
+  'Device Type Distribution',
+  'Risk Level by Device Type',
+  'High-Risk Login Attempts',
+  'User Analysis',
+  'Select User',
+  'Feature Importance (Correlation with Risk Score)'
+]));
+obxCheck('high-risk table columns original', obxHtml.includes('<th>user_id</th><th>timestamp</th><th>country</th><th>ip_address</th><th>device_type</th><th>risk_score</th><th>risk_category</th>'));
+obxCheck('no high-risk info text original', obxHtml.includes('No high-risk logins found.'));
+obxCheck('user chart titles original', obxHtml.includes('Risk Distribution for ') && obxHtml.includes('Risk Score Timeline for '));
+obxCheck('feature names original', obxHtml.includes('geo_anomaly_score') && obxHtml.includes('device_novelty_score') && obxHtml.includes('brute_force_score') && obxHtml.includes('failed_attempts_30min') && obxHtml.includes('is_odd_hour') && obxHtml.includes('frequency_anomaly_score'));
+obxCheck('risk colors original', obxHtml.includes("Safe: '#2E8B57'") && obxHtml.includes("Suspicious: '#FFA500'") && obxHtml.includes("'High Risk': '#DC143C'"));
+obxCheck('map marker colors original', obxHtml.includes("Safe: 'green'") && obxHtml.includes("Suspicious: 'orange'") && obxHtml.includes("'High Risk': 'red'"));
+obxCheck('synthetic sample label present', obxHtml.includes('Static synthetic demo'));
 obxCheck('Streamlit Pages limitation stated', obxHtml.includes('Streamlit cannot run on GitHub Pages'));
-obxCheck('static recreation stated', obxHtml.includes('static recreation'));
+obxCheck('no credentials checked stated', obxHtml.includes('no credentials are checked or stored'));
 obxCheck('no real identity provider stated', obxHtml.includes('no real identity provider'));
-obxCheck('no live ingestion stated', obxHtml.includes('no live login ingestion'));
-obxCheck('simulated MFA and IP blocking stated', obxHtml.includes('simulated recommendations only'));
-obxCheck('KPI cards present', obxHtml.includes('Total Logins') && obxHtml.includes('obx-kpi-high'));
-obxCheck('map panel present', obxHtml.includes('id="obx-map"'));
-obxCheck('high-risk table present', obxHtml.includes('High-risk logins') && obxHtml.includes('id="obx-high-body"'));
-obxCheck('band thresholds stated', obxHtml.includes('Safe below 0.4') && obxHtml.includes('High Risk at 0.7 and above'));
 obxCheck('weights 0.4 0.3 0.2 0.1 present', obxHtml.includes('model: 0.4') && obxHtml.includes('geo: 0.3') && obxHtml.includes('device: 0.2') && obxHtml.includes('brute: 0.1'));
-obxCheck('weights sum to 1', Math.abs(0.4 + 0.3 + 0.2 + 0.1 - 1) < 1e-9);
+obxCheck('redesigned demo sections removed', !obxHtml.includes('Filter by risk band') && !obxHtml.includes('How the score is computed') && !obxHtml.includes('Event detail') && !obxHtml.includes('Geographic map (sample points)') && !obxHtml.includes('static synthetic sample-predictions demo'));
 obxCheck('no external http references', !/https?:\/\//.test(obxHtml));
-obxCheck('no external script or stylesheet', !/<script[^>]+src=/.test(obxHtml) && !/<link[^>]+href=/.test(obxHtml));
+obxCheck('no external script or stylesheet', !/<script[^>]+src=/.test(obxHtml) && !/<link[^>]+href="(?!data:)/.test(obxHtml));
 obxCheck('no html comments', !obxHtml.includes('<' + '!--'));
 obxCheck('no block comments', !obxHtml.includes('/' + '*'));
 obxCheck('ascii only', /^[\x00-\x7F]*$/.test(obxHtml));
