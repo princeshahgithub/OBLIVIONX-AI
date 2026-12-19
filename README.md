@@ -35,8 +35,16 @@ pan and zoom, radius 5 green, orange, and red circle markers, popups and
 tooltips, and bounds that update with the Date Range and Risk Levels
 filters. Select User pans to that login and opens its popup. If the map
 library or tiles cannot load, a labeled fallback sample map shows the same
-locations. Streamlit cannot run on GitHub Pages, so this page is not the
-Streamlit app: Login only opens the sample dashboard, no credentials are
+locations. The graphs restore the original Plotly structure from the
+reference dashboard: risk level pie with percent and label inside, risk
+score histogram with 30 bins overlaid by risk category, login activity
+timeline lines with unified hover, device type pie, stacked risk level by
+device type bars, per-user risk pie and risk score scatter, and feature
+importance correlation bars with angled labels. Hover, zoom, pan, and
+legend toggling work, and every chart redraws with the Date Range, Risk
+Levels, and Select User controls. If the Plotly library cannot load,
+labeled fallback sample charts show the same data. Streamlit cannot run
+on GitHub Pages, so this page is not the Streamlit app: Login only opens the sample dashboard, no credentials are
 checked or stored, and there is no real identity provider, live login
 ingestion, or real MFA or IP blocking in it. Open the file locally in a
 browser, or validate it with:

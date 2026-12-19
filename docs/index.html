@@ -41,6 +41,8 @@ hr { border: none; border-top: 1px solid #1f2937; margin: 28px 0; }
 .obx-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .obx-chart-title { font-size: 17px; font-weight: 600; color: #e5e7eb; margin: 0 0 8px; }
 .obx-chart { width: 100%; height: auto; display: block; }
+.obx-plot { width: 100%; height: 450px; display: block; }
+.obx-plot-tall { width: 100%; height: 450px; display: block; }
 .obx-map { width: 100%; height: 500px; display: block; border: 1px solid #1f2937; border-radius: 4px; z-index: 0; }
 .obx-map-fallback { width: 100%; height: auto; display: block; border: 1px solid #1f2937; border-radius: 4px; }
 .obx-map-note { color: #9ca3af; font-size: 12.5px; line-height: 1.55; margin: 8px 0 0; }
@@ -114,17 +116,23 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     <hr>
     <div class="obx-cols">
       <section>
-        <h3 class="obx-chart-title">Risk Level Distribution</h3>
+        <h3 class="obx-chart-title" id="obx-title-risk-pie">Risk Level Distribution</h3>
+        <div class="obx-plot" id="obx-plot-risk-pie" role="img" aria-label="Risk Level Distribution"></div>
+        <p class="obx-map-note" id="obx-note-risk-pie" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
         <svg class="obx-chart" id="obx-risk-pie" viewBox="0 0 520 360" role="img" aria-label="Risk Level Distribution"></svg>
       </section>
       <section>
-        <h3 class="obx-chart-title">Risk Score Distribution</h3>
+        <h3 class="obx-chart-title" id="obx-title-risk-hist">Risk Score Distribution</h3>
+        <div class="obx-plot" id="obx-plot-risk-hist" role="img" aria-label="Risk Score Distribution"></div>
+        <p class="obx-map-note" id="obx-note-risk-hist" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
         <svg class="obx-chart" id="obx-risk-hist" viewBox="0 0 520 360" role="img" aria-label="Risk Score Distribution"></svg>
       </section>
     </div>
     <hr>
     <section>
-      <h3 class="obx-chart-title">Login Activity Timeline by Risk Level</h3>
+      <h3 class="obx-chart-title" id="obx-title-timeline">Login Activity Timeline by Risk Level</h3>
+      <div class="obx-plot" id="obx-plot-timeline" role="img" aria-label="Login Activity Timeline by Risk Level"></div>
+      <p class="obx-map-note" id="obx-note-timeline" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
       <svg class="obx-chart" id="obx-timeline" viewBox="0 0 1060 380" role="img" aria-label="Login Activity Timeline by Risk Level"></svg>
     </section>
     <hr>
@@ -135,9 +143,13 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
         <p class="obx-map-note" id="obx-map-fallback-note" hidden>Dynamic map tiles unavailable. Showing the fallback sample map with the same login locations.</p>
       </section>
       <section>
-        <h3 class="obx-chart-title">Device Type Distribution</h3>
+        <h3 class="obx-chart-title" id="obx-title-device-pie">Device Type Distribution</h3>
+        <div class="obx-plot" id="obx-plot-device-pie" role="img" aria-label="Device Type Distribution"></div>
+        <p class="obx-map-note" id="obx-note-device-pie" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
         <svg class="obx-chart" id="obx-device-pie" viewBox="0 0 520 320" role="img" aria-label="Device Type Distribution"></svg>
-        <h3 class="obx-chart-title">Risk Level by Device Type</h3>
+        <h3 class="obx-chart-title" id="obx-title-device-bar">Risk Level by Device Type</h3>
+        <div class="obx-plot" id="obx-plot-device-bar" role="img" aria-label="Risk Level by Device Type"></div>
+        <p class="obx-map-note" id="obx-note-device-bar" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
         <svg class="obx-chart" id="obx-device-bar" viewBox="0 0 520 320" role="img" aria-label="Risk Level by Device Type"></svg>
       </section>
     </div>
@@ -153,23 +165,30 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       <select class="obx-select" id="obx-user-select"></select>
       <div class="obx-cols">
         <section>
-          <h3 class="obx-chart-title" id="obx-user-pie-title">Risk Distribution</h3>
+          <h3 class="obx-chart-title" id="obx-title-user-pie">Risk Distribution</h3>
+          <div class="obx-plot" id="obx-plot-user-pie" role="img" aria-label="Risk distribution for selected user"></div>
+          <p class="obx-map-note" id="obx-note-user-pie" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
           <svg class="obx-chart" id="obx-user-pie" viewBox="0 0 520 340" role="img" aria-label="Risk distribution for selected user"></svg>
         </section>
         <section>
-          <h3 class="obx-chart-title" id="obx-user-scatter-title">Risk Score Timeline</h3>
+          <h3 class="obx-chart-title" id="obx-title-user-scatter">Risk Score Timeline</h3>
+          <div class="obx-plot" id="obx-plot-user-scatter" role="img" aria-label="Risk score timeline for selected user"></div>
+          <p class="obx-map-note" id="obx-note-user-scatter" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
           <svg class="obx-chart" id="obx-user-scatter" viewBox="0 0 520 340" role="img" aria-label="Risk score timeline for selected user"></svg>
         </section>
       </div>
     </section>
     <hr>
     <section>
-      <h3 class="obx-chart-title">Feature Importance (Correlation with Risk Score)</h3>
+      <h3 class="obx-chart-title" id="obx-title-feature-bar">Feature Importance (Correlation with Risk Score)</h3>
+      <div class="obx-plot-tall" id="obx-plot-feature-bar" role="img" aria-label="Feature Importance"></div>
+      <p class="obx-map-note" id="obx-note-feature-bar" hidden>Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.</p>
       <svg class="obx-chart" id="obx-feature-bar" viewBox="0 0 1060 400" role="img" aria-label="Feature Importance"></svg>
     </section>
   </main>
 </div>
 
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (function () {
@@ -278,6 +297,53 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     }
     return obxParts.join('');
   }
+
+  var obxPlotlyConfig = { responsive: true, scrollZoom: true, displaylogo: false };
+  function obxPlotLayout(obxTitle, obxExtra) {
+    var obxLayout = {
+      title: { text: obxTitle, font: { size: 16, color: '#e5e7eb' }, x: 0.5, xanchor: 'center' },
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: 'rgba(0,0,0,0)',
+      font: { color: '#e5e7eb', family: '"Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' },
+      margin: { l: 60, r: 30, t: 60, b: 60 },
+      legend: { title: { text: 'risk_category' }, font: { color: '#e5e7eb' } },
+      hovermode: 'closest',
+      xaxis: { gridcolor: '#1f2937', zerolinecolor: '#374151', linecolor: '#374151' },
+      yaxis: { gridcolor: '#1f2937', zerolinecolor: '#374151', linecolor: '#374151' }
+    };
+    Object.keys(obxExtra || {}).forEach(function (obxKey) { obxLayout[obxKey] = obxExtra[obxKey]; });
+    return obxLayout;
+  }
+  function obxAxis(obxTitle, obxExtra) {
+    var obxResult = { title: { text: obxTitle }, gridcolor: '#1f2937', zerolinecolor: '#374151', linecolor: '#374151' };
+    Object.keys(obxExtra || {}).forEach(function (obxKey) { obxResult[obxKey] = obxExtra[obxKey]; });
+    return obxResult;
+  }
+  function obxRenderPlotly(obxKey, obxTraces, obxLayout) {
+    var obxDiv = document.getElementById('obx-plot-' + obxKey);
+    var obxSvg = document.getElementById('obx-' + obxKey);
+    var obxNote = document.getElementById('obx-note-' + obxKey);
+    var obxHeading = document.getElementById('obx-title-' + obxKey);
+    var obxHasData = obxTraces.some(function (obxTrace) {
+      return (obxTrace.values && obxTrace.values.some(function (obxValue) { return obxValue > 0; })) ||
+        (obxTrace.x && obxTrace.x.length > 0) || (obxTrace.y && obxTrace.y.length > 0);
+    });
+    try {
+      if (!obxHasData || typeof window.Plotly === 'undefined') { throw new Error('Plotly unavailable'); }
+      window.Plotly.react(obxDiv, obxTraces, obxLayout, obxPlotlyConfig);
+      obxDiv.hidden = false;
+      obxSvg.hidden = true;
+      obxNote.hidden = true;
+      if (obxHeading) { obxHeading.hidden = true; }
+      return true;
+    } catch (obxError) {
+      obxDiv.hidden = true;
+      obxSvg.hidden = false;
+      obxNote.hidden = false;
+      if (obxHeading) { obxHeading.hidden = false; }
+      return false;
+    }
+  }
   function obxRenderKpis(obxRows) {
     var obxTotal = obxRows.length;
     var obxResult = obxCounts(obxRows);
@@ -299,6 +365,20 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       { label: 'Suspicious', value: obxResult.Suspicious, color: obxColors.Suspicious },
       { label: 'High Risk', value: obxResult['High Risk'], color: obxColors['High Risk'] }
     ], 290, 180, 140);
+  }
+  function obxPlotRiskPie(obxRows) {
+    var obxResult = obxCounts(obxRows);
+    var obxLabels = ['Safe', 'Suspicious', 'High Risk'].filter(function (obxBandName) { return obxResult[obxBandName] > 0; });
+    obxRenderPlotly('risk-pie', [{
+      type: 'pie',
+      labels: obxLabels,
+      values: obxLabels.map(function (obxBandName) { return obxResult[obxBandName]; }),
+      marker: { colors: obxLabels.map(function (obxBandName) { return obxColors[obxBandName]; }) },
+      textposition: 'inside',
+      textinfo: 'percent+label',
+      hovertemplate: 'risk_category=%{label}<br>count=%{value}<br>percent=%{percent}<extra></extra>',
+      sort: false
+    }], obxPlotLayout('Risk Level Distribution', { legend: { title: { text: '' }, font: { color: '#e5e7eb' } } }));
   }
   function obxRenderHistogram(obxRows) {
     var obxBins = 10;
@@ -340,6 +420,27 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       { label: 'High Risk', color: obxColors['High Risk'] }
     ], 8, 8));
     document.getElementById('obx-risk-hist').innerHTML = obxParts.join('');
+  }
+  function obxPlotHistogram(obxRows) {
+    var obxTraces = ['Safe', 'Suspicious', 'High Risk'].filter(function (obxBandName) {
+      return obxRows.some(function (obxEvent) { return obxEvent.riskCategory === obxBandName; });
+    }).map(function (obxBandName) {
+      return {
+        type: 'histogram',
+        name: obxBandName,
+        x: obxRows.filter(function (obxEvent) { return obxEvent.riskCategory === obxBandName; }).map(function (obxEvent) { return obxEvent.riskScore; }),
+        nbinsx: 30,
+        marker: { color: obxColors[obxBandName] },
+        opacity: 0.75,
+        hovertemplate: 'risk_category=' + obxBandName + '<br>risk_score=%{x:.3f}<br>count=%{y}<extra></extra>'
+      };
+    });
+    obxRenderPlotly('risk-hist', obxTraces, obxPlotLayout('Risk Score Distribution', {
+      barmode: 'overlay',
+      bargap: 0.1,
+      xaxis: obxAxis('Risk Score', { range: [0, 1] }),
+      yaxis: obxAxis('Frequency', { rangemode: 'tozero' })
+    }));
   }
   function obxRenderTimeline(obxRows) {
     var obxLeft = 56;
@@ -388,6 +489,33 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       { label: 'High Risk', color: obxColors['High Risk'] }
     ], 8, 8));
     document.getElementById('obx-timeline').innerHTML = obxParts.join('');
+  }
+  function obxPlotTimeline(obxRows) {
+    var obxTraces = ['Safe', 'Suspicious', 'High Risk'].filter(function (obxBandName) {
+      return obxRows.some(function (obxEvent) { return obxEvent.riskCategory === obxBandName; });
+    }).map(function (obxBandName) {
+      var obxByHour = {};
+      obxRows.forEach(function (obxEvent) {
+        if (obxEvent.riskCategory !== obxBandName) { return; }
+        var obxHourKey = obxEvent.time.slice(0, 13) + ':00';
+        obxByHour[obxHourKey] = (obxByHour[obxHourKey] || 0) + 1;
+      });
+      var obxHours = Object.keys(obxByHour).sort();
+      return {
+        type: 'scatter',
+        mode: 'lines',
+        name: obxBandName,
+        x: obxHours,
+        y: obxHours.map(function (obxHour) { return obxByHour[obxHour]; }),
+        line: { color: obxColors[obxBandName], width: 2 },
+        hovertemplate: 'risk_category=' + obxBandName + '<br>hour=%{x}<br>count=%{y}<extra></extra>'
+      };
+    });
+    obxRenderPlotly('timeline', obxTraces, obxPlotLayout('Login Activity Timeline by Risk Level', {
+      hovermode: 'x unified',
+      xaxis: obxAxis('Time', { type: 'date' }),
+      yaxis: obxAxis('Number of Logins', { rangemode: 'tozero' })
+    }));
   }
   function obxRenderMapFallback(obxRows) {
     var obxParts = ['<rect x="0" y="0" width="700" height="500" fill="#aad3df"></rect>'];
@@ -549,6 +677,42 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     ], 8, 8));
     document.getElementById('obx-device-bar').innerHTML = obxParts.join('');
   }
+  function obxPlotDevice(obxRows) {
+    var obxDeviceColors = { Desktop: '#636efa', Mobile: '#EF553B' };
+    var obxDevices = ['Desktop', 'Mobile'].filter(function (obxDevice) {
+      return obxRows.some(function (obxEvent) { return obxEvent.deviceType === obxDevice; });
+    });
+    obxRenderPlotly('device-pie', [{
+      type: 'pie',
+      labels: obxDevices,
+      values: obxDevices.map(function (obxDevice) {
+        return obxRows.filter(function (obxEvent) { return obxEvent.deviceType === obxDevice; }).length;
+      }),
+      marker: { colors: obxDevices.map(function (obxDevice) { return obxDeviceColors[obxDevice]; }) },
+      textinfo: 'percent+label',
+      hovertemplate: 'device_type=%{label}<br>count=%{value}<br>percent=%{percent}<extra></extra>',
+      sort: false
+    }], obxPlotLayout('Device Type Distribution', { legend: { title: { text: '' }, font: { color: '#e5e7eb' } } }));
+    var obxTraces = ['Safe', 'Suspicious', 'High Risk'].filter(function (obxBandName) {
+      return obxRows.some(function (obxEvent) { return obxEvent.riskCategory === obxBandName; });
+    }).map(function (obxBandName) {
+      return {
+        type: 'bar',
+        name: obxBandName,
+        x: obxDevices,
+        y: obxDevices.map(function (obxDevice) {
+          return obxRows.filter(function (obxEvent) { return obxEvent.deviceType === obxDevice && obxEvent.riskCategory === obxBandName; }).length;
+        }),
+        marker: { color: obxColors[obxBandName] },
+        hovertemplate: 'device_type=%{x}<br>risk_category=' + obxBandName + '<br>count=%{y}<extra></extra>'
+      };
+    });
+    obxRenderPlotly('device-bar', obxTraces, obxPlotLayout('Risk Level by Device Type', {
+      barmode: 'relative',
+      xaxis: obxAxis('device_type'),
+      yaxis: obxAxis('count', { rangemode: 'tozero' })
+    }));
+  }
   function obxRenderHighRisk(obxRows) {
     var obxHigh = obxRows.filter(function (obxEvent) { return obxEvent.riskCategory === 'High Risk'; });
     obxHigh.sort(function (obxA, obxB) { return obxB.riskScore - obxA.riskScore; });
@@ -574,8 +738,8 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     }).join('');
     if (obxUsers.indexOf(obxCurrent) !== -1) { obxSelect.value = obxCurrent; }
     var obxSelected = obxSelect.value || obxUsers[0] || '';
-    document.getElementById('obx-user-pie-title').textContent = 'Risk Distribution for ' + obxSelected;
-    document.getElementById('obx-user-scatter-title').textContent = 'Risk Score Timeline for ' + obxSelected;
+    document.getElementById('obx-title-user-pie').textContent = 'Risk Distribution for ' + obxSelected;
+    document.getElementById('obx-title-user-scatter').textContent = 'Risk Score Timeline for ' + obxSelected;
     var obxUserRows = obxRows.filter(function (obxEvent) { return obxEvent.user === obxSelected; });
     var obxResult = obxCounts(obxUserRows);
     obxPie('obx-user-pie', [
@@ -600,6 +764,38 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       { label: 'High Risk', color: obxColors['High Risk'] }
     ], 8, 8));
     document.getElementById('obx-user-scatter').innerHTML = obxParts.join('');
+  }
+  function obxPlotUser(obxRows) {
+    var obxSelected = document.getElementById('obx-user-select').value;
+    var obxUserRows = obxRows.filter(function (obxEvent) { return obxEvent.user === obxSelected; }).slice();
+    obxUserRows.sort(function (obxA, obxB) { return obxA.time < obxB.time ? -1 : 1; });
+    var obxResult = obxCounts(obxUserRows);
+    var obxLabels = ['Safe', 'Suspicious', 'High Risk'].filter(function (obxBandName) { return obxResult[obxBandName] > 0; });
+    obxRenderPlotly('user-pie', [{
+      type: 'pie',
+      labels: obxLabels,
+      values: obxLabels.map(function (obxBandName) { return obxResult[obxBandName]; }),
+      marker: { colors: obxLabels.map(function (obxBandName) { return obxColors[obxBandName]; }) },
+      textinfo: 'percent+label',
+      hovertemplate: 'risk_category=%{label}<br>count=%{value}<br>percent=%{percent}<extra></extra>',
+      sort: false
+    }], obxPlotLayout('Risk Distribution for ' + obxSelected, { legend: { title: { text: '' }, font: { color: '#e5e7eb' } } }));
+    var obxTraces = obxLabels.map(function (obxBandName) {
+      var obxBandRows = obxUserRows.filter(function (obxEvent) { return obxEvent.riskCategory === obxBandName; });
+      return {
+        type: 'scatter',
+        mode: 'markers',
+        name: obxBandName,
+        x: obxBandRows.map(function (obxEvent) { return obxEvent.time; }),
+        y: obxBandRows.map(function (obxEvent) { return obxEvent.riskScore; }),
+        marker: { color: obxColors[obxBandName], size: 9 },
+        hovertemplate: 'timestamp=%{x}<br>risk_score=%{y:.3f}<br>risk_category=' + obxBandName + '<extra></extra>'
+      };
+    });
+    obxRenderPlotly('user-scatter', obxTraces, obxPlotLayout('Risk Score Timeline for ' + obxSelected, {
+      xaxis: obxAxis('timestamp', { type: 'date' }),
+      yaxis: obxAxis('risk_score', { range: [0, 1] })
+    }));
   }
   function obxCorrelation(obxRows, obxKey) {
     if (obxRows.length < 2) { return 0; }
@@ -647,17 +843,46 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     });
     document.getElementById('obx-feature-bar').innerHTML = obxParts.join('');
   }
+  function obxPlotFeatures(obxRows) {
+    var obxFeatures = [
+      { label: 'geo_anomaly_score', key: 'geo' },
+      { label: 'device_novelty_score', key: 'device' },
+      { label: 'brute_force_score', key: 'brute' },
+      { label: 'failed_attempts_30min', key: 'failed' },
+      { label: 'is_odd_hour', key: 'oddHour' },
+      { label: 'frequency_anomaly_score', key: 'frequency' }
+    ];
+    obxRenderPlotly('feature-bar', [{
+      type: 'bar',
+      x: obxFeatures.map(function (obxFeature) { return obxFeature.label; }),
+      y: obxFeatures.map(function (obxFeature) { return obxCorrelation(obxRows, obxFeature.key); }),
+      marker: { color: '#636efa' },
+      hovertemplate: 'Features=%{x}<br>Importance Score=%{y:.3f}<extra></extra>'
+    }], obxPlotLayout('Feature Importance (Correlation with Risk Score)', {
+      legend: { title: { text: '' }, font: { color: '#e5e7eb' } },
+      showlegend: false,
+      margin: { l: 60, r: 30, t: 60, b: 140 },
+      xaxis: obxAxis('Features', { tickangle: -45 }),
+      yaxis: obxAxis('Importance Score', { range: [0, 1] })
+    }));
+  }
   function obxRender() {
     var obxRows = obxFiltered();
     obxRenderKpis(obxRows);
     obxRenderRiskPie(obxRows);
+    obxPlotRiskPie(obxRows);
     obxRenderHistogram(obxRows);
+    obxPlotHistogram(obxRows);
     obxRenderTimeline(obxRows);
+    obxPlotTimeline(obxRows);
     obxRenderMap(obxRows);
     obxRenderDevice(obxRows);
+    obxPlotDevice(obxRows);
     obxRenderHighRisk(obxRows);
     obxRenderUser(obxRows);
+    obxPlotUser(obxRows);
     obxRenderFeatures(obxRows);
+    obxPlotFeatures(obxRows);
   }
   document.getElementById('obx-sign-in').addEventListener('click', function () {
     document.getElementById('obx-login-view').hidden = true;
@@ -674,7 +899,15 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     var obxRows = obxFiltered();
     obxUserFocusEnabled = true;
     obxRenderUser(obxRows);
+    obxPlotUser(obxRows);
     obxFocusMapUser(obxRows, document.getElementById('obx-user-select').value);
+  });
+  window.addEventListener('resize', function () {
+    if (typeof window.Plotly === 'undefined' || !window.Plotly.Plots) { return; }
+    ['risk-pie', 'risk-hist', 'timeline', 'device-pie', 'device-bar', 'user-pie', 'user-scatter', 'feature-bar'].forEach(function (obxKey) {
+      var obxDiv = document.getElementById('obx-plot-' + obxKey);
+      if (obxDiv && !obxDiv.hidden) { window.Plotly.Plots.resize(obxDiv); }
+    });
   });
   obxRender();
 })();

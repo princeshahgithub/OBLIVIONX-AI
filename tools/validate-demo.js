@@ -101,6 +101,23 @@ obxCheck('ascii only', /^[\x00-\x7F]*$/.test(obxHtml));
 obxCheck('script wrapped in IIFE', obxHtml.includes('(function () {'));
 obxCheck('strict mode in demo script', obxHtml.includes("'use strict';"));
 
+obxCheck('plotly pinned cdn', obxHtml.includes('https://cdn.plot.ly/plotly-2.35.2.min.js'));
+obxCheck('plotly config responsive scroll zoom no logo', obxHtml.includes('responsive: true') && obxHtml.includes('scrollZoom: true') && obxHtml.includes('displaylogo: false'));
+obxCheck('plotly react dynamic redraw', obxHtml.includes('window.Plotly.react(obxDiv, obxTraces, obxLayout, obxPlotlyConfig)'));
+obxCheck('eight plotly chart containers', ['risk-pie','risk-hist','timeline','device-pie','device-bar','user-pie','user-scatter','feature-bar'].every(function (obxKey) { return obxHtml.includes('id="obx-plot-' + obxKey + '"'); }));
+obxCheck('risk pie percent label inside original', obxHtml.includes("textposition: 'inside'") && obxHtml.includes("textinfo: 'percent+label'") && obxHtml.includes("obxPlotLayout('Risk Level Distribution'"));
+obxCheck('histogram nbins 30 overlay original', obxHtml.includes('nbinsx: 30') && obxHtml.includes("barmode: 'overlay'") && obxHtml.includes("obxAxis('Risk Score'") && obxHtml.includes("obxAxis('Frequency'"));
+obxCheck('timeline line hover unified original', obxHtml.includes("mode: 'lines'") && obxHtml.includes("hovermode: 'x unified'") && obxHtml.includes("obxAxis('Time'") && obxHtml.includes("obxAxis('Number of Logins'"));
+obxCheck('device pie default plotly colors', obxHtml.includes("Desktop: '#636efa'") && obxHtml.includes("Mobile: '#EF553B'") && obxHtml.includes("obxPlotLayout('Device Type Distribution'"));
+obxCheck('device bar stacked relative original', obxHtml.includes("barmode: 'relative'") && obxHtml.includes("obxPlotLayout('Risk Level by Device Type'") && obxHtml.includes("obxAxis('device_type')") && obxHtml.includes("obxAxis('count'"));
+obxCheck('user pie and scatter titles dynamic original', obxHtml.includes("obxPlotLayout('Risk Distribution for ' + obxSelected") && obxHtml.includes("obxPlotLayout('Risk Score Timeline for ' + obxSelected") && obxHtml.includes("mode: 'markers'"));
+obxCheck('feature bar labels tickangle original', obxHtml.includes("obxAxis('Features', { tickangle: -45 })") && obxHtml.includes("obxAxis('Importance Score'") && obxHtml.includes("marker: { color: '#636efa' }"));
+obxCheck('hover templates on traces', (obxHtml.match(/hovertemplate:/g) || []).length >= 8);
+obxCheck('legend risk category original', obxHtml.includes("legend: { title: { text: 'risk_category' }"));
+obxCheck('chart fallback labeled svg kept', obxHtml.includes('Dynamic Plotly chart unavailable. Showing the fallback sample chart with the same data.') && obxHtml.includes("typeof window.Plotly === 'undefined'"));
+obxCheck('charts redraw on filters and user', obxHtml.includes('obxPlotRiskPie(obxRows)') && obxHtml.includes('obxPlotTimeline(obxRows)') && obxHtml.includes('obxPlotDevice(obxRows)') && obxHtml.includes('obxPlotFeatures(obxRows)') && (obxHtml.match(/obxPlotUser\(obxRows\)/g) || []).length >= 2);
+obxCheck('plotly resize responsive handler', obxHtml.includes('window.Plotly.Plots.resize(obxDiv)'));
+
 const obxEventPattern = /model: ([0-9]+\.[0-9]{2}), geo: ([0-9]+\.[0-9]{2}), device: ([0-9]+\.[0-9]{2}), brute: ([0-9]+\.[0-9]{2})/g;
 const obxCounts = { Safe: 0, Suspicious: 0, 'High Risk': 0 };
 let obxEventCount = 0;
