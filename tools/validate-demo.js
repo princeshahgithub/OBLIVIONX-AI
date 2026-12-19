@@ -82,8 +82,19 @@ obxCheck('no credentials checked stated', obxHtml.includes('no credentials are c
 obxCheck('no real identity provider stated', obxHtml.includes('no real identity provider'));
 obxCheck('weights 0.4 0.3 0.2 0.1 present', obxHtml.includes('model: 0.4') && obxHtml.includes('geo: 0.3') && obxHtml.includes('device: 0.2') && obxHtml.includes('brute: 0.1'));
 obxCheck('redesigned demo sections removed', !obxHtml.includes('Filter by risk band') && !obxHtml.includes('How the score is computed') && !obxHtml.includes('Event detail') && !obxHtml.includes('Geographic map (sample points)') && !obxHtml.includes('static synthetic sample-predictions demo'));
-obxCheck('no external http references', !/https?:\/\//.test(obxHtml));
-obxCheck('no external script or stylesheet', !/<script[^>]+src=/.test(obxHtml) && !/<link[^>]+href="(?!data:)/.test(obxHtml));
+obxCheck('leaflet css pinned with integrity', obxHtml.includes('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css') && obxHtml.includes('sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='));
+obxCheck('leaflet js pinned with integrity', obxHtml.includes('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js') && obxHtml.includes('sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='));
+obxCheck('openstreetmap tiles original folium source', obxHtml.includes('https://tile.openstreetmap.org/{z}/{x}/{y}.png') && obxHtml.includes('OpenStreetMap</a> contributors'));
+obxCheck('dynamic map height original 500', obxHtml.includes('.obx-map { width: 100%; height: 500px;'));
+obxCheck('map center average zoom 2 original', obxHtml.includes('setView([obxAvgLat, obxAvgLon], 2)'));
+obxCheck('circle markers radius 5 fill opacity original', obxHtml.includes('window.L.circleMarker([obxEvent.lat, obxEvent.lon]') && obxHtml.includes('radius: 5') && obxHtml.includes('fillOpacity: 0.7'));
+obxCheck('marker popup original fields plus precise place', obxHtml.includes("'User: ' + obxEvent.user") && obxHtml.includes("<br>Risk: ' + obxEvent.riskCategory") && obxHtml.includes("<br>Score: ' + obxEvent.riskScore.toFixed(3)") && obxHtml.includes("<br>Country: ' + obxEvent.country") && obxHtml.includes("<br>Coordinates: ' + obxEvent.lat.toFixed(4)"));
+obxCheck('marker tooltip dynamic', obxHtml.includes('bindTooltip(obxEvent.user'));
+obxCheck('map fit bounds on filter update', obxHtml.includes('obxLeafletMap.fitBounds(obxBounds, { padding: [24, 24], maxZoom: 6 })'));
+obxCheck('map pan zoom world copy', obxHtml.includes('worldCopyJump: true') && obxHtml.includes('invalidateSize()'));
+obxCheck('map fallback svg and note labeled', obxHtml.includes('id="obx-map-fallback"') && obxHtml.includes('Dynamic map tiles unavailable. Showing the fallback sample map'));
+obxCheck('map fallback on missing leaflet or tile errors', obxHtml.includes("typeof window.L === 'undefined'") && obxHtml.includes("obxTiles.on('tileerror'") && obxHtml.includes('obxShowMapFallback(true)'));
+obxCheck('user select focuses map marker', obxHtml.includes('obxFocusMapUser(obxRows') && obxHtml.includes('obxMarker.openPopup()'));
 obxCheck('no html comments', !obxHtml.includes('<' + '!--'));
 obxCheck('no block comments', !obxHtml.includes('/' + '*'));
 obxCheck('ascii only', /^[\x00-\x7F]*$/.test(obxHtml));
@@ -112,6 +123,17 @@ obxCheck('band counts Safe 5 Suspicious 4 High Risk 3', obxCounts.Safe === 5 && 
 obxCheck('band boundary 0.4 is Suspicious', obxBand(0.4) === 'Suspicious');
 obxCheck('band boundary 0.7 is High Risk', obxBand(0.7) === 'High Risk');
 obxCheck('band below 0.4 is Safe', obxBand(0.399) === 'Safe');
+
+const obxCoordPattern = /city: '([^']+)', lat: (-?[0-9]+\.[0-9]{4}), lon: (-?[0-9]+\.[0-9]{4})/g;
+const obxCoords = [];
+let obxCoordMatch = obxCoordPattern.exec(obxHtml);
+while (obxCoordMatch) {
+  obxCoords.push({ city: obxCoordMatch[1], lat: Number(obxCoordMatch[2]), lon: Number(obxCoordMatch[3]) });
+  obxCoordMatch = obxCoordPattern.exec(obxHtml);
+}
+obxCheck('precise coordinates for all 12 events', obxCoords.length === 12);
+obxCheck('all coordinates in valid ranges', obxCoords.every(function (obxCoord) { return obxCoord.lat >= -90 && obxCoord.lat <= 90 && obxCoord.lon >= -180 && obxCoord.lon <= 180; }));
+obxCheck('precise city coordinates present', obxHtml.includes("city: 'Mumbai', lat: 19.0760, lon: 72.8777") && obxHtml.includes("city: 'Berlin', lat: 52.5200, lon: 13.4050") && obxHtml.includes("city: 'Beijing', lat: 39.9042, lon: 116.4074") && obxHtml.includes("city: 'Moscow', lat: 55.7558, lon: 37.6173") && obxHtml.includes("city: 'Abuja', lat: 9.0765, lon: 7.3986"));
 
 console.log(obxChecks + ' checks, ' + obxFailures + ' failures');
 if (obxFailures > 0) { process.exit(1); }

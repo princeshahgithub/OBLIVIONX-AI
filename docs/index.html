@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Login Anomaly Detection</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: #0b1220; color: #e5e7eb; font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -40,7 +41,9 @@ hr { border: none; border-top: 1px solid #1f2937; margin: 28px 0; }
 .obx-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .obx-chart-title { font-size: 17px; font-weight: 600; color: #e5e7eb; margin: 0 0 8px; }
 .obx-chart { width: 100%; height: auto; display: block; }
-.obx-map { width: 100%; height: auto; display: block; border: 1px solid #1f2937; border-radius: 4px; }
+.obx-map { width: 100%; height: 500px; display: block; border: 1px solid #1f2937; border-radius: 4px; z-index: 0; }
+.obx-map-fallback { width: 100%; height: auto; display: block; border: 1px solid #1f2937; border-radius: 4px; }
+.obx-map-note { color: #9ca3af; font-size: 12.5px; line-height: 1.55; margin: 8px 0 0; }
 .obx-subhead { font-size: 1.5rem; font-weight: 700; margin: 0 0 14px; }
 .obx-scroll { overflow-x: auto; border: 1px solid #1f2937; border-radius: 8px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -127,7 +130,9 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     <hr>
     <div class="obx-cols">
       <section>
-        <svg class="obx-map" id="obx-map" viewBox="0 0 700 500" role="img" aria-label="Geographic map of login locations"></svg>
+        <div class="obx-map" id="obx-map" role="application" aria-label="Geographic map of login locations"></div>
+        <svg class="obx-map-fallback" id="obx-map-fallback" viewBox="0 0 700 500" role="img" aria-label="Fallback geographic map of login locations" hidden></svg>
+        <p class="obx-map-note" id="obx-map-fallback-note" hidden>Dynamic map tiles unavailable. Showing the fallback sample map with the same login locations.</p>
       </section>
       <section>
         <h3 class="obx-chart-title">Device Type Distribution</h3>
@@ -165,6 +170,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
   </main>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (function () {
   'use strict';
@@ -172,18 +178,18 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
   var obxColors = { Safe: '#2E8B57', Suspicious: '#FFA500', 'High Risk': '#DC143C' };
   var obxMapColors = { Safe: 'green', Suspicious: 'orange', 'High Risk': 'red' };
   var obxEvents = [
-    { user: 'user_001', time: '2026-01-01 09:14', hour: 9, country: 'India', ip: '49.37.10.11', lat: 19.07, lon: 72.87, deviceType: 'Desktop', result: 'success', model: 0.12, geo: 0.05, device: 0.10, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.10 },
-    { user: 'user_002', time: '2026-01-01 10:02', hour: 10, country: 'India', ip: '49.37.10.12', lat: 28.61, lon: 77.20, deviceType: 'Mobile', result: 'success', model: 0.20, geo: 0.10, device: 0.20, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.15 },
-    { user: 'user_003', time: '2026-01-01 11:47', hour: 11, country: 'Germany', ip: '84.17.44.20', lat: 52.52, lon: 13.40, deviceType: 'Desktop', result: 'success', model: 0.30, geo: 0.35, device: 0.10, brute: 0.00, failed: 1, oddHour: 0, frequency: 0.20 },
-    { user: 'user_004', time: '2026-01-01 13:25', hour: 13, country: 'India', ip: '49.37.10.14', lat: 13.08, lon: 80.27, deviceType: 'Mobile', result: 'success', model: 0.35, geo: 0.20, device: 0.40, brute: 0.10, failed: 1, oddHour: 0, frequency: 0.30 },
-    { user: 'user_005', time: '2026-01-01 02:18', hour: 2, country: 'Brazil', ip: '177.54.20.15', lat: -23.55, lon: -46.63, deviceType: 'Mobile', result: 'failed', model: 0.55, geo: 0.60, device: 0.50, brute: 0.40, failed: 4, oddHour: 1, frequency: 0.55 },
-    { user: 'user_006', time: '2026-01-01 15:40', hour: 15, country: 'India', ip: '49.37.10.16', lat: 22.57, lon: 88.36, deviceType: 'Desktop', result: 'success', model: 0.48, geo: 0.30, device: 0.60, brute: 0.20, failed: 2, oddHour: 0, frequency: 0.40 },
-    { user: 'user_007', time: '2026-01-01 03:51', hour: 3, country: 'France', ip: '90.44.18.17', lat: 48.85, lon: 2.35, deviceType: 'Mobile', result: 'failed', model: 0.62, geo: 0.55, device: 0.45, brute: 0.60, failed: 6, oddHour: 1, frequency: 0.60 },
-    { user: 'user_008', time: '2026-01-01 18:06', hour: 18, country: 'Japan', ip: '126.90.31.18', lat: 35.68, lon: 139.69, deviceType: 'Desktop', result: 'success', model: 0.50, geo: 0.70, device: 0.30, brute: 0.10, failed: 1, oddHour: 0, frequency: 0.35 },
-    { user: 'user_009', time: '2026-01-01 03:00', hour: 3, country: 'China', ip: '114.88.20.19', lat: 35.86, lon: 104.19, deviceType: 'Mobile', result: 'failed', model: 0.92, geo: 0.95, device: 0.90, brute: 1.00, failed: 12, oddHour: 1, frequency: 0.95 },
-    { user: 'user_010', time: '2026-01-01 04:22', hour: 4, country: 'Russia', ip: '95.161.40.20', lat: 55.75, lon: 37.61, deviceType: 'Desktop', result: 'failed', model: 0.88, geo: 0.90, device: 0.85, brute: 0.90, failed: 10, oddHour: 1, frequency: 0.90 },
-    { user: 'user_011', time: '2026-01-01 01:37', hour: 1, country: 'Nigeria', ip: '105.112.60.21', lat: 9.08, lon: 8.67, deviceType: 'Mobile', result: 'failed', model: 0.80, geo: 0.85, device: 0.75, brute: 0.80, failed: 8, oddHour: 1, frequency: 0.85 },
-    { user: 'user_012', time: '2026-01-01 16:58', hour: 16, country: 'India', ip: '49.37.10.22', lat: 12.97, lon: 77.59, deviceType: 'Desktop', result: 'success', model: 0.25, geo: 0.08, device: 0.15, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.12 }
+    { user: 'user_001', time: '2026-01-01 09:14', hour: 9, country: 'India', ip: '49.37.10.11', city: 'Mumbai', lat: 19.0760, lon: 72.8777, deviceType: 'Desktop', result: 'success', model: 0.12, geo: 0.05, device: 0.10, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.10 },
+    { user: 'user_002', time: '2026-01-01 10:02', hour: 10, country: 'India', ip: '49.37.10.12', city: 'Delhi', lat: 28.6139, lon: 77.2090, deviceType: 'Mobile', result: 'success', model: 0.20, geo: 0.10, device: 0.20, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.15 },
+    { user: 'user_003', time: '2026-01-01 11:47', hour: 11, country: 'Germany', ip: '84.17.44.20', city: 'Berlin', lat: 52.5200, lon: 13.4050, deviceType: 'Desktop', result: 'success', model: 0.30, geo: 0.35, device: 0.10, brute: 0.00, failed: 1, oddHour: 0, frequency: 0.20 },
+    { user: 'user_004', time: '2026-01-01 13:25', hour: 13, country: 'India', ip: '49.37.10.14', city: 'Chennai', lat: 13.0827, lon: 80.2707, deviceType: 'Mobile', result: 'success', model: 0.35, geo: 0.20, device: 0.40, brute: 0.10, failed: 1, oddHour: 0, frequency: 0.30 },
+    { user: 'user_005', time: '2026-01-01 02:18', hour: 2, country: 'Brazil', ip: '177.54.20.15', city: 'Sao Paulo', lat: -23.5505, lon: -46.6333, deviceType: 'Mobile', result: 'failed', model: 0.55, geo: 0.60, device: 0.50, brute: 0.40, failed: 4, oddHour: 1, frequency: 0.55 },
+    { user: 'user_006', time: '2026-01-01 15:40', hour: 15, country: 'India', ip: '49.37.10.16', city: 'Kolkata', lat: 22.5726, lon: 88.3639, deviceType: 'Desktop', result: 'success', model: 0.48, geo: 0.30, device: 0.60, brute: 0.20, failed: 2, oddHour: 0, frequency: 0.40 },
+    { user: 'user_007', time: '2026-01-01 03:51', hour: 3, country: 'France', ip: '90.44.18.17', city: 'Paris', lat: 48.8566, lon: 2.3522, deviceType: 'Mobile', result: 'failed', model: 0.62, geo: 0.55, device: 0.45, brute: 0.60, failed: 6, oddHour: 1, frequency: 0.60 },
+    { user: 'user_008', time: '2026-01-01 18:06', hour: 18, country: 'Japan', ip: '126.90.31.18', city: 'Tokyo', lat: 35.6762, lon: 139.6503, deviceType: 'Desktop', result: 'success', model: 0.50, geo: 0.70, device: 0.30, brute: 0.10, failed: 1, oddHour: 0, frequency: 0.35 },
+    { user: 'user_009', time: '2026-01-01 03:00', hour: 3, country: 'China', ip: '114.88.20.19', city: 'Beijing', lat: 39.9042, lon: 116.4074, deviceType: 'Mobile', result: 'failed', model: 0.92, geo: 0.95, device: 0.90, brute: 1.00, failed: 12, oddHour: 1, frequency: 0.95 },
+    { user: 'user_010', time: '2026-01-01 04:22', hour: 4, country: 'Russia', ip: '95.161.40.20', city: 'Moscow', lat: 55.7558, lon: 37.6173, deviceType: 'Desktop', result: 'failed', model: 0.88, geo: 0.90, device: 0.85, brute: 0.90, failed: 10, oddHour: 1, frequency: 0.90 },
+    { user: 'user_011', time: '2026-01-01 01:37', hour: 1, country: 'Nigeria', ip: '105.112.60.21', city: 'Abuja', lat: 9.0765, lon: 7.3986, deviceType: 'Mobile', result: 'failed', model: 0.80, geo: 0.85, device: 0.75, brute: 0.80, failed: 8, oddHour: 1, frequency: 0.85 },
+    { user: 'user_012', time: '2026-01-01 16:58', hour: 16, country: 'India', ip: '49.37.10.22', city: 'Bengaluru', lat: 12.9716, lon: 77.5946, deviceType: 'Desktop', result: 'success', model: 0.25, geo: 0.08, device: 0.15, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.12 }
   ];
   function obxScore(obxEvent) {
     return obxWeights.model * obxEvent.model + obxWeights.geo * obxEvent.geo + obxWeights.device * obxEvent.device + obxWeights.brute * obxEvent.brute;
@@ -383,7 +389,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     ], 8, 8));
     document.getElementById('obx-timeline').innerHTML = obxParts.join('');
   }
-  function obxRenderMap(obxRows) {
+  function obxRenderMapFallback(obxRows) {
     var obxParts = ['<rect x="0" y="0" width="700" height="500" fill="#aad3df"></rect>'];
     var obxContinents = [
       'M60,120 L150,70 L250,80 L270,140 L220,190 L235,300 L190,390 L150,300 L120,220 L70,190 Z',
@@ -411,7 +417,101 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     });
     obxParts.push('<rect x="8" y="462" width="210" height="30" fill="#ffffff" fill-opacity="0.85"></rect>');
     obxParts.push('<text x="16" y="481" fill="#333333" font-size="12">OpenStreetMap style sample map</text>');
-    document.getElementById('obx-map').innerHTML = obxParts.join('');
+    document.getElementById('obx-map-fallback').innerHTML = obxParts.join('');
+  }
+  var obxLeafletMap = null;
+  var obxLeafletLayer = null;
+  var obxLeafletMarkers = {};
+  var obxMapViewReady = false;
+  var obxMapTileLoaded = false;
+  var obxMapTileErrors = 0;
+  var obxMapFallbackActive = false;
+  var obxUserFocusEnabled = false;
+  function obxShowMapFallback(obxShow) {
+    obxMapFallbackActive = obxShow;
+    document.getElementById('obx-map').hidden = obxShow;
+    document.getElementById('obx-map-fallback').hidden = !obxShow;
+    document.getElementById('obx-map-fallback-note').hidden = !obxShow;
+  }
+  function obxMapPopup(obxEvent) {
+    return 'User: ' + obxEvent.user + '<br>Risk: ' + obxEvent.riskCategory + '<br>Score: ' + obxEvent.riskScore.toFixed(3) + '<br>Country: ' + obxEvent.country + '<br>City: ' + obxEvent.city + '<br>Coordinates: ' + obxEvent.lat.toFixed(4) + ', ' + obxEvent.lon.toFixed(4) + '<br>Time: ' + obxEvent.time;
+  }
+  function obxRenderMap(obxRows) {
+    obxRenderMapFallback(obxRows);
+    if (typeof window.L === 'undefined') {
+      obxShowMapFallback(true);
+      return;
+    }
+    if (document.getElementById('obx-dashboard-view').hidden) {
+      return;
+    }
+    try {
+      if (!obxLeafletMap) {
+        var obxAvgLat = 0;
+        var obxAvgLon = 0;
+        obxEvents.forEach(function (obxEvent) {
+          obxAvgLat += obxEvent.lat;
+          obxAvgLon += obxEvent.lon;
+        });
+        obxAvgLat /= obxEvents.length;
+        obxAvgLon /= obxEvents.length;
+        obxLeafletMap = window.L.map('obx-map', { worldCopyJump: true }).setView([obxAvgLat, obxAvgLon], 2);
+        var obxTiles = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        });
+        obxTiles.on('tileload', function () { obxMapTileLoaded = true; });
+        obxTiles.on('tileerror', function () {
+          obxMapTileErrors += 1;
+          if (!obxMapTileLoaded && obxMapTileErrors >= 3) { obxShowMapFallback(true); }
+        });
+        obxTiles.addTo(obxLeafletMap);
+        obxLeafletLayer = window.L.layerGroup().addTo(obxLeafletMap);
+        obxMapViewReady = true;
+      }
+      if (obxMapFallbackActive && obxMapTileLoaded) { obxShowMapFallback(false); }
+      if (!obxMapFallbackActive) { obxShowMapFallback(false); }
+      obxLeafletLayer.clearLayers();
+      obxLeafletMarkers = {};
+      var obxBounds = [];
+      obxRows.forEach(function (obxEvent) {
+        var obxColor = obxMapColors[obxEvent.riskCategory];
+        var obxMarker = window.L.circleMarker([obxEvent.lat, obxEvent.lon], {
+          radius: 5,
+          color: obxColor,
+          fillColor: obxColor,
+          fill: true,
+          fillOpacity: 0.7
+        });
+        obxMarker.bindPopup(obxMapPopup(obxEvent));
+        obxMarker.bindTooltip(obxEvent.user + ' | ' + obxEvent.city + ', ' + obxEvent.country + ' | ' + obxEvent.riskCategory + ' ' + obxEvent.riskScore.toFixed(3));
+        obxMarker.addTo(obxLeafletLayer);
+        obxLeafletMarkers[obxEvent.user] = obxMarker;
+        obxBounds.push([obxEvent.lat, obxEvent.lon]);
+      });
+      window.setTimeout(function () {
+        if (obxLeafletMap) { obxLeafletMap.invalidateSize(); }
+      }, 0);
+      if (obxMapViewReady && obxBounds.length > 0 && obxRenderMap.obxSeenFirstView) {
+        obxLeafletMap.fitBounds(obxBounds, { padding: [24, 24], maxZoom: 6 });
+      }
+      obxRenderMap.obxSeenFirstView = true;
+    } catch (obxError) {
+      obxShowMapFallback(true);
+    }
+  }
+  function obxFocusMapUser(obxRows, obxUser) {
+    if (!obxUserFocusEnabled || !obxLeafletMap || obxMapFallbackActive) { return; }
+    var obxUserRows = obxRows.filter(function (obxEvent) { return obxEvent.user === obxUser; });
+    if (obxUserRows.length === 0) { return; }
+    var obxBounds = obxUserRows.map(function (obxEvent) { return [obxEvent.lat, obxEvent.lon]; });
+    if (obxBounds.length === 1) {
+      obxLeafletMap.setView(obxBounds[0], Math.max(obxLeafletMap.getZoom(), 5));
+    } else {
+      obxLeafletMap.fitBounds(obxBounds, { padding: [24, 24], maxZoom: 6 });
+    }
+    var obxMarker = obxLeafletMarkers[obxUser];
+    if (obxMarker) { obxMarker.openPopup(); }
   }
   function obxRenderDevice(obxRows) {
     var obxDeviceColors = { Desktop: '#636efa', Mobile: '#EF553B' };
@@ -571,7 +671,10 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
   document.getElementById('obx-date-start').addEventListener('change', obxRender);
   document.getElementById('obx-date-end').addEventListener('change', obxRender);
   document.getElementById('obx-user-select').addEventListener('change', function () {
-    obxRenderUser(obxFiltered());
+    var obxRows = obxFiltered();
+    obxUserFocusEnabled = true;
+    obxRenderUser(obxRows);
+    obxFocusMapUser(obxRows, document.getElementById('obx-user-select').value);
   });
   obxRender();
 })();

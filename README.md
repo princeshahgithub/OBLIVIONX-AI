@@ -26,15 +26,20 @@ Suspicious from 0.4 to below 0.7, High Risk at 0.7 and above.
 ## Static demo
 
 docs/index.html recreates the Intellihack reference Streamlit dashboard UI on synthetic
-sample login events: the fixed Login Anomaly Detection navbar, Secure
-Access login gate, sidebar Data Source and Filters, KPI cards, and the
+sample login events: Admin Login and Secure Access gates, sidebar Data
+Source and Filters, Login Security Dashboard heading, KPI cards, and the
 original chart, map, table, user analysis, and feature importance sections
-in their original order. Streamlit cannot run on GitHub Pages, so this
-page is not the Streamlit app: Sign In only opens the sample dashboard, no
-credentials are checked or stored, and there is no real identity provider,
-live login ingestion, or real MFA or IP blocking in it. Use the sidebar
-Date Range and Risk Levels filters and the Select User control as in the
-original. Open the file locally in a browser, or validate it with:
+in their original order. The geographic map restores the original Folium
+behavior with Leaflet and OpenStreetMap tiles: precise city coordinates,
+pan and zoom, radius 5 green, orange, and red circle markers, popups and
+tooltips, and bounds that update with the Date Range and Risk Levels
+filters. Select User pans to that login and opens its popup. If the map
+library or tiles cannot load, a labeled fallback sample map shows the same
+locations. Streamlit cannot run on GitHub Pages, so this page is not the
+Streamlit app: Login only opens the sample dashboard, no credentials are
+checked or stored, and there is no real identity provider, live login
+ingestion, or real MFA or IP blocking in it. Open the file locally in a
+browser, or validate it with:
 
 ```bash
 node tools/validate-demo.js
