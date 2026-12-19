@@ -8,7 +8,7 @@
 <meta http-equiv="Expires" content="0">
 <script>
 (function () {
-  var obxDemoVersion = '11';
+  var obxDemoVersion = '12';
   try {
     var obxParams = new URLSearchParams(window.location.search);
     if (obxParams.get('v') !== obxDemoVersion && window.sessionStorage.getItem('obx-demo-version') !== obxDemoVersion) {
@@ -88,6 +88,31 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
 .leaflet-popup-content { color: #111827; font-weight: 600; line-height: 1.45; }
 .obx-map-tooltip { background: #111827; color: #ffffff; border: 1px solid #00e5ff; font-weight: 700; }
 .obx-map-tooltip:before { border-top-color: #00e5ff; }
+.obx-brand { display: flex; align-items: center; gap: 14px; margin: 2px 0 26px; }
+.obx-brand-mark { width: 58px; height: 58px; flex: 0 0 58px; filter: drop-shadow(0 0 14px rgba(0,229,255,.65)); }
+.obx-brand-name { font-size: 1.65rem; line-height: 1; font-weight: 900; letter-spacing: .08em; color: #ffffff; text-shadow: 0 0 18px rgba(0,229,255,.55); }
+.obx-brand-sub { margin-top: 6px; color: #67e8f9; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.obx-dropzone { border: 1.5px dashed rgba(103,232,249,.65); border-radius: 12px; padding: 18px 14px; text-align: center; color: #dbeafe; background: linear-gradient(160deg, rgba(0,229,255,.14), rgba(124,77,255,.10)); transition: all .2s ease; }
+.obx-dropzone.obx-dragging { border-color: #00e676; background: linear-gradient(160deg, rgba(0,230,118,.28), rgba(0,229,255,.18)); box-shadow: 0 0 24px rgba(0,230,118,.35); transform: translateY(-1px); }
+.obx-drop-title { font-weight: 800; color: #ffffff; }
+.obx-drop-limit { margin-top: 5px; color: #a5f3fc; font-size: 12.5px; }
+.obx-browse { display: inline-block; margin-top: 13px; padding: 9px 16px; border-radius: 8px; background: linear-gradient(135deg, #ff1744, #ff4081); color: #ffffff; font-weight: 900; cursor: pointer; box-shadow: 0 0 18px rgba(255,23,68,.38); }
+.obx-upload-file { margin-top: 10px; color: #a7f3d0; font-size: 12.5px; font-weight: 700; overflow-wrap: anywhere; }
+.obx-upload-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.obx-toggle { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; cursor: pointer; font-weight: 700; }
+.obx-toggle input { width: 18px; height: 18px; accent-color: #ff1744; }
+.obx-toggle input:disabled + span { color: #94a3b8; }
+.obx-date-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.obx-date-grid .obx-side-label { margin-top: 4px; }
+.obx-risk-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.obx-risk-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.07); color: #cbd5e1; font-size: 13.5px; font-weight: 800; cursor: pointer; transition: all .18s ease; }
+.obx-risk-pill input { position: absolute; opacity: 0; pointer-events: none; }
+.obx-risk-pill .obx-pill-x { opacity: .45; font-weight: 900; }
+.obx-risk-pill.obx-pill-on { background: linear-gradient(135deg, #ff1744, #ff4081); border-color: #ff8a80; color: #ffffff; box-shadow: 0 0 16px rgba(255,23,68,.42); }
+.obx-risk-pill.obx-pill-on .obx-pill-x { opacity: 1; }
+.obx-map-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 0; color: #dbeafe; font-size: 13px; font-weight: 800; }
+.obx-map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.obx-map-dot { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #ffffff; box-shadow: 0 0 10px currentColor; }
 @media (max-width: 1250px) {
   .obx-sidebar { width: 17rem; flex-basis: 17rem; }
   .obx-main { padding: 8px 22px 44px; }
@@ -134,20 +159,35 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
 
 <div id="obx-dashboard-view" class="obx-shell" hidden>
   <aside class="obx-sidebar">
+    <div class="obx-brand" aria-label="OBLIVIONX">
+      <svg class="obx-brand-mark" viewBox="0 0 64 64" role="img" aria-label="OBLIVIONX shield logo"><defs><linearGradient id="obx-shield-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"></stop><stop offset=".55" stop-color="#00bfa5"></stop><stop offset="1" stop-color="#7c4dff"></stop></linearGradient></defs><path d="M32 3 54 11v18c0 15-9.4 25.7-22 32C19.4 54.7 10 44 10 29V11Z" fill="rgba(0,229,255,.12)" stroke="url(#obx-shield-gradient)" stroke-width="4"></path><path d="M32 12 46 17v12c0 10-5.8 17.4-14 22-8.2-4.6-14-12-14-22V17Z" fill="none" stroke="#67e8f9" stroke-width="2"></path><circle cx="32" cy="29" r="7" fill="none" stroke="#ffffff" stroke-width="3"></circle><path d="M32 18v5M32 35v7M21 29h4M39 29h4" stroke="#00e676" stroke-width="3" stroke-linecap="round"></path></svg>
+      <div><div class="obx-brand-name">OBLIVIONX</div><div class="obx-brand-sub">Login Security</div></div>
+    </div>
     <h3>Data Source</h3>
     <label class="obx-side-label" for="obx-upload">Upload login CSV</label>
-    <div class="obx-upload"><input id="obx-upload" type="file" accept=".csv,text/csv"></div>
-    <p class="obx-side-note" id="obx-upload-status" aria-live="polite">Sample dataset loaded. Uploaded CSV is parsed only in your browser and is not sent to a server.</p>
+    <div class="obx-dropzone" id="obx-dropzone">
+      <div class="obx-drop-title">Drag and drop file here</div>
+      <div class="obx-drop-limit">Limit 200MB per file &bull; CSV</div>
+      <label class="obx-browse" for="obx-upload">Browse files</label>
+      <input class="obx-upload-input" id="obx-upload" type="file" accept=".csv,text/csv">
+      <div class="obx-upload-file" id="obx-upload-file">No file selected</div>
+    </div>
+    <label class="obx-toggle"><input type="checkbox" id="obx-use-uploaded" disabled> <span>Use uploaded data</span></label>
+    <p class="obx-side-note" id="obx-upload-status" aria-live="polite">Sample dataset loaded. Uploaded CSV is parsed only in your browser and is not sent to a server. This static demo parses up to 2 MB and 5000 rows locally.</p>
     <button type="button" class="obx-btn" id="obx-reset-sample">Reset to sample dataset</button>
     <p class="obx-side-note"><a id="obx-template-download" href="#" download="login_upload_template.csv" style="color:#00e5ff;font-weight:700">Download sample CSV template</a></p>
     <h2>Filters</h2>
-    <label class="obx-side-label" for="obx-date-start">Date Range</label>
-    <input class="obx-date" id="obx-date-start" type="date" value="2026-01-01" min="2026-01-01" max="2026-01-01">
-    <input class="obx-date" id="obx-date-end" type="date" value="2026-01-01" min="2026-01-01" max="2026-01-01">
+    <span class="obx-side-label">Date Range</span>
+    <div class="obx-date-grid">
+      <div><label class="obx-side-label" for="obx-date-start">Start date</label><input class="obx-date" id="obx-date-start" type="date" value="2026-01-01" min="2026-01-01" max="2026-01-01"></div>
+      <div><label class="obx-side-label" for="obx-date-end">End date</label><input class="obx-date" id="obx-date-end" type="date" value="2026-01-01" min="2026-01-01" max="2026-01-01"></div>
+    </div>
     <span class="obx-side-label">Risk Levels</span>
-    <label class="obx-check"><input type="checkbox" class="obx-risk-level" value="Safe" checked> Safe</label>
-    <label class="obx-check"><input type="checkbox" class="obx-risk-level" value="Suspicious" checked> Suspicious</label>
-    <label class="obx-check"><input type="checkbox" class="obx-risk-level" value="High Risk" checked> High Risk</label>
+    <div class="obx-risk-pills" aria-label="Risk Levels multi-select">
+      <label class="obx-risk-pill obx-pill-on"><input type="checkbox" class="obx-risk-level" value="Safe" checked> <span>Safe</span><span class="obx-pill-x" aria-hidden="true">x</span></label>
+      <label class="obx-risk-pill obx-pill-on"><input type="checkbox" class="obx-risk-level" value="Suspicious" checked> <span>Suspicious</span><span class="obx-pill-x" aria-hidden="true">x</span></label>
+      <label class="obx-risk-pill obx-pill-on"><input type="checkbox" class="obx-risk-level" value="High Risk" checked> <span>High Risk</span><span class="obx-pill-x" aria-hidden="true">x</span></label>
+    </div>
     <p class="obx-side-note">Check specific anomalous logins by uploading a CSV. Privacy: parsing stays on this device, nothing is uploaded to a server or stored.</p>
   </aside>
 
@@ -159,7 +199,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
       <div class="obx-clicked-detail" id="obx-clicked-detail">Click any chart point, bar, slice, map marker, or table row. This title updates explicitly with the clicked login.</div>
     </section>
     <section class="obx-kpis" aria-label="Risk summary">
-      <div class="kpi-card kpi-total"><div>Total Logins</div><div class="obx-metric-value" id="obx-kpi-total">0</div></div>
+      <div class="kpi-card kpi-total"><div>Total Logins</div><div class="obx-metric-value" id="obx-kpi-total">0</div><div class="obx-metric-delta" id="obx-kpi-total-delta"></div></div>
       <div class="kpi-card kpi-safe"><div>Safe</div><div class="obx-metric-value" id="obx-kpi-safe">0</div><div class="obx-metric-delta" id="obx-kpi-safe-delta"></div></div>
       <div class="kpi-card kpi-suspicious"><div>Suspicious</div><div class="obx-metric-value" id="obx-kpi-suspicious">0</div><div class="obx-metric-delta" id="obx-kpi-suspicious-delta"></div></div>
       <div class="kpi-card kpi-high"><div>High Risk</div><div class="obx-metric-value" id="obx-kpi-high">0</div><div class="obx-metric-delta" id="obx-kpi-high-delta"></div></div>
@@ -189,8 +229,10 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     <hr>
     <div class="obx-cols">
       <section>
+        <h3 class="obx-chart-title">Login Locations Map</h3>
         <div class="obx-map" id="obx-map" role="application" aria-label="Geographic map of login locations"></div>
         <svg class="obx-map-fallback" id="obx-map-fallback" viewBox="0 0 700 500" role="img" aria-label="Fallback geographic map of login locations" hidden></svg>
+        <div class="obx-map-legend" aria-label="Map risk legend"><span style="color:#00e676"><i class="obx-map-dot" style="background:#00e676"></i>Safe</span><span style="color:#ffab00"><i class="obx-map-dot" style="background:#ffab00"></i>Suspicious</span><span style="color:#ff1744"><i class="obx-map-dot" style="background:#ff1744"></i>High Risk</span></div>
         <p class="obx-map-note" id="obx-map-fallback-note" hidden>Dynamic map tiles unavailable. Showing the fallback sample map with the same login locations.</p>
       </section>
       <section>
@@ -250,16 +292,16 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
   var obxSampleEvents = [
     { user: 'user_001', time: '2026-01-01 09:14', hour: 9, country: 'India', ip: '49.37.10.11', city: 'Mumbai', lat: 19.0760, lon: 72.8777, deviceType: 'Desktop', result: 'success', model: 0.12, geo: 0.05, device: 0.10, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.10 },
     { user: 'user_002', time: '2026-01-01 10:02', hour: 10, country: 'India', ip: '49.37.10.12', city: 'Delhi', lat: 28.6139, lon: 77.2090, deviceType: 'Mobile', result: 'success', model: 0.20, geo: 0.10, device: 0.20, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.15 },
-    { user: 'user_003', time: '2026-01-01 11:47', hour: 11, country: 'Germany', ip: '84.17.44.20', city: 'Berlin', lat: 52.5200, lon: 13.4050, deviceType: 'Desktop', result: 'success', model: 0.30, geo: 0.35, device: 0.10, brute: 0.00, failed: 1, oddHour: 0, frequency: 0.20 },
+    { user: 'user_003', time: '2026-01-01 11:47', hour: 11, country: 'Germany', ip: '84.17.44.20', city: 'Berlin', lat: 52.5200, lon: 13.4050, deviceType: 'Laptop', result: 'success', model: 0.30, geo: 0.35, device: 0.10, brute: 0.00, failed: 1, oddHour: 0, frequency: 0.20 },
     { user: 'user_004', time: '2026-01-01 13:25', hour: 13, country: 'India', ip: '49.37.10.14', city: 'Chennai', lat: 13.0827, lon: 80.2707, deviceType: 'Mobile', result: 'success', model: 0.35, geo: 0.20, device: 0.40, brute: 0.10, failed: 1, oddHour: 0, frequency: 0.30 },
     { user: 'user_005', time: '2026-01-01 02:18', hour: 2, country: 'Brazil', ip: '177.54.20.15', city: 'Sao Paulo', lat: -23.5505, lon: -46.6333, deviceType: 'Mobile', result: 'failed', model: 0.55, geo: 0.60, device: 0.50, brute: 0.40, failed: 4, oddHour: 1, frequency: 0.55 },
-    { user: 'user_006', time: '2026-01-01 15:40', hour: 15, country: 'India', ip: '49.37.10.16', city: 'Kolkata', lat: 22.5726, lon: 88.3639, deviceType: 'Desktop', result: 'success', model: 0.48, geo: 0.30, device: 0.60, brute: 0.20, failed: 2, oddHour: 0, frequency: 0.40 },
+    { user: 'user_006', time: '2026-01-01 15:40', hour: 15, country: 'India', ip: '49.37.10.16', city: 'Kolkata', lat: 22.5726, lon: 88.3639, deviceType: 'Tablet', result: 'success', model: 0.48, geo: 0.30, device: 0.60, brute: 0.20, failed: 2, oddHour: 0, frequency: 0.40 },
     { user: 'user_007', time: '2026-01-01 03:51', hour: 3, country: 'France', ip: '90.44.18.17', city: 'Paris', lat: 48.8566, lon: 2.3522, deviceType: 'Mobile', result: 'failed', model: 0.62, geo: 0.55, device: 0.45, brute: 0.60, failed: 6, oddHour: 1, frequency: 0.60 },
-    { user: 'user_008', time: '2026-01-01 18:06', hour: 18, country: 'Japan', ip: '126.90.31.18', city: 'Tokyo', lat: 35.6762, lon: 139.6503, deviceType: 'Desktop', result: 'success', model: 0.50, geo: 0.70, device: 0.30, brute: 0.10, failed: 1, oddHour: 0, frequency: 0.35 },
+    { user: 'user_008', time: '2026-01-01 18:06', hour: 18, country: 'Japan', ip: '126.90.31.18', city: 'Tokyo', lat: 35.6762, lon: 139.6503, deviceType: 'Laptop', result: 'success', model: 0.50, geo: 0.70, device: 0.30, brute: 0.10, failed: 1, oddHour: 0, frequency: 0.35 },
     { user: 'user_009', time: '2026-01-01 03:00', hour: 3, country: 'China', ip: '114.88.20.19', city: 'Beijing', lat: 39.9042, lon: 116.4074, deviceType: 'Mobile', result: 'failed', model: 0.92, geo: 0.95, device: 0.90, brute: 1.00, failed: 12, oddHour: 1, frequency: 0.95 },
     { user: 'user_010', time: '2026-01-01 04:22', hour: 4, country: 'Russia', ip: '95.161.40.20', city: 'Moscow', lat: 55.7558, lon: 37.6173, deviceType: 'Desktop', result: 'failed', model: 0.88, geo: 0.90, device: 0.85, brute: 0.90, failed: 10, oddHour: 1, frequency: 0.90 },
     { user: 'user_011', time: '2026-01-01 01:37', hour: 1, country: 'Nigeria', ip: '105.112.60.21', city: 'Abuja', lat: 9.0765, lon: 7.3986, deviceType: 'Mobile', result: 'failed', model: 0.80, geo: 0.85, device: 0.75, brute: 0.80, failed: 8, oddHour: 1, frequency: 0.85 },
-    { user: 'user_012', time: '2026-01-01 16:58', hour: 16, country: 'India', ip: '49.37.10.22', city: 'Bengaluru', lat: 12.9716, lon: 77.5946, deviceType: 'Desktop', result: 'success', model: 0.25, geo: 0.08, device: 0.15, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.12 }
+    { user: 'user_012', time: '2026-01-01 16:58', hour: 16, country: 'India', ip: '49.37.10.22', city: 'Bengaluru', lat: 12.9716, lon: 77.5946, deviceType: 'Tablet', result: 'success', model: 0.25, geo: 0.08, device: 0.15, brute: 0.00, failed: 0, oddHour: 0, frequency: 0.12 }
   ];
   function obxScore(obxEvent) {
     return obxWeights.model * obxEvent.model + obxWeights.geo * obxEvent.geo + obxWeights.device * obxEvent.device + obxWeights.brute * obxEvent.brute;
@@ -275,6 +317,14 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
   var obxClickedTitles = {};
   var obxPlotClickBound = {};
   var obxSyncingSelection = false;
+  var obxUploadedDataset = null;
+  var obxUploadedMessage = '';
+  function obxSyncRiskPills() {
+    Array.prototype.forEach.call(document.querySelectorAll('.obx-risk-pill'), function (obxPill) {
+      var obxBox = obxPill.querySelector('.obx-risk-level');
+      obxPill.classList.toggle('obx-pill-on', Boolean(obxBox && obxBox.checked));
+    });
+  }
   function obxEscape(obxValue) {
     return String(obxValue).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
@@ -485,6 +535,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     var obxTotal = obxRows.length;
     var obxResult = obxCounts(obxRows);
     document.getElementById('obx-kpi-total').textContent = String(obxTotal);
+    document.getElementById('obx-kpi-total-delta').innerHTML = obxTotal === 0 ? '' : '&#9650; 100.0%';
     document.getElementById('obx-kpi-safe').textContent = String(obxResult.Safe);
     document.getElementById('obx-kpi-suspicious').textContent = String(obxResult.Suspicious);
     document.getElementById('obx-kpi-high').textContent = String(obxResult['High Risk']);
@@ -818,34 +869,47 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     var obxMarker = obxLeafletMarkers[obxUser];
     if (obxMarker) { obxMarker.closeTooltip(); window.setTimeout(function () { obxMarker.closeTooltip(); obxMarker.openPopup(); }, 250); }
   }
+  var obxDeviceOrder = ['Mobile', 'Tablet', 'Desktop', 'Laptop'];
+  var obxDeviceColors = { Mobile: '#ff4081', Tablet: '#ffab00', Desktop: '#00e5ff', Laptop: '#7c4dff' };
+  function obxDeviceList(obxRows) {
+    var obxDevices = obxDeviceOrder.filter(function (obxDevice) {
+      return obxRows.some(function (obxEvent) { return obxEvent.deviceType === obxDevice; });
+    });
+    obxRows.forEach(function (obxEvent) {
+      if (obxDevices.indexOf(obxEvent.deviceType) === -1) { obxDevices.push(obxEvent.deviceType); }
+    });
+    return obxDevices;
+  }
   function obxRenderDevice(obxRows) {
-    var obxDeviceColors = { Desktop: '#00e5ff', Mobile: '#ff4081' };
-    var obxDeviceCounts = { Desktop: 0, Mobile: 0 };
-    obxRows.forEach(function (obxEvent) { obxDeviceCounts[obxEvent.deviceType] += 1; });
-    obxPie('obx-device-pie', [
-      { label: 'Desktop', value: obxDeviceCounts.Desktop, color: obxDeviceColors.Desktop },
-      { label: 'Mobile', value: obxDeviceCounts.Mobile, color: obxDeviceColors.Mobile }
-    ], 290, 160, 120);
+    var obxDevices = obxDeviceList(obxRows);
+    var obxDeviceCounts = {};
+    obxDevices.forEach(function (obxDevice) {
+      obxDeviceCounts[obxDevice] = obxRows.filter(function (obxEvent) { return obxEvent.deviceType === obxDevice; }).length;
+    });
+    obxPie('obx-device-pie', obxDevices.map(function (obxDevice) {
+      return { label: obxDevice, value: obxDeviceCounts[obxDevice], color: obxDeviceColors[obxDevice] || '#00e676' };
+    }), 290, 160, 120);
     var obxLeft = 56;
     var obxTop = 30;
     var obxWidth = 400;
     var obxHeight = 230;
-    var obxMax = Math.max(1, obxDeviceCounts.Desktop, obxDeviceCounts.Mobile);
+    var obxMax = Math.max(1, Math.max.apply(null, obxDevices.map(function (obxDevice) { return obxDeviceCounts[obxDevice]; }).concat([1])));
     var obxParts = [obxAxes(obxLeft, obxTop, obxWidth, obxHeight, obxMax, 'count', 'device_type')];
-    ['Desktop', 'Mobile'].forEach(function (obxDevice, obxDeviceIndex) {
-      var obxBaseX = obxLeft + 60 + obxDeviceIndex * 200;
+    var obxSlot = obxWidth / Math.max(1, obxDevices.length);
+    var obxBarWidth = Math.min(90, obxSlot * 0.58);
+    obxDevices.forEach(function (obxDevice, obxDeviceIndex) {
+      var obxBaseX = obxLeft + obxSlot * obxDeviceIndex + (obxSlot - obxBarWidth) / 2;
       var obxStackY = obxTop + obxHeight;
       ['Safe', 'Suspicious', 'High Risk'].forEach(function (obxBandName) {
-        var obxCount = 0;
-        obxRows.forEach(function (obxEvent) {
-          if (obxEvent.deviceType === obxDevice && obxEvent.riskCategory === obxBandName) { obxCount += 1; }
-        });
+        var obxCount = obxRows.filter(function (obxEvent) {
+          return obxEvent.deviceType === obxDevice && obxEvent.riskCategory === obxBandName;
+        }).length;
         if (obxCount === 0) { return; }
         var obxBarHeight = obxCount / obxMax * obxHeight;
         obxStackY -= obxBarHeight;
-        obxParts.push('<rect class="obx-clickable" data-obx-device="' + obxDevice + '" data-obx-band="' + obxBandName + '" x="' + obxBaseX + '" y="' + obxStackY.toFixed(1) + '" width="90" height="' + obxBarHeight.toFixed(1) + '" fill="' + obxColors[obxBandName] + '" stroke="#ffffff"><title>Click ' + obxDevice + ' ' + obxBandName + '</title></rect>');
+        obxParts.push('<rect class="obx-clickable" data-obx-device="' + obxEscape(obxDevice) + '" data-obx-band="' + obxBandName + '" x="' + obxBaseX.toFixed(1) + '" y="' + obxStackY.toFixed(1) + '" width="' + obxBarWidth.toFixed(1) + '" height="' + obxBarHeight.toFixed(1) + '" fill="' + obxColors[obxBandName] + '" stroke="#ffffff"><title>Click ' + obxEscape(obxDevice) + ' ' + obxBandName + '</title></rect>');
       });
-      obxParts.push('<text x="' + (obxBaseX + 45) + '" y="' + (obxTop + obxHeight + 20) + '" fill="#9ca3af" font-size="12" text-anchor="middle">' + obxDevice + '</text>');
+      obxParts.push('<text x="' + (obxBaseX + obxBarWidth / 2).toFixed(1) + '" y="' + (obxTop + obxHeight + 20) + '" fill="#9ca3af" font-size="12" text-anchor="middle">' + obxEscape(obxDevice) + '</text>');
     });
     obxParts.push(obxLegend([
       { label: 'Safe', color: obxColors.Safe },
@@ -855,10 +919,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     document.getElementById('obx-device-bar').innerHTML = obxParts.join('');
   }
   function obxPlotDevice(obxRows) {
-    var obxDeviceColors = { Desktop: '#00e5ff', Mobile: '#ff4081' };
-    var obxDevices = ['Desktop', 'Mobile'].filter(function (obxDevice) {
-      return obxRows.some(function (obxEvent) { return obxEvent.deviceType === obxDevice; });
-    });
+    var obxDevices = obxDeviceList(obxRows);
     obxRenderPlotly('device-pie', [{
       type: 'pie',
       labels: obxDevices,
@@ -866,7 +927,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
         return obxRows.filter(function (obxEvent) { return obxEvent.deviceType === obxDevice; }).length;
       }),
       customdata: obxDevices,
-      marker: { colors: obxDevices.map(function (obxDevice) { return obxDeviceColors[obxDevice]; }), line: { color: '#ffffff', width: 2 } },
+      marker: { colors: obxDevices.map(function (obxDevice) { return obxDeviceColors[obxDevice] || '#00e676'; }), line: { color: '#ffffff', width: 2 } },
       textinfo: 'percent+label',
       hovertemplate: '%{label}<br>%{value} logins (%{percent})<extra></extra>',
       sort: false,
@@ -890,7 +951,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     obxRenderPlotly('device-bar', obxTraces, obxPlotLayout(obxTitleWithClicked('device-bar', 'Risk Level by Device Type'), {
       barmode: 'relative',
       xaxis: obxAxis('device_type'),
-      yaxis: obxAxis('count', { range: [0, 6.8], dtick: 2 })
+      yaxis: obxAxis('count', { range: [0, Math.max(1, Math.max.apply(null, obxDevices.map(function (obxDevice) { return obxRows.filter(function (obxEvent) { return obxEvent.deviceType === obxDevice; }).length; }).concat([1]))) * 1.15], dtick: 1 })
     }));
   }
   function obxRenderHighRisk(obxRows) {
@@ -1143,6 +1204,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     return false;
   }
   function obxRender() {
+    obxSyncRiskPills();
     obxClickedTitles = {};
     var obxRows = obxFiltered();
     obxCurrentRows = obxRows;
@@ -1260,7 +1322,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
         lat: obxLat,
         lon: obxLon,
         ip: obxGet('ip') || 'Unknown',
-        deviceType: /mobile|phone|android|ios/i.test(obxGet('deviceType')) ? 'Mobile' : 'Desktop',
+        deviceType: /tablet|ipad/i.test(obxGet('deviceType')) ? 'Tablet' : (/laptop|notebook|macbook/i.test(obxGet('deviceType')) ? 'Laptop' : (/mobile|phone|android|ios/i.test(obxGet('deviceType')) ? 'Mobile' : 'Desktop')),
         result: obxGet('result') || 'unknown',
         model: obxClamp01(obxNumber(obxGet('model'), 0)),
         geo: obxClamp01(obxNumber(obxGet('geo'), 0)),
@@ -1297,33 +1359,72 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     'user_101,2026-01-02 03:15,China,Beijing,39.9042,116.4074,114.88.20.19,Mobile,failed,0.92,0.95,0.90,1.00,12,1,0.95,,\n' +
     'user_102,2026-01-02 10:30,India,Mumbai,19.0760,72.8777,49.37.10.11,Desktop,success,0.12,0.05,0.10,0.00,0,0,0.10,,\n';
   document.getElementById('obx-template-download').href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(obxTemplateCsv);
-  document.getElementById('obx-upload').addEventListener('change', function (obxChange) {
-    var obxFile = obxChange.target.files && obxChange.target.files[0];
+  function obxStageUploadedFile(obxFile) {
     var obxStatus = document.getElementById('obx-upload-status');
+    var obxToggle = document.getElementById('obx-use-uploaded');
     if (!obxFile) { return; }
+    document.getElementById('obx-upload-file').textContent = obxFile.name;
     if (obxFile.size > 2 * 1024 * 1024) {
-      obxStatus.textContent = 'Upload rejected: CSV is larger than 2 MB. Nothing was sent to a server.';
+      obxStatus.textContent = 'Upload rejected: this static demo parses up to 2 MB locally, although the original Streamlit limit shown is 200MB. Nothing was sent to a server.';
       return;
     }
     var obxReader = new FileReader();
     obxReader.onload = function () {
       try {
         var obxParsed = obxUploadedEvents(String(obxReader.result || ''));
-        var obxMessage = 'Uploaded CSV loaded locally: ' + obxParsed.events.length + ' valid login rows from ' + obxFile.name + '.';
+        obxUploadedDataset = obxParsed.events;
+        obxUploadedMessage = 'Uploaded CSV loaded locally: ' + obxParsed.events.length + ' valid login rows from ' + obxFile.name + '.';
         if (obxParsed.errors.length > 0) {
-          obxMessage += ' Skipped ' + obxParsed.errors.length + ' invalid rows: ' + obxParsed.errors.slice(0, 3).join('; ') + '.';
+          obxUploadedMessage += ' Skipped ' + obxParsed.errors.length + ' invalid rows: ' + obxParsed.errors.slice(0, 3).join('; ') + '.';
         }
-        obxMessage += ' Parsed only in your browser; not sent to a server or stored.';
-        obxSetDataset(obxParsed.events, obxMessage, 'Uploaded CSV');
+        obxUploadedMessage += ' Parsed only in your browser; not sent to a server or stored.';
+        obxToggle.disabled = false;
+        if (obxToggle.checked) {
+          obxSetDataset(obxUploadedDataset, obxUploadedMessage, 'Uploaded CSV');
+        } else {
+          obxStatus.textContent = obxUploadedMessage + ' Turn on Use uploaded data to check these anomalous logins.';
+        }
       } catch (obxError) {
         obxStatus.textContent = 'Upload failed: ' + obxError.message + ' Current dataset unchanged.';
       }
     };
     obxReader.onerror = function () { obxStatus.textContent = 'Upload failed: file could not be read. Current dataset unchanged.'; };
     obxReader.readAsText(obxFile);
+  }
+  document.getElementById('obx-upload').addEventListener('change', function (obxChange) {
+    obxStageUploadedFile(obxChange.target.files && obxChange.target.files[0]);
+  });
+  var obxDropzone = document.getElementById('obx-dropzone');
+  ['dragenter', 'dragover'].forEach(function (obxEventName) {
+    obxDropzone.addEventListener(obxEventName, function (obxDragEvent) {
+      obxDragEvent.preventDefault();
+      obxDropzone.classList.add('obx-dragging');
+    });
+  });
+  ['dragleave', 'drop'].forEach(function (obxEventName) {
+    obxDropzone.addEventListener(obxEventName, function (obxDragEvent) {
+      obxDragEvent.preventDefault();
+      obxDropzone.classList.remove('obx-dragging');
+    });
+  });
+  obxDropzone.addEventListener('drop', function (obxDropEvent) {
+    var obxFiles = obxDropEvent.dataTransfer && obxDropEvent.dataTransfer.files;
+    obxStageUploadedFile(obxFiles && obxFiles[0]);
+  });
+  document.getElementById('obx-use-uploaded').addEventListener('change', function (obxChange) {
+    if (obxChange.target.checked && obxUploadedDataset) {
+      obxSetDataset(obxUploadedDataset, obxUploadedMessage, 'Uploaded CSV');
+    } else if (!obxChange.target.checked) {
+      obxSetDataset(obxSampleEvents, 'Sample dataset loaded. Uploaded data is staged locally; turn on Use uploaded data to switch back.', 'Sample dataset');
+    }
   });
   document.getElementById('obx-reset-sample').addEventListener('click', function () {
     document.getElementById('obx-upload').value = '';
+    document.getElementById('obx-upload-file').textContent = 'No file selected';
+    document.getElementById('obx-use-uploaded').checked = false;
+    document.getElementById('obx-use-uploaded').disabled = true;
+    obxUploadedDataset = null;
+    obxUploadedMessage = '';
     obxSetDataset(obxSampleEvents, 'Sample dataset loaded. Uploaded CSV is parsed only in your browser and is not sent to a server.', 'Sample dataset');
   });
   document.getElementById('obx-sign-in').addEventListener('click', function () {

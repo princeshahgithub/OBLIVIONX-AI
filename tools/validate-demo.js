@@ -38,14 +38,14 @@ obxCheck('page title is original Login Anomaly Detection', obxHtml.includes('<ti
 obxCheck('no navbar absent from reference zip', !obxHtml.includes('class="navbar"'));
 obxCheck('Admin Login heading from reference app', obxHtml.includes('<h1>Admin Login</h1>') && obxHtml.includes('Authorized access only'));
 obxCheck('dashboard header from reference', obxHtml.includes('<h1 style="margin:0">Login Security Dashboard</h1>') && obxHtml.includes('Real-time monitoring of anomalous login attempts'));
-obxCheck('no logo absent from reference zip', !obxHtml.includes('data:image/png;base64,'));
+obxCheck('video shield logo recreated svg no external asset', obxHtml.includes('obx-brand-mark') && obxHtml.includes('OBLIVIONX shield logo') && !obxHtml.includes('data:image/png;base64,'));
 obxCheck('Secure Access heading present', obxHtml.includes('<h2>Secure Access</h2>'));
 obxCheck('login subtitle original', obxHtml.includes('Login to view the dashboard'));
 obxCheck('username placeholder original', obxHtml.includes('placeholder="Enter username"'));
 obxCheck('password placeholder original', obxHtml.includes('placeholder="Enter password"'));
 obxCheck('Login button original no Cancel', obxHtml.includes('>Login</button>') && !obxHtml.includes('>Cancel</button>'));
 obxCheck('sidebar present', obxHtml.includes('class="obx-sidebar"'));
-obxCheck('no sidebar logo absent from reference zip', !obxHtml.includes('obx-sidebar-logo"'));
+obxCheck('video sidebar OBLIVIONX wordmark', obxHtml.includes('obx-brand-name">OBLIVIONX</div>') && obxHtml.includes('Login Security</div>'));
 obxCheck('Data Source section original', obxHtml.includes('<h3>Data Source</h3>'));
 obxCheck('Upload login CSV original enabled', obxHtml.includes('Upload login CSV') && obxHtml.includes('id="obx-upload" type="file" accept=".csv,text/csv"') && !obxHtml.includes('id="obx-upload" type="file" accept=".csv" disabled'));
 obxCheck('csv parser quoted flexible headers caps validation', obxHtml.includes('function obxParseCsv') && obxHtml.includes('function obxHeaderKey') && obxHtml.includes('5000 login rows') && obxHtml.includes('2 * 1024 * 1024') && obxHtml.includes('Skipped '));
@@ -53,7 +53,7 @@ obxCheck('csv reference and feature columns supported', ['user_id','timestamp','
 obxCheck('csv missing risk computed and dataset rerenders', obxHtml.includes("obxGet('riskScore') === '' ? obxScore(obxEvent)") && obxHtml.includes('function obxSetDataset') && obxHtml.includes('obxRender();') && obxHtml.includes("obxSelectEvent(obxSelectedEvent, obxSource || 'Uploaded CSV')") && obxHtml.includes("'Sample dataset')"));
 obxCheck('csv privacy reset and template', obxHtml.includes('not sent to a server or stored') && obxHtml.includes('Reset to sample dataset') && obxHtml.includes('Download sample CSV template') && obxHtml.includes('login_upload_template.csv'));
 obxCheck('uploaded strings escaped in table select popup', obxHtml.includes('function obxEscape') && obxHtml.includes('obxEscape(obxEvent.user)') && obxHtml.includes('obxEscape(obxUser)'));
-obxCheck('no use uploaded control absent from reference zip', !obxHtml.includes('Use uploaded data'));
+obxCheck('video use uploaded data toggle behavior', obxHtml.includes('id="obx-use-uploaded" disabled') && obxHtml.includes('Use uploaded data') && obxHtml.includes('obxUploadedDataset') && obxHtml.includes("obxSetDataset(obxUploadedDataset, obxUploadedMessage, 'Uploaded CSV')"));
 obxCheck('Filters header original', obxHtml.includes('<h2>Filters</h2>'));
 obxCheck('Date Range filter original', obxHtml.includes('Date Range'));
 obxCheck('Risk Levels filter original', obxHtml.includes('Risk Levels'));
@@ -95,7 +95,7 @@ obxCheck('selection sync rerenders user charts centrally', obxHtml.includes('obx
 obxCheck('hover tooltip readable dark', obxHtml.includes("hoverlabel: { bgcolor: '#111827', bordercolor: '#00e5ff', font: { color: '#ffffff'") && obxHtml.includes('.obx-map-tooltip { background: #111827; color: #ffffff;'));
 obxCheck('map popup autopan keep in view one popup tooltip closes', obxHtml.includes('keepInView: true') && obxHtml.includes('autoPanPaddingTopLeft: [48, 64]') && obxHtml.includes('autoPanPaddingBottomRight: [48, 48]') && obxHtml.includes("obxMarker.on('popupopen'") && obxHtml.includes('obxLeafletMap.closePopup()') && obxHtml.includes('obxMarker.closeTooltip()'));
 obxCheck('login fields stacked full width button', obxHtml.includes('.obx-login-grid { display: grid; grid-template-columns: minmax(0, 1fr);') && obxHtml.includes('max-width: 560px'));
-obxCheck('stale clicked titles cleared on filter render', obxHtml.includes('function obxRender() {\n    obxClickedTitles = {};'));
+obxCheck('stale clicked titles cleared on filter render', obxHtml.includes('function obxRender() {\n    obxSyncRiskPills();\n    obxClickedTitles = {};'));
 obxCheck('responsive chart grid no overlap safeguards', obxHtml.includes('grid-template-columns: repeat(2, minmax(0, 1fr))') && obxHtml.includes('.obx-cols > section { min-width: 0; overflow: hidden; }') && obxHtml.includes('@media (max-width: 1050px)') && obxHtml.includes('obx-plot-compact'));
 obxCheck('timeline hourly bars markers zero elsewhere no step hold', obxHtml.includes('obxHour < 24') && obxHtml.includes("type: 'bar'") && obxHtml.includes("mode: 'markers'") && obxHtml.includes("barmode: 'group'") && !obxHtml.includes("shape: 'hv'") && obxHtml.includes('range: [0, obxTimelineMax + 0.35], dtick: 1'));
 obxCheck('pie domains and horizontal legends prevent crowding', obxHtml.includes('domain: { x: [0.10, 0.90], y: [0.12, 0.94] }') && obxHtml.includes("orientation: 'h'"));
@@ -122,7 +122,7 @@ obxCheck('eight plotly chart containers', ['risk-pie','risk-hist','timeline','de
 obxCheck('risk pie percent label inside original', obxHtml.includes("textposition: 'inside'") && obxHtml.includes("textinfo: 'percent+label'") && obxHtml.includes("obxPlotLayout(obxTitleWithClicked('risk-pie', 'Risk Level Distribution')"));
 obxCheck('histogram readable bins overlay', obxHtml.includes('xbins: { start: 0, end: 1, size: 0.05 }') && obxHtml.includes("barmode: 'overlay'") && obxHtml.includes("obxAxis('Risk Score'") && obxHtml.includes("obxAxis('Frequency'"));
 obxCheck('timeline bars markers clean hover summary', obxHtml.includes("type: 'bar'") && obxHtml.includes("mode: 'markers'") && obxHtml.includes("hovertemplate: '%{customdata[3]}<extra></extra>'") && obxHtml.includes("obxAxis('Time'") && obxHtml.includes("obxAxis('Number of Logins'"));
-obxCheck('device pie vibrant colors', obxHtml.includes("Desktop: '#00e5ff'") && obxHtml.includes("Mobile: '#ff4081'") && obxHtml.includes("obxPlotLayout(obxTitleWithClicked('device-pie', 'Device Type Distribution')"));
+obxCheck('device pie video four types vibrant colors', ['Mobile','Tablet','Desktop','Laptop'].every(function (obxDevice) { return obxHtml.includes("deviceType: '" + obxDevice + "'"); }) && obxHtml.includes("Mobile: '#ff4081'") && obxHtml.includes("Tablet: '#ffab00'") && obxHtml.includes("Desktop: '#00e5ff'") && obxHtml.includes("Laptop: '#7c4dff'") && obxHtml.includes("obxPlotLayout(obxTitleWithClicked('device-pie', 'Device Type Distribution')"));
 obxCheck('device bar stacked relative original', obxHtml.includes("barmode: 'relative'") && obxHtml.includes("obxPlotLayout(obxTitleWithClicked('device-bar', 'Risk Level by Device Type')") && obxHtml.includes("obxAxis('device_type')") && obxHtml.includes("obxAxis('count'"));
 obxCheck('user pie and scatter titles dynamic original', obxHtml.includes("obxPlotLayout(obxTitleWithClicked('user-pie', 'Risk Distribution for ' + obxSelected)") && obxHtml.includes("obxPlotLayout(obxTitleWithClicked('user-scatter', 'Risk Score Timeline for ' + obxSelected)") && obxHtml.includes("document.getElementById('obx-title-user-pie').textContent = obxTitleWithClicked('user-pie', 'Risk Distribution for ' + obxSelected)") && obxHtml.includes("document.title = obxTitle + ' | Login Security Dashboard'") && obxHtml.includes("mode: 'markers'"));
 obxCheck('feature bar labels aligned reduced bottom margin', obxHtml.includes("tickangle: -45, automargin: true") && obxHtml.includes("margin: { l: 60, r: 30, t: 54, b: 112 }") && obxHtml.includes("standoff: 42") && obxHtml.includes('viewBox="0 0 1060 392"') && obxHtml.includes('height: 452px') && obxHtml.includes("obxAxis('Importance Score'") && obxHtml.includes("marker: { color: ['#00e5ff', '#7c4dff', '#ff4081', '#ffea00', '#00e676', '#ff6d00']"));
@@ -144,9 +144,9 @@ obxCheck('vibrant KPI gradients glow', obxHtml.includes('kpi-safe') && obxHtml.i
 obxCheck('vibrant feature palette', obxHtml.includes("['#00e5ff', '#7c4dff', '#ff4081', '#ffea00', '#00e676', '#ff6d00']"));
 
 obxCheck('timeline click representative syncs user title analysis', obxHtml.includes('Array.isArray(obxPoint.customdata)') && obxHtml.includes('obxTimelineParts') && obxHtml.includes('obxRow.user === obxRepresentative') && obxHtml.includes("obxSelectEvent(obxEvent, 'Login Activity Timeline'"));
-obxCheck('reset source label sample not uploaded', obxHtml.includes("obxSetDataset(obxSampleEvents") && obxHtml.includes("'Sample dataset')") && obxHtml.includes("obxSetDataset(obxParsed.events, obxMessage, 'Uploaded CSV')"));
+obxCheck('reset source label sample not uploaded', obxHtml.includes("obxSetDataset(obxSampleEvents") && obxHtml.includes("'Sample dataset')") && obxHtml.includes("obxSetDataset(obxUploadedDataset, obxUploadedMessage, 'Uploaded CSV')") && obxHtml.includes("document.getElementById('obx-use-uploaded').checked = false"));
 obxCheck('user timeline wider window unique hourly ticks', obxHtml.includes('obxScatterStart') && obxHtml.includes('3 * 3600000') && obxHtml.includes('dtick: 3600000') && obxHtml.includes('tickangle: -30'));
-obxCheck('cache version meta and one time version reload guard', obxHtml.includes('Cache-Control') && obxHtml.includes('no-cache, no-store, must-revalidate') && obxHtml.includes("obxDemoVersion = '11'") && obxHtml.includes("sessionStorage.getItem('obx-demo-version')") && obxHtml.includes('window.location.replace'));
+obxCheck('cache version meta and one time version reload guard', obxHtml.includes('Cache-Control') && obxHtml.includes('no-cache, no-store, must-revalidate') && obxHtml.includes("obxDemoVersion = '12'") && obxHtml.includes("sessionStorage.getItem('obx-demo-version')") && obxHtml.includes('window.location.replace'));
 const obxEventPattern = /model: ([0-9]+\.[0-9]{2}), geo: ([0-9]+\.[0-9]{2}), device: ([0-9]+\.[0-9]{2}), brute: ([0-9]+\.[0-9]{2})/g;
 const obxCounts = { Safe: 0, Suspicious: 0, 'High Risk': 0 };
 let obxEventCount = 0;
@@ -182,6 +182,13 @@ obxCheck('all coordinates in valid ranges', obxCoords.every(function (obxCoord) 
 obxCheck('precise city coordinates present', obxHtml.includes("city: 'Mumbai', lat: 19.0760, lon: 72.8777") && obxHtml.includes("city: 'Berlin', lat: 52.5200, lon: 13.4050") && obxHtml.includes("city: 'Beijing', lat: 39.9042, lon: 116.4074") && obxHtml.includes("city: 'Moscow', lat: 55.7558, lon: 37.6173") && obxHtml.includes("city: 'Abuja', lat: 9.0765, lon: 7.3986"));
 
 obxCheck('hover clean summaries not raw fields', !obxHtml.includes('risk_category=%{label}') && !obxHtml.includes('device_type=%{label}') && !obxHtml.includes('timestamp=%{x}') && obxHtml.includes('%{value} logins (%{percent})'));
+
+obxCheck('video drag drop upload browse limit csv', obxHtml.includes('id="obx-dropzone"') && obxHtml.includes('Drag and drop file here') && obxHtml.includes('Limit 200MB per file') && obxHtml.includes('Browse files') && obxHtml.includes("obxDropzone.addEventListener('drop'") && obxHtml.includes('obxStageUploadedFile'));
+obxCheck('video date range start end inputs', obxHtml.includes('Start date') && obxHtml.includes('End date') && obxHtml.includes('id="obx-date-start" type="date"') && obxHtml.includes('id="obx-date-end" type="date"'));
+obxCheck('video risk levels red pills multiselect', (obxHtml.match(/obx-risk-pill obx-pill-on/g) || []).length === 3 && obxHtml.includes('Risk Levels multi-select') && obxHtml.includes('.obx-risk-pill.obx-pill-on') && obxHtml.includes('#ff1744') && obxHtml.includes('function obxSyncRiskPills'));
+obxCheck('video KPI percentages all cards', obxHtml.includes('id="obx-kpi-total-delta"') && obxHtml.includes('100.0%') && obxHtml.includes('obx-kpi-safe-delta') && obxHtml.includes('obx-kpi-suspicious-delta') && obxHtml.includes('obx-kpi-high-delta'));
+obxCheck('video map title and risk legend', obxHtml.includes('Login Locations Map') && obxHtml.includes('Map risk legend') && obxHtml.includes('obx-map-dot'));
+obxCheck('uploaded device types preserved four ways', obxHtml.includes("? 'Tablet'") && obxHtml.includes("? 'Laptop'") && obxHtml.includes("? 'Mobile' : 'Desktop'"));
 console.log(obxChecks + ' checks, ' + obxFailures + ' failures');
 if (obxFailures > 0) { process.exit(1); }
 
