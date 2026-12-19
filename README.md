@@ -25,7 +25,7 @@ Suspicious from 0.4 to below 0.7, High Risk at 0.7 and above.
 
 ## Static demo
 
-docs/index.html recreates the original Streamlit dashboard UI on synthetic
+docs/index.html recreates the Intellihack reference Streamlit dashboard UI on synthetic
 sample login events: the fixed Login Anomaly Detection navbar, Secure
 Access login gate, sidebar Data Source and Filters, KPI cards, and the
 original chart, map, table, user analysis, and feature importance sections
