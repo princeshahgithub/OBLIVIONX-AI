@@ -30,7 +30,7 @@ sample login events: Admin Login and Secure Access gates, sidebar Data
 Source and Filters, Login Security Dashboard heading, KPI cards, and the
 original chart, map, table, user analysis, and feature importance sections
 in their original order. The geographic map restores the original Folium
-behavior with Leaflet and OpenStreetMap tiles: precise city coordinates,
+behavior with Leaflet and Esri World Street Map tiles: precise city coordinates,
 pan and zoom, vibrant green, amber, and red circle markers, popups and
 tooltips, and bounds that update with the Date Range and Risk Levels
 filters. Select User pans to that login and opens its popup. If the map
@@ -169,3 +169,5 @@ rows with missing required values are rejected.
 ## License
 
 No license file is included. The previous MIT claim was removed because no LICENSE file existed; the repository owner can add a license explicitly.
+
+Upload login CSV in the demo parses the file only in the browser, supports the reference login and feature columns, computes missing risk score and category with the demo weights, reports skipped invalid rows, caps uploads at 2 MB and 5000 rows, and includes a downloadable template plus reset to the sample dataset. No CSV is sent to a server or stored.
