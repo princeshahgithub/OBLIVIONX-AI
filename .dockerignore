@@ -1,0 +1,16 @@
+.git
+__pycache__
+*.py[cod]
+.pytest_cache
+.venv
+venv
+.env
+.streamlit/secrets.toml
+login_data.csv
+login_data_engineered.csv
+logs
+outputs
+data
+*.log
+.DS_Store
+._*

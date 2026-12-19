@@ -1,258 +1,135 @@
-# AI-Powered Anomalous Login Detection System
+# OBLIVIONX-AI
 
-A comprehensive machine learning system for detecting suspicious login attempts in cloud environments using unsupervised anomaly detection techniques.
+Anomalous login detection demo on synthetic data. Faker-simulated logins with
+attack scenarios are converted into geographic, temporal, device, session,
+frequency, and failed-attempt features. Isolation Forest or One-Class SVM
+scores each event, and a calibrated weighted risk score places it in Safe,
+Suspicious, or High Risk bands. The branded dark Streamlit dashboard shows KPI
+cards, charts, a geographic map, a high-risk table, and user analysis.
 
-## 🚀 Features
+This is not a production identity system. There is no real login source or
+identity provider. MFA, IP blocking, and Slack actions are simulated
+recommendations only and change nothing. Metrics are measured on synthetic
+labels and do not prove real-world detection performance.
 
-- **Real-time Anomaly Detection**: Uses Isolation Forest and One-Class SVM algorithms
-- **Multi-factor Risk Scoring**: Combines geographic, temporal, device, and behavioral patterns
-- **Interactive Dashboard**: Streamlit-based visualization and monitoring interface
-- **Alert System**: Configurable alerts with MFA triggers and IP blocking
-- **Comprehensive Testing**: Simulated attack scenarios and performance evaluation
+## Risk score
 
-## 📋 System Components
+Risk Score = 0.4 x calibrated model anomaly component
+           + 0.3 x geographic anomaly
+           + 0.2 x device novelty
+           + 0.1 x brute-force score
 
-### 1. Data Simulation (`data_simulation.py`)
-- Generates realistic login data using Python Faker
-- Simulates normal user behavior patterns
-- Creates various attack scenarios (brute force, geographic anomalies, etc.)
+The model component uses fixed calibration learned at training time, so one
+event scored alone does not normalize to zero. Bands: Safe below 0.4,
+Suspicious from 0.4 to below 0.7, High Risk at 0.7 and above.
 
-### 2. Feature Engineering (`feature_engineering.py`)
-- **Geographic Analysis**: Calculates distance-based anomaly scores
-- **Temporal Features**: Detects unusual login times and patterns
-- **Device Novelty**: Identifies new devices and browser combinations
-- **Behavioral Analysis**: Tracks failed attempts and session patterns
+## Install
 
-### 3. Anomaly Detection (`anomaly_detection_model.py`)
-- **Isolation Forest**: Unsupervised anomaly detection
-- **One-Class SVM**: Alternative detection algorithm
-- **Risk Scoring**: Weighted combination of multiple factors
-- **Model Persistence**: Save/load trained models
-
-### 4. Alert System (`alert_system.py`)
-- **Real-time Alerts**: Console, email, and Slack notifications
-- **MFA Integration**: Automatic multi-factor authentication triggers
-- **IP Blocking**: Automatic blocking of suspicious IPs
-- **Configurable Thresholds**: Customizable risk levels
-
-### 5. Interactive Dashboard (`dashboard.py`)
-- **Real-time Monitoring**: Live visualization of login attempts
-- **Geographic Mapping**: World map with risk-colored markers
-- **Risk Analytics**: Distribution charts and trend analysis
-- **User Analysis**: Individual user behavior tracking
-
-### 6. Testing & Demo (`test_and_demo.py`)
-- **Attack Simulation**: Various attack scenario testing
-- **Performance Metrics**: Detection rates and false positives
-- **Real-time Testing**: Live detection capabilities
-
-## 🛠 Installation
-
-1. **Clone the repository**:
 ```bash
-git clone <repository-url>
-cd Intellihack
-```
-
-2. **Install dependencies**:
-```bash
+git clone https://github.com/princeshahgithub/OBLIVIONX-AI.git
+cd OBLIVIONX-AI
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-3. **Generate sample data**:
-```bash
-python data_simulation.py
-```
+## Command cheat sheet
 
-4. **Run feature engineering**:
 ```bash
-python feature_engineering.py
-```
-
-5. **Train the model**:
-```bash
+python main.py --mode demo
+python main.py --mode data-only --data-size 2000 --days 30 --attacks 50
+python main.py --mode full --data-size 2000 --days 30 --attacks 50
 python anomaly_detection_model.py
-```
-
-## 🚀 Quick Start
-
-### Option 1: Run Complete Demo
-```bash
-python test_and_demo.py
-```
-
-### Option 2: Launch Interactive Dashboard
-```bash
-streamlit run dashboard.py
-```
-
-### Option 3: Step-by-Step Execution
-```bash
-# 1. Generate data
-python data_simulation.py
-
-# 2. Engineer features
-python feature_engineering.py
-
-# 3. Train model and get predictions
-python anomaly_detection_model.py
-
-# 4. Test alert system
 python alert_system.py
-
-# 5. Launch dashboard
-streamlit run dashboard.py
+python test_and_demo.py
+python -m pytest tests -q
 ```
 
-## 📊 Risk Scoring System
+Dashboard, with credentials you choose:
 
-The system uses a weighted risk scoring approach:
-
-```
-Risk Score = (0.4 × ML Anomaly Score) +
-             (0.3 × Geographic Anomaly) +
-             (0.2 × Device Novelty) +
-             (0.1 × Time Anomaly)
+```bash
+DASHBOARD_USERNAME=your-user DASHBOARD_PASSWORD=your-password streamlit run dashboard.py
+DASHBOARD_USERNAME=your-user DASHBOARD_PASSWORD=your-password streamlit run app.py
 ```
 
-### Risk Categories:
-- **Safe (0.0 - 0.4)**: Normal login patterns
-- **Suspicious (0.4 - 0.7)**: Requires monitoring, triggers MFA
-- **High Risk (0.7+)**: Immediate alert, potential IP blocking
+There are no default dashboard credentials. Streamlit secrets
+dashboard_username and dashboard_password also work. For a local synthetic
+demo only, OBLIVIONX_DEMO_MODE=1 replaces the login form with an explicit
+Enter demo button and a warning banner. Never enable demo mode on a public
+deployment.
 
-## 🔍 Detection Capabilities
+Alternate local surfaces:
 
-### Geographic Anomalies
-- Login from unusual locations
-- Rapid geographic movement
-- Distance-based risk scoring
-
-### Temporal Anomalies
-- Logins outside normal hours
-- Unusual login frequency
-- Weekend/holiday patterns
-
-### Device Anomalies
-- New device types
-- Unfamiliar browser/OS combinations
-- Device fingerprinting
-
-### Behavioral Anomalies
-- Brute force attacks
-- Failed login patterns
-- Session duration anomalies
-
-## 📈 Performance Metrics
-
-The system provides comprehensive performance evaluation:
-
-- **Detection Rate**: Percentage of actual attacks detected
-- **False Positive Rate**: Percentage of normal logins flagged
-- **Risk Score Distribution**: Statistical analysis of scoring
-- **Feature Importance**: Which factors contribute most to detection
-
-## 🎯 Attack Scenarios Tested
-
-1. **Brute Force Attacks**: Multiple failed attempts from same IP
-2. **Geographic Anomalies**: Logins from distant locations
-3. **Device Anomalies**: New device/browser combinations
-4. **Time Anomalies**: Logins at unusual hours
-5. **Account Takeover**: Multi-stage attack patterns
-
-## 🔧 Configuration
-
-### Alert System Configuration
-```python
-config = {
-    'risk_thresholds': {
-        'suspicious': 0.4,
-        'high_risk': 0.7
-    },
-    'notification_settings': {
-        'enable_console_alerts': True,
-        'enable_email_alerts': False,
-        'alert_cooldown_minutes': 30
-    }
-}
+```bash
+python launch_dashboard.py
+python simple_dashboard.py
+python web_dashboard.py
+python setup.py
 ```
 
-### Model Configuration
-```python
-detector = LoginAnomalyDetector(
-    model_type='isolation_forest',  # or 'one_class_svm'
-    contamination=0.1  # Expected anomaly rate
-)
+setup.py only creates local folders and synthetic sample data. It does not
+install packages.
+
+## REST scoring API
+
+The API requires a token. It binds to 127.0.0.1 by default.
+
+```bash
+OBLIVIONX_API_TOKEN=choose-a-long-token python rest_api.py
+curl http://127.0.0.1:8000/health
+curl -X POST http://127.0.0.1:8000/score \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: choose-a-long-token" \
+  -d '{"user_id":"user_001","timestamp":"2026-01-01T03:00:00","ip_address":"203.0.113.10","country":"China","latitude":35.86,"longitude":104.19,"device_id":"new-device","device_type":"Mobile","browser":"Safari","os":"iOS","login_result":"failed","session_duration":0}'
 ```
 
-## 📱 Dashboard Features
+Payloads may be one object or a list of at most 100 events. Required fields,
+types, ranges, login_result values, and timestamps are validated. Invalid
+payloads return JSON errors instead of stack traces.
 
-- **Real-time Monitoring**: Live login attempt tracking
-- **Geographic Visualization**: World map with risk indicators
-- **Risk Analytics**: Distribution and trend analysis
-- **User Profiling**: Individual user behavior analysis
-- **Alert Management**: High-risk login notifications
-- **Performance Metrics**: System effectiveness monitoring
+## Model integrity
 
-## 🔒 Security Features
+models/login_if.joblib is a joblib and pickle-family artifact. Load only model
+files you trust. Loading verifies models/login_if.joblib.sha256 and refuses a
+missing or mismatched sidecar unless allow_unverified=True is passed in code.
+Retraining with python anomaly_detection_model.py writes a fresh model and
+sidecar.
 
-- **Unsupervised Learning**: No need for labeled attack data
-- **Real-time Processing**: Immediate threat detection
-- **Configurable Thresholds**: Customizable risk levels
-- **Multi-factor Integration**: Automatic MFA triggers
-- **IP Blocking**: Automatic suspicious IP management
+## Evaluation
 
-## 📊 Sample Output
+Training entry points report a stratified synthetic holdout split before
+fitting the final model on all supplied rows. Holdout accuracy and confusion
+matrix describe synthetic-label generalization only.
 
-```
-🚨 SECURITY ALERT - HIGH RISK LOGIN DETECTED
+## Alerts
 
-User ID: user_001
-Timestamp: 2024-01-15 14:30:25
-Location: China (35.86, 104.20)
-IP Address: 192.168.1.100
-Device: Mobile - Safari on iOS
-Login Result: success
+Console alerts work locally. Email alerts are disabled by default and read
+SMTP_SERVER, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD, ALERT_FROM_EMAIL, and
+ALERT_TO_EMAILS from the environment when enabled in AlertSystem config.
+Slack, MFA, and IP blocking are not implemented; the code prints simulated
+recommendations and returns False for those actions.
 
-Risk Score: 0.847
-Risk Category: High Risk
+## Docker and deploy scripts
 
-Explanation: Unusual geographic location; New device/browser combination
-
-Recommended Actions:
-- Review login attempt
-- Consider requiring MFA
-- Monitor for additional suspicious activity
-- Check if user was traveling or using new device
+```bash
+docker build -t oblivionx-ai .
+docker run --rm -p 8501:8501 \
+  -e DASHBOARD_USERNAME=your-user \
+  -e DASHBOARD_PASSWORD=your-password \
+  oblivionx-ai
 ```
 
-## 🤝 Contributing
+Deploy scripts under scripts are examples and are not run by this project.
+The GCP script deploys with --no-allow-unauthenticated. Any public deployment
+still needs dashboard credentials or platform authentication, and demo mode
+must stay off.
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+## Data files
 
-## 📄 License
+login_data_with_predictions.csv and demo_results.csv are synthetic sample
+outputs. Uploaded dashboard CSV files must contain the required login fields;
+rows with missing required values are rejected.
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+## License
 
-## 🆘 Support
-
-For questions or issues:
-1. Check the documentation
-2. Review the demo script
-3. Open an issue on GitHub
-4. Contact the development team
-
-## 🔮 Future Enhancements
-
-- **Deep Learning Models**: LSTM for sequence-based detection
-- **Federated Learning**: Multi-tenant model training
-- **API Integration**: RESTful API for real-time detection
-- **Mobile App**: Mobile monitoring interface
-- **Advanced Analytics**: Machine learning insights and recommendations
-
----
-
-**Built with ❤️ for cybersecurity and machine learning**
+No license file is included. The previous MIT claim was removed because no LICENSE file existed; the repository owner can add a license explicitly.

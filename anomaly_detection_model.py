@@ -1,350 +1,247 @@
-"""
-Anomaly Detection Model for Login Security
-Implements Isolation Forest and One-Class SVM for unsupervised anomaly detection
-"""
-
-import pandas as pd
-import numpy as np
-from sklearn.ensemble import IsolationForest
-from sklearn.svm import OneClassSVM
-from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import classification_report, confusion_matrix
+import hashlib
+import os
 import joblib
-import warnings
-warnings.filterwarnings('ignore')
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import IsolationForest
+from sklearn.metrics import classification_report, confusion_matrix
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import OneClassSVM
+DEFAULT_FEATURE_COLUMNS = ['hour', 'day_of_week', 'is_weekend', 'is_odd_hour', 'is_business_hours', 'geo_anomaly_score', 'device_novelty_score', 'brute_force_score', 'failed_attempts_30min', 'failed_attempts_1hour', 'session_duration_normalized', 'logins_per_hour', 'frequency_anomaly_score']
+RISK_WEIGHTS = {'model_anomaly_score': 0.4, 'geo_anomaly_score': 0.3, 'device_novelty_score': 0.2, 'brute_force_score': 0.1}
+
+def _sha256_file(filepath):
+    digest = hashlib.sha256()
+    with open(filepath, 'rb') as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 class LoginAnomalyDetector:
+
     def __init__(self, model_type='isolation_forest', contamination=0.1):
-        """
-        Initialize the anomaly detector
-        
-        Args:
-            model_type: 'isolation_forest' or 'one_class_svm'
-            contamination: Expected proportion of anomalies in the dataset
-        """
+        if model_type not in ('isolation_forest', 'one_class_svm'):
+            raise ValueError('model_type must be isolation_forest or one_class_svm')
+        contamination = float(contamination)
+        upper = 0.5 if model_type == 'isolation_forest' else 1.0
+        if not 0 < contamination <= upper:
+            raise ValueError(f'contamination must be in (0, {upper}] for {model_type}')
         self.model_type = model_type
         self.contamination = contamination
         self.scaler = StandardScaler()
-        self.model = None
         self.feature_columns = None
         self.is_fitted = False
-        
+        self.risk_center = 0.0
+        self.risk_scale = 0.1
         if model_type == 'isolation_forest':
-            self.model = IsolationForest(
-                contamination=contamination,
-                random_state=42,
-                n_estimators=100
-            )
-        elif model_type == 'one_class_svm':
-            self.model = OneClassSVM(
-                nu=contamination,
-                kernel='rbf',
-                gamma='scale'
-            )
+            self.model = IsolationForest(contamination=contamination, random_state=42, n_estimators=100)
         else:
-            raise ValueError("Model type must be 'isolation_forest' or 'one_class_svm'")
-    
-    def prepare_features(self, df, feature_columns=None):
-        """
-        Prepare features for training/prediction
-        
-        Args:
-            df: DataFrame with login data
-            feature_columns: List of columns to use as features
-            
-        Returns:
-            numpy array of features
-        """
-        if feature_columns is None:
-            feature_columns = [
-                'hour', 'day_of_week', 'is_weekend', 'is_odd_hour', 'is_business_hours',
-                'geo_anomaly_score', 'device_novelty_score', 'brute_force_score',
-                'failed_attempts_30min', 'failed_attempts_1hour', 'session_duration_normalized',
-                'logins_per_hour', 'frequency_anomaly_score'
-            ]
-        
-        available_features = [col for col in feature_columns if col in df.columns]
-        
-        if not available_features:
-            raise ValueError("No valid feature columns found in the dataframe")
-        
-        X = df[available_features].fillna(0)
-        
-        self.feature_columns = available_features
-        
-        return X.values
-    
+            self.model = OneClassSVM(nu=contamination, kernel='rbf', gamma='scale')
+
+    def prepare_features(self, df, feature_columns=None, fitting=False):
+        if not isinstance(df, pd.DataFrame):
+            raise ValueError('df must be a pandas DataFrame')
+        if df.empty:
+            raise ValueError('df must contain at least one row')
+        columns = list(feature_columns or self.feature_columns or DEFAULT_FEATURE_COLUMNS)
+        if not columns or len(set(columns)) != len(columns):
+            raise ValueError('feature_columns must be a non-empty list without duplicates')
+        missing = [column for column in columns if column not in df.columns]
+        if missing:
+            raise ValueError(f'missing required feature columns: {missing}')
+        try:
+            values = df[columns].apply(pd.to_numeric, errors='raise').to_numpy(dtype=float)
+        except (TypeError, ValueError) as exc:
+            raise ValueError('feature columns must be numeric') from exc
+        values = np.where(np.isnan(values), 0.0, values)
+        if not np.isfinite(values).all():
+            raise ValueError('feature columns must contain finite values')
+        if fitting:
+            self.feature_columns = columns
+        return values
+
     def train(self, df, feature_columns=None):
-        """
-        Train the anomaly detection model
-        
-        Args:
-            df: DataFrame with login data
-            feature_columns: List of columns to use as features
-        """
-        print(f"Training {self.model_type} model...")
-        
-        X = self.prepare_features(df, feature_columns)
-        
-        X_scaled = self.scaler.fit_transform(X)
-        
-        self.model.fit(X_scaled)
+        values = self.prepare_features(df, feature_columns, fitting=True)
+        scaled = self.scaler.fit_transform(values)
+        self.model.fit(scaled)
         self.is_fitted = True
-        
-        print(f"Model trained successfully with {X.shape[1]} features")
-        print(f"Features used: {self.feature_columns}")
+        scores = -self.model.decision_function(scaled)
+        self.risk_center = float(np.quantile(scores, 0.9))
+        spread = float(np.std(scores))
+        self.risk_scale = max(spread, 0.05)
+        print(f'Model trained with {values.shape[1]} features on synthetic or supplied data')
         return self
-    
+
+    def _scaled(self, df):
+        if not self.is_fitted:
+            raise ValueError('model must be trained before prediction')
+        return self.scaler.transform(self.prepare_features(df, self.feature_columns))
+
     def predict(self, df):
-        """
-        Predict anomalies in the given data
-        
-        Args:
-            df: DataFrame with login data
-            
-        Returns:
-            numpy array of predictions (-1 for anomaly, 1 for normal)
-        """
-        if not self.is_fitted:
-            raise ValueError("Model must be trained before making predictions")
-        
-        X = self.prepare_features(df, self.feature_columns)
-        
-        X_scaled = self.scaler.transform(X)
-        
-        predictions = self.model.predict(X_scaled)
-        
-        return predictions
-    
+        return self.model.predict(self._scaled(df))
+
     def predict_anomaly_scores(self, df):
-        """
-        Predict anomaly scores (higher = more anomalous)
-        
-        Args:
-            df: DataFrame with login data
-            
-        Returns:
-            numpy array of anomaly scores
-        """
-        if not self.is_fitted:
-            raise ValueError("Model must be trained before making predictions")
-        
-        X = self.prepare_features(df, self.feature_columns)
-        
-        X_scaled = self.scaler.transform(X)
-        
-        if self.model_type == 'isolation_forest':
-            scores = self.model.decision_function(X_scaled)
-            scores = -scores
-        else:  # OneClassSVM
-            scores = self.model.decision_function(X_scaled)
-            scores = -scores
-        
-        return scores
-    
+        return -self.model.decision_function(self._scaled(df))
+
+    def make_risk_scorer(self):
+        return RiskScorer(calibration_center=self.risk_center, calibration_scale=self.risk_scale)
+
     def evaluate(self, df, true_labels_col='is_anomalous'):
-        """
-        Evaluate model performance if true labels are available
-        
-        Args:
-            df: DataFrame with login data
-            true_labels_col: Column name containing true anomaly labels
-        """
         if true_labels_col not in df.columns:
-            print("No true labels available for evaluation")
-            return
-        
-        predictions = self.predict(df)
-        true_labels = df[true_labels_col].values
-        
-        pred_binary = (predictions == -1).astype(int)
-        
-        print("\nModel Evaluation:")
-        print("=" * 50)
-        print(classification_report(true_labels, pred_binary, 
-                                  target_names=['Normal', 'Anomaly']))
-        
-        print("\nConfusion Matrix:")
-        print(confusion_matrix(true_labels, pred_binary))
-        
-        accuracy = (pred_binary == true_labels).mean()
-        print(f"\nAccuracy: {accuracy:.3f}")
-    
-    def get_feature_importance(self):
-        """
-        Get feature importance (only available for Isolation Forest)
-        
-        Returns:
-            Dictionary of feature names and their importance scores
-        """
-        if self.model_type != 'isolation_forest':
-            print("Feature importance only available for Isolation Forest")
-            return None
+            raise ValueError(f'missing label column: {true_labels_col}')
+        labels = df[true_labels_col].astype(int).to_numpy()
+        if not set(np.unique(labels)).issubset({0, 1}):
+            raise ValueError('labels must be 0 or 1')
+        predicted = (self.predict(df) == -1).astype(int)
+        metrics = {'rows': int(len(df)), 'accuracy': float((predicted == labels).mean()), 'confusion_matrix': confusion_matrix(labels, predicted, labels=[0, 1]).tolist()}
+        print('Evaluation on supplied rows only; use holdout metrics for generalization')
+        print(classification_report(labels, predicted, target_names=['Normal', 'Anomaly'], zero_division=0))
+        print(f'Accuracy: {metrics['accuracy']:.3f}')
+        return metrics
 
+    def train_evaluate_holdout(self, df, true_labels_col='is_anomalous', test_size=0.25):
+        if true_labels_col not in df.columns:
+            raise ValueError(f'missing label column: {true_labels_col}')
+        if not 0 < float(test_size) < 1:
+            raise ValueError('test_size must be between 0 and 1')
+        labels = df[true_labels_col].astype(int)
+        stratify = labels if labels.nunique() == 2 and labels.value_counts().min() >= 2 else None
+        train_df, test_df = train_test_split(df, test_size=test_size, random_state=42, stratify=stratify)
+        holdout = LoginAnomalyDetector(self.model_type, self.contamination)
+        holdout.train(train_df, self.feature_columns)
+        metrics = holdout.evaluate(test_df, true_labels_col)
+        metrics['train_rows'] = int(len(train_df))
+        metrics['test_rows'] = int(len(test_df))
+        metrics['synthetic_labels'] = True
+        return metrics
+
+    def get_feature_importance(self, df=None, repeats=3):
         if not self.is_fitted:
-            print("Model must be trained first")
+            raise ValueError('model must be trained first')
+        if df is None:
             return None
+        baseline = float(np.mean(self.predict_anomaly_scores(df)))
+        rng = np.random.default_rng(42)
+        importance = {}
+        for column in self.feature_columns:
+            changes = []
+            for _ in range(max(1, int(repeats))):
+                shuffled = df.copy()
+                shuffled[column] = rng.permutation(shuffled[column].to_numpy())
+                changes.append(abs(float(np.mean(self.predict_anomaly_scores(shuffled))) - baseline))
+            importance[column] = float(np.mean(changes))
+        total = sum(importance.values())
+        if total > 0:
+            importance = {key: value / total for key, value in importance.items()}
+        return dict(sorted(importance.items(), key=lambda item: item[1], reverse=True))
 
-        if not hasattr(self.model, 'feature_importances_'):
-            print("Feature importances not available for this IsolationForest version")
-            return None
-
-        importances = self.model.feature_importances_
-        
-        feature_importance = dict(zip(self.feature_columns, importances))
-        
-        sorted_features = sorted(feature_importance.items(), 
-                               key=lambda x: x[1], reverse=True)
-        
-        return dict(sorted_features)
-    
     def save_model(self, filepath):
-        """Save the trained model and scaler"""
         if not self.is_fitted:
-            raise ValueError("Model must be trained before saving")
-        
-        model_data = {
-            'model': self.model,
-            'scaler': self.scaler,
-            'feature_columns': self.feature_columns,
-            'model_type': self.model_type,
-            'contamination': self.contamination
-        }
-        
-        joblib.dump(model_data, filepath)
-        print(f"Model saved to {filepath}")
-    
-    def load_model(self, filepath):
-        """Load a trained model and scaler"""
-        model_data = joblib.load(filepath)
-        
-        self.model = model_data['model']
-        self.scaler = model_data['scaler']
-        self.feature_columns = model_data['feature_columns']
-        self.model_type = model_data['model_type']
-        self.contamination = model_data['contamination']
+            raise ValueError('model must be trained before saving')
+        directory = os.path.dirname(os.path.abspath(filepath))
+        os.makedirs(directory, exist_ok=True)
+        joblib.dump({'model': self.model, 'scaler': self.scaler, 'feature_columns': self.feature_columns, 'model_type': self.model_type, 'contamination': self.contamination, 'risk_center': self.risk_center, 'risk_scale': self.risk_scale}, filepath)
+        with open(f'{filepath}.sha256', 'w', encoding='utf-8') as handle:
+            handle.write(_sha256_file(filepath) + '\n')
+        print(f'Model and SHA-256 sidecar saved to {filepath}')
+
+    def load_model(self, filepath, allow_unverified=False):
+        sidecar = f'{filepath}.sha256'
+        if os.path.exists(sidecar):
+            expected = open(sidecar, encoding='utf-8').read().strip().split()[0]
+            actual = _sha256_file(filepath)
+            if expected != actual:
+                raise ValueError('model integrity check failed: SHA-256 mismatch')
+        elif not allow_unverified:
+            raise ValueError('model integrity sidecar missing; refusing to load unverified model')
+        data = joblib.load(filepath)
+        required = {'model', 'scaler', 'feature_columns', 'model_type', 'contamination'}
+        if not isinstance(data, dict) or not required.issubset(data):
+            raise ValueError('model file has an unexpected structure')
+        if data['model_type'] not in ('isolation_forest', 'one_class_svm'):
+            raise ValueError('model file has an unknown model_type')
+        if not isinstance(data['feature_columns'], list) or not data['feature_columns']:
+            raise ValueError('model file has invalid feature_columns')
+        self.model = data['model']
+        self.scaler = data['scaler']
+        self.feature_columns = list(data['feature_columns'])
+        self.model_type = data['model_type']
+        self.contamination = float(data['contamination'])
+        self.risk_center = float(data.get('risk_center', 0.0))
+        self.risk_scale = max(float(data.get('risk_scale', 0.1)), 1e-06)
         self.is_fitted = True
-        
-        print(f"Model loaded from {filepath}")
+        print(f'Model loaded from {filepath} after integrity verification')
+        return self
 
 class RiskScorer:
-    """Risk scoring system that combines multiple factors"""
-    
-    def __init__(self, weights=None):
-        """
-        Initialize risk scorer with custom weights
-        
-        Args:
-            weights: Dictionary of feature weights
-        """
-        self.weights = weights or {
-            'model_anomaly_score': 0.4,
-            'geo_anomaly_score': 0.3,
-            'device_novelty_score': 0.2,
-            'brute_force_score': 0.1
-        }
-    
+
+    def __init__(self, weights=None, calibration_center=0.0, calibration_scale=0.1):
+        self.weights = dict(weights or RISK_WEIGHTS)
+        if set(self.weights) != set(RISK_WEIGHTS):
+            raise ValueError(f'weights must contain exactly {sorted(RISK_WEIGHTS)}')
+        if any((float(value) < 0 for value in self.weights.values())):
+            raise ValueError('weights must be non-negative')
+        if abs(sum((float(value) for value in self.weights.values())) - 1.0) > 1e-09:
+            raise ValueError('weights must sum to 1')
+        self.calibration_center = float(calibration_center)
+        self.calibration_scale = float(calibration_scale)
+        if self.calibration_scale <= 0:
+            raise ValueError('calibration_scale must be positive')
+
+    def model_component(self, model_scores):
+        scores = np.asarray(model_scores, dtype=float)
+        if scores.ndim != 1 or len(scores) == 0 or (not np.isfinite(scores).all()):
+            raise ValueError('model_scores must be a non-empty finite 1D array')
+        z = (scores - self.calibration_center) / self.calibration_scale
+        return 1.0 / (1.0 + np.exp(-np.clip(z, -60, 60)))
+
     def calculate_risk_score(self, df, model_scores):
-        """
-        Calculate final risk scores
-        
-        Args:
-            df: DataFrame with login data
-            model_scores: Anomaly scores from ML model
-            
-        Returns:
-            numpy array of risk scores
-        """
-        model_scores_norm = (model_scores - model_scores.min()) / (model_scores.max() - model_scores.min() + 1e-8)
-        
-        geo_scores = df.get('geo_anomaly_score', 0).fillna(0).values
-        device_scores = df.get('device_novelty_score', 0).fillna(0).values
-        brute_force_scores = df.get('brute_force_score', 0).fillna(0).values
-        
-        risk_scores = (
-            self.weights['model_anomaly_score'] * model_scores_norm +
-            self.weights['geo_anomaly_score'] * geo_scores +
-            self.weights['device_novelty_score'] * device_scores +
-            self.weights['brute_force_score'] * brute_force_scores
-        )
-        
-        return risk_scores
-    
+        component = self.model_component(model_scores)
+        if len(df) != len(component):
+            raise ValueError('df and model_scores must have the same length')
+        columns = ['geo_anomaly_score', 'device_novelty_score', 'brute_force_score']
+        missing = [column for column in columns if column not in df.columns]
+        if missing:
+            raise ValueError(f'missing required risk columns: {missing}')
+        parts = {}
+        for column in columns:
+            values = pd.to_numeric(df[column], errors='raise').fillna(0).to_numpy(dtype=float)
+            if not np.isfinite(values).all():
+                raise ValueError(f'{column} must contain finite values')
+            parts[column] = np.clip(values, 0.0, 1.0)
+        risk = self.weights['model_anomaly_score'] * component + self.weights['geo_anomaly_score'] * parts['geo_anomaly_score'] + self.weights['device_novelty_score'] * parts['device_novelty_score'] + self.weights['brute_force_score'] * parts['brute_force_score']
+        return np.clip(risk, 0.0, 1.0)
+
     def categorize_risk(self, risk_scores):
-        """
-        Categorize risk scores into levels
-        
-        Args:
-            risk_scores: Array of risk scores
-            
-        Returns:
-            Array of risk categories
-        """
-        categories = []
-        for score in risk_scores:
-            if score < 0.4:
-                categories.append('Safe')
-            elif score < 0.7:
-                categories.append('Suspicious')
-            else:
-                categories.append('High Risk')
-        
-        return categories
+        scores = np.asarray(risk_scores, dtype=float)
+        if scores.ndim != 1 or not np.isfinite(scores).all():
+            raise ValueError('risk_scores must be a finite 1D array')
+        if ((scores < 0) | (scores > 1)).any():
+            raise ValueError('risk_scores must be between 0 and 1')
+        return ['Safe' if score < 0.4 else 'Suspicious' if score < 0.7 else 'High Risk' for score in scores]
 
 def main():
-    """Test the anomaly detection system"""
     from data_simulation import LoginDataSimulator
     from feature_engineering import LoginFeatureEngineer
-    
-    print("Generating and preparing data...")
-    
     simulator = LoginDataSimulator()
-    df = simulator.generate_login_data(num_logins=1000, days_back=30)
-    df = simulator.add_brute_force_attacks(df, num_attacks=20)
-    
-    engineer = LoginFeatureEngineer()
-    df_engineered = engineer.engineer_all_features(df)
-    
-    print("\nTraining anomaly detection models...")
-    
-    detector_if = LoginAnomalyDetector(model_type='isolation_forest', contamination=0.1)
-    detector_if.train(df_engineered)
-    
-    predictions = detector_if.predict(df_engineered)
-    anomaly_scores = detector_if.predict_anomaly_scores(df_engineered)
-    
-    df_engineered['ml_anomaly_prediction'] = predictions
-    df_engineered['ml_anomaly_score'] = anomaly_scores
-    
-    risk_scorer = RiskScorer()
-    risk_scores = risk_scorer.calculate_risk_score(df_engineered, anomaly_scores)
-    risk_categories = risk_scorer.categorize_risk(risk_scores)
-    
-    df_engineered['risk_score'] = risk_scores
-    df_engineered['risk_category'] = risk_categories
-    
-    print("\nModel Evaluation:")
-    detector_if.evaluate(df_engineered)
-    
-    print("\nFeature Importance:")
-    importance = detector_if.get_feature_importance()
-    if importance:
-        for feature, score in list(importance.items())[:10]:
-            print(f"{feature}: {score:.3f}")
-    
-    print(f"\nRisk Score Distribution:")
-    print(df_engineered['risk_category'].value_counts())
-    
-    print(f"\nHigh Risk Logins:")
-    high_risk = df_engineered[df_engineered['risk_category'] == 'High Risk']
-    print(high_risk[['user_id', 'timestamp', 'country', 'risk_score', 'is_anomalous']].head(10))
-    
-    import os
+    frame = simulator.generate_login_data(num_logins=1000, days_back=30)
+    frame = simulator.add_brute_force_attacks(frame, num_attacks=20)
+    engineered = LoginFeatureEngineer().engineer_all_features(frame)
+    detector = LoginAnomalyDetector(model_type='isolation_forest', contamination=0.1)
+    metrics = detector.train_evaluate_holdout(engineered)
+    print(f'Synthetic holdout metrics: {metrics}')
+    detector.train(engineered)
+    scores = detector.predict_anomaly_scores(engineered)
+    scorer = detector.make_risk_scorer()
+    engineered['ml_anomaly_prediction'] = detector.predict(engineered)
+    engineered['ml_anomaly_score'] = scores
+    engineered['risk_score'] = scorer.calculate_risk_score(engineered, scores)
+    engineered['risk_category'] = scorer.categorize_risk(engineered['risk_score'].to_numpy())
+    print(engineered['risk_category'].value_counts().to_string())
     os.makedirs('models', exist_ok=True)
-    detector_if.save_model('models/login_if.joblib')
-    df_engineered.to_csv('login_data_with_predictions.csv', index=False)
-    print("\nResults saved to 'login_data_with_predictions.csv'")
-    print("Model saved to 'models/login_if.joblib'")
-
-if __name__ == "__main__":
+    detector.save_model('models/login_if.joblib')
+    engineered.to_csv('login_data_with_predictions.csv', index=False)
+    print('Synthetic predictions saved to login_data_with_predictions.csv')
+if __name__ == '__main__':
     main()
