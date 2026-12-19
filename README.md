@@ -37,11 +37,12 @@ filters. Select User pans to that login and opens its popup. If the map
 library or tiles cannot load, a labeled fallback sample map shows the same
 locations. The graphs restore the original Plotly structure from the
 reference dashboard: risk level pie with percent and label inside, risk
-score histogram with 30 bins overlaid by risk category, login activity
-timeline lines with unified hover, device type pie, stacked risk level by
+score histogram with readable bins overlaid by risk category, login activity
+timeline step counts with markers and unified hover, device type pie, stacked risk level by
 device type bars, per-user risk pie and risk score scatter, and feature
-importance correlation bars with angled labels. Hover, zoom, pan, and
-legend toggling work, and every chart redraws with the Date Range, Risk
+importance correlation bars with angled labels. Hover and legend toggling
+work without trapping page scroll: Plotly scroll zoom is disabled and chart
+ranges are locked. Every chart redraws with the Date Range, Risk
 Levels, and Select User controls. A prominent Dynamic Clicked Title bar
 updates explicitly when any Plotly point, bar, or slice, map marker,
 high-risk table row, fallback chart shape, filter, or Select User choice
