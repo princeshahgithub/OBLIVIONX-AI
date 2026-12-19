@@ -35,20 +35,20 @@ function obxOrder(obxMarkers) {
 }
 
 obxCheck('page title is original Login Anomaly Detection', obxHtml.includes('<title>Login Anomaly Detection</title>'));
-obxCheck('fixed navbar present', obxHtml.includes('class="navbar"') && obxHtml.includes('position: fixed'));
-obxCheck('navbar brand text original', obxHtml.includes('<span>Login Anomaly Detection</span>'));
-obxCheck('navbar logo 36px original', obxHtml.includes('.navbar-logo { width: 36px; height: 36px;'));
-obxCheck('actual logo embedded as data uri', (obxHtml.match(/data:image\/png;base64,/g) || []).length >= 3);
+obxCheck('no navbar absent from reference zip', !obxHtml.includes('class="navbar"'));
+obxCheck('Admin Login heading from reference app', obxHtml.includes('<h1>Admin Login</h1>') && obxHtml.includes('Authorized access only'));
+obxCheck('dashboard header from reference', obxHtml.includes('<h1 style="margin:0">Login Security Dashboard</h1>') && obxHtml.includes('Real-time monitoring of anomalous login attempts'));
+obxCheck('no logo absent from reference zip', !obxHtml.includes('data:image/png;base64,'));
 obxCheck('Secure Access heading present', obxHtml.includes('<h2>Secure Access</h2>'));
 obxCheck('login subtitle original', obxHtml.includes('Login to view the dashboard'));
-obxCheck('username placeholder original', obxHtml.includes('placeholder="Enter your username"'));
-obxCheck('password placeholder original', obxHtml.includes('placeholder="Enter your password"'));
-obxCheck('Sign In and Cancel buttons original', obxHtml.includes('>Sign In</button>') && obxHtml.includes('>Cancel</button>'));
+obxCheck('username placeholder original', obxHtml.includes('placeholder="Enter username"'));
+obxCheck('password placeholder original', obxHtml.includes('placeholder="Enter password"'));
+obxCheck('Login button original no Cancel', obxHtml.includes('>Login</button>') && !obxHtml.includes('>Cancel</button>'));
 obxCheck('sidebar present', obxHtml.includes('class="obx-sidebar"'));
-obxCheck('sidebar logo 64px original', obxHtml.includes('.obx-sidebar-logo { width: 64px; height: 64px;'));
+obxCheck('no sidebar logo absent from reference zip', !obxHtml.includes('obx-sidebar-logo"'));
 obxCheck('Data Source section original', obxHtml.includes('<h3>Data Source</h3>'));
 obxCheck('Upload login CSV original', obxHtml.includes('Upload login CSV'));
-obxCheck('Use uploaded data original', obxHtml.includes('Use uploaded data'));
+obxCheck('no use uploaded control absent from reference zip', !obxHtml.includes('Use uploaded data'));
 obxCheck('Filters header original', obxHtml.includes('<h2>Filters</h2>'));
 obxCheck('Date Range filter original', obxHtml.includes('Date Range'));
 obxCheck('Risk Levels filter original', obxHtml.includes('Risk Levels'));
