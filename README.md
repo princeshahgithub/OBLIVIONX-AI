@@ -25,9 +25,11 @@ Suspicious from 0.4 to below 0.7, High Risk at 0.7 and above.
 
 ## Static demo
 
-docs/index.html recreates the Intellihack reference Streamlit dashboard UI on synthetic
-sample login events: Admin Login and Secure Access gates, sidebar Data
-Source and Filters, Login Security Dashboard heading, KPI cards, and the
+docs/index.html recreates the Intellihack reference and demo-video Streamlit dashboard UI on synthetic
+sample login events: Admin Login and Secure Access gates, teal shield OBLIVIONX
+sidebar branding, Data Source drag-and-drop Upload login CSV with Browse files
+and Use uploaded data toggle, Date Range start and end inputs, red Risk Levels
+pills, Login Security Dashboard heading, KPI cards with percentages, and the
 original chart, map, table, user analysis, and feature importance sections
 in their original order. The geographic map restores the original Folium
 behavior with Leaflet and Esri World Street Map tiles: precise city coordinates,
@@ -38,8 +40,8 @@ library or tiles cannot load, a labeled fallback sample map shows the same
 locations. The graphs restore the original Plotly structure from the
 reference dashboard: risk level pie with percent and label inside, risk
 score histogram with readable bins overlaid by risk category, login activity
-timeline hourly grouped bars with markers at nonzero hours and clean summary hover, device type pie, stacked risk level by
-device type bars, per-user risk pie and risk score scatter, and feature
+timeline hourly grouped bars with markers at nonzero hours and clean summary hover, Mobile, Tablet, Desktop, and Laptop device type pie, stacked risk level by
+device type bars, Login Locations Map title and risk legend, per-user risk pie and risk score scatter, and feature
 importance correlation bars with angled labels. Hover and legend toggling
 work without trapping page scroll: Plotly scroll zoom is disabled and chart
 ranges are locked. Every chart redraws with the Date Range, Risk
