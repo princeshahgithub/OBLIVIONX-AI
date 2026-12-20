@@ -8,7 +8,7 @@
 <meta http-equiv="Expires" content="0">
 <script>
 (function () {
-  var obxDemoVersion = '12';
+  var obxDemoVersion = '13';
   try {
     var obxParams = new URLSearchParams(window.location.search);
     if (obxParams.get('v') !== obxDemoVersion && window.sessionStorage.getItem('obx-demo-version') !== obxDemoVersion) {
@@ -108,7 +108,10 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
 .obx-risk-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.07); color: #cbd5e1; font-size: 13.5px; font-weight: 800; cursor: pointer; transition: all .18s ease; }
 .obx-risk-pill input { position: absolute; opacity: 0; pointer-events: none; }
 .obx-risk-pill .obx-pill-x { opacity: .45; font-weight: 900; }
-.obx-risk-pill.obx-pill-on { background: linear-gradient(135deg, #ff1744, #ff4081); border-color: #ff8a80; color: #ffffff; box-shadow: 0 0 16px rgba(255,23,68,.42); }
+.obx-risk-pill.obx-pill-on { color: #ffffff; }
+.obx-risk-pill[data-risk="Safe"].obx-pill-on { background: linear-gradient(135deg, #00c853, #00e676); border-color: #69f0ae; box-shadow: 0 0 16px rgba(0,230,118,.42); }
+.obx-risk-pill[data-risk="Suspicious"].obx-pill-on { background: linear-gradient(135deg, #ff9100, #ffc400); border-color: #ffd180; box-shadow: 0 0 16px rgba(255,145,0,.42); }
+.obx-risk-pill[data-risk="High Risk"].obx-pill-on { background: linear-gradient(135deg, #ff1744, #ff4081); border-color: #ff8a80; box-shadow: 0 0 16px rgba(255,23,68,.42); }
 .obx-risk-pill.obx-pill-on .obx-pill-x { opacity: 1; }
 .obx-map-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 0; color: #dbeafe; font-size: 13px; font-weight: 800; }
 .obx-map-legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -184,9 +187,9 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     </div>
     <span class="obx-side-label">Risk Levels</span>
     <div class="obx-risk-pills" aria-label="Risk Levels multi-select">
-      <label class="obx-risk-pill obx-pill-on"><input type="checkbox" class="obx-risk-level" value="Safe" checked> <span>Safe</span><span class="obx-pill-x" aria-hidden="true">x</span></label>
-      <label class="obx-risk-pill obx-pill-on"><input type="checkbox" class="obx-risk-level" value="Suspicious" checked> <span>Suspicious</span><span class="obx-pill-x" aria-hidden="true">x</span></label>
-      <label class="obx-risk-pill obx-pill-on"><input type="checkbox" class="obx-risk-level" value="High Risk" checked> <span>High Risk</span><span class="obx-pill-x" aria-hidden="true">x</span></label>
+      <label class="obx-risk-pill obx-pill-on" data-risk="Safe"><input type="checkbox" class="obx-risk-level" value="Safe" checked> <span>Safe</span><span class="obx-pill-x" aria-hidden="true">x</span></label>
+      <label class="obx-risk-pill obx-pill-on" data-risk="Suspicious"><input type="checkbox" class="obx-risk-level" value="Suspicious" checked> <span>Suspicious</span><span class="obx-pill-x" aria-hidden="true">x</span></label>
+      <label class="obx-risk-pill obx-pill-on" data-risk="High Risk"><input type="checkbox" class="obx-risk-level" value="High Risk" checked> <span>High Risk</span><span class="obx-pill-x" aria-hidden="true">x</span></label>
     </div>
     <p class="obx-side-note">Check specific anomalous logins by uploading a CSV. Privacy: parsing stays on this device, nothing is uploaded to a server or stored.</p>
   </aside>
@@ -535,7 +538,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     var obxTotal = obxRows.length;
     var obxResult = obxCounts(obxRows);
     document.getElementById('obx-kpi-total').textContent = String(obxTotal);
-    document.getElementById('obx-kpi-total-delta').innerHTML = obxTotal === 0 ? '' : '&#9650; 100.0%';
+    document.getElementById('obx-kpi-total-delta').innerHTML = obxTotal === 0 ? '' : '100.0% of filtered logins';
     document.getElementById('obx-kpi-safe').textContent = String(obxResult.Safe);
     document.getElementById('obx-kpi-suspicious').textContent = String(obxResult.Suspicious);
     document.getElementById('obx-kpi-high').textContent = String(obxResult['High Risk']);
@@ -846,7 +849,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
         var obxFit = function () {
           if (!obxLeafletMap) { return; }
           obxLeafletMap.invalidateSize();
-          obxLeafletMap.fitBounds(obxBounds, { padding: [18, 18], maxZoom: 5 });
+          obxLeafletMap.fitBounds(obxBounds, { padding: [42, 42], maxZoom: 5 });
           if (obxLeafletMap.getZoom() < 2) { obxLeafletMap.setZoom(2); }
         };
         obxFit();
@@ -864,7 +867,7 @@ th { color: #9ca3af; font-weight: 600; background: #111827; }
     if (obxBounds.length === 1) {
       obxLeafletMap.setView(obxBounds[0], Math.max(obxLeafletMap.getZoom(), 5));
     } else {
-      obxLeafletMap.fitBounds(obxBounds, { padding: [24, 24], maxZoom: 6 });
+      obxLeafletMap.fitBounds(obxBounds, { padding: [42, 42], maxZoom: 6 });
     }
     var obxMarker = obxLeafletMarkers[obxUser];
     if (obxMarker) { obxMarker.closeTooltip(); window.setTimeout(function () { obxMarker.closeTooltip(); obxMarker.openPopup(); }, 250); }
