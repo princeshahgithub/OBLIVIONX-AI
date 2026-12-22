@@ -102,7 +102,7 @@ class LoginSecurityTester:
         user_id = 'user_005'
         activities = [{'timestamp': datetime.now() - timedelta(hours=4), 'country': 'Russia', 'device_type': 'Unknown', 'login_result': 'failed'}, {'timestamp': datetime.now() - timedelta(hours=3), 'country': 'Russia', 'device_type': 'Unknown', 'login_result': 'failed'}, {'timestamp': datetime.now() - timedelta(hours=2), 'country': 'Germany', 'device_type': 'Desktop', 'login_result': 'success'}]
         for activity in activities:
-            attack = {'user_id': user_id, 'timestamp': activity['timestamp'], 'ip_address': self.simulator.fake.ipv4(), 'country': activity['country'], 'latitude': 0, 'longitude': 0, 'device_id': f'Unknown_{user_id}_{activity['device_type']}', 'device_type': activity['device_type'], 'browser': 'Unknown', 'os': 'Unknown', 'login_result': activity['login_result'], 'session_duration': 0 if activity['login_result'] == 'failed' else 1800, 'is_anomalous': True}
+            attack = {'user_id': user_id, 'timestamp': activity['timestamp'], 'ip_address': self.simulator.fake.ipv4(), 'country': activity['country'], 'latitude': 0, 'longitude': 0, 'device_id': f'Unknown_{user_id}_{activity["device_type"]}', 'device_type': activity['device_type'], 'browser': 'Unknown', 'os': 'Unknown', 'login_result': activity['login_result'], 'session_duration': 0 if activity['login_result'] == 'failed' else 1800, 'is_anomalous': True}
             attacks.append(attack)
         return attacks
 
@@ -150,11 +150,11 @@ class LoginSecurityTester:
             print(f'\n High-Risk Logins Detected: {len(high_risk)}')
             print('\nHigh-Risk Details:')
             for idx, row in high_risk.iterrows():
-                print(f' User: {row['user_id']}')
-                print(f' Time: {row['timestamp']}')
-                print(f' Location: {row['country']}')
-                print(f' Risk Score: {row['risk_score']:.3f}')
-                print(f' Device: {row['device_type']} - {row['browser']}')
+                print(f' User: {row["user_id"]}')
+                print(f' Time: {row["timestamp"]}')
+                print(f' Location: {row["country"]}')
+                print(f' Risk Score: {row["risk_score"]:.3f}')
+                print(f' Device: {row["device_type"]} - {row["browser"]}')
                 print(' ---')
         suspicious = results[results['risk_category'] == 'Suspicious']
         if len(suspicious) > 0:
@@ -174,10 +174,10 @@ class LoginSecurityTester:
         avg_risk_score = results['risk_score'].mean()
         print(f'Average Risk Score: {avg_risk_score:.3f}')
         print(f'\nRisk Score Statistics:')
-        print(f' Min: {results['risk_score'].min():.3f}')
-        print(f' Max: {results['risk_score'].max():.3f}')
-        print(f' Median: {results['risk_score'].median():.3f}')
-        print(f' Std: {results['risk_score'].std():.3f}')
+        print(f' Min: {results["risk_score"].min():.3f}')
+        print(f' Max: {results["risk_score"].max():.3f}')
+        print(f' Median: {results["risk_score"].median():.3f}')
+        print(f' Std: {results["risk_score"].std():.3f}')
 
 def main():
     tester = LoginSecurityTester()

@@ -97,7 +97,7 @@ class LoginAnomalyDetector:
         metrics = {'rows': int(len(df)), 'accuracy': float((predicted == labels).mean()), 'confusion_matrix': confusion_matrix(labels, predicted, labels=[0, 1]).tolist()}
         print('Evaluation on supplied rows only; use holdout metrics for generalization')
         print(classification_report(labels, predicted, target_names=['Normal', 'Anomaly'], zero_division=0))
-        print(f'Accuracy: {metrics['accuracy']:.3f}')
+        print(f'Accuracy: {metrics["accuracy"]:.3f}')
         return metrics
 
     def train_evaluate_holdout(self, df, true_labels_col='is_anomalous', test_size=0.25):

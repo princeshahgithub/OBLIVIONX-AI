@@ -230,7 +230,7 @@ class LoginSecurityDashboard:
         m = folium.Map(location=[avg_lat, avg_lon], zoom_start=2, tiles='OpenStreetMap')
         for idx, row in df_valid.iterrows():
             color = {'Safe': 'green', 'Suspicious': 'orange', 'High Risk': 'red'}.get(row['risk_category'], 'blue')
-            folium.CircleMarker(location=[row['latitude'], row['longitude']], radius=5, popup=f'\n User: {row['user_id']}<br>\n Risk: {row['risk_category']}<br>\n Score: {row['risk_score']:.3f}<br>\n Country: {row['country']}<br>\n Time: {row['timestamp']}\n ', color=color, fill=True, fillOpacity=0.7).add_to(m)
+            folium.CircleMarker(location=[row['latitude'], row['longitude']], radius=5, popup=f'\n User: {row["user_id"]}<br>\n Risk: {row["risk_category"]}<br>\n Score: {row["risk_score"]:.3f}<br>\n Country: {row["country"]}<br>\n Time: {row["timestamp"]}\n ', color=color, fill=True, fillOpacity=0.7).add_to(m)
         st_folium(m, width=700, height=500)
 
     def create_risk_score_distribution(self):

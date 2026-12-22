@@ -44,8 +44,8 @@ def run_data_generation(args):
     df = simulator.add_brute_force_attacks(df, num_attacks=args.attacks)
     df.to_csv('login_data.csv', index=False)
     print(f'Generated {len(df)} login records')
-    print(f' - Anomalous: {df['is_anomalous'].sum()}')
-    print(f' - Failed: {(df['login_result'] == 'failed').sum()}')
+    print(f' - Anomalous: {df["is_anomalous"].sum()}')
+    print(f' - Failed: {(df["login_result"] == "failed").sum()}')
     print(" - Saved to 'login_data.csv'")
 
 def run_demo(args):
